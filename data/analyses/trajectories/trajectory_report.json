@@ -1,0 +1,3211 @@
+{
+  "raw_sha256": "7bcbe679cd301764a730590dc6be304bfafa396641058f479ed9689fb2a4c1cc",
+  "input_pairs_identical_except_gmaxvr": 336,
+  "scalar_info_mismatches": [],
+  "g_vector_ratio": {
+    "count": 336.0,
+    "mean": 2.745878156977813,
+    "std": 0.08747029007337924,
+    "min": 2.4641744548286604,
+    "25%": 2.7130571776573684,
+    "50%": 2.743756786102063,
+    "75%": 2.7770499824167088,
+    "max": 3.070671378091873
+  },
+  "summary": {
+    "R6_development_F\u2192S": {
+      "pairs": 2,
+      "materials": 1,
+      "chemical_systems": 1,
+      "low_median_loops": 200.0,
+      "high_median_loops": 20.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          2,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          1,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          2,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 2,
+          "median_log10_high_over_low": 0.0002042593297144636,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 2,
+          "median_log10_high_over_low": -0.03111801509173725,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 2,
+          "median_log10_high_over_low": -0.0001793576829029879,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 2,
+          "median_log10_high_over_low": 0.4803718925558891,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 2,
+          "median_log10_high_over_low": -1.5136078417558763,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 2,
+          "median_log10_high_over_low": -1.9748199757068432,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 2,
+          "median_log10_high_over_low": -3.5569141393169197,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 2,
+          "median_log10_high_over_low": -3.486108429170698,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_development_S\u2192S": {
+      "pairs": 124,
+      "materials": 62,
+      "chemical_systems": 59,
+      "low_median_loops": 18.5,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          4,
+          4
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          6,
+          8
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          4,
+          4
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 124,
+          "median_log10_high_over_low": -0.00034453450284948673,
+          "lower_high_count": 76,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 124,
+          "median_log10_high_over_low": -0.02146128760888686,
+          "lower_high_count": 67,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 124,
+          "median_log10_high_over_low": -0.0009875743700904869,
+          "lower_high_count": 83,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 124,
+          "median_log10_high_over_low": 0.07512765376678296,
+          "lower_high_count": 35,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 124,
+          "median_log10_high_over_low": -0.010456292862667572,
+          "lower_high_count": 81,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 124,
+          "median_log10_high_over_low": 0.04329721096106644,
+          "lower_high_count": 43,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 124,
+          "median_log10_high_over_low": -0.02973085022953202,
+          "lower_high_count": 81,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 124,
+          "median_log10_high_over_low": 0.004773799025944657,
+          "lower_high_count": 59,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 16,
+          "median_log10_high_over_low": -0.0013633964846179033,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 16,
+          "median_log10_high_over_low": -0.13419007045141587,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_independent_F\u2192S": {
+      "pairs": 4,
+      "materials": 2,
+      "chemical_systems": 2,
+      "low_median_loops": 200.0,
+      "high_median_loops": 22.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.007391542640065318,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.22278264664848518,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 4,
+          "median_log10_high_over_low": -0.000594726525073732,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 4,
+          "median_log10_high_over_low": 0.3935812367283742,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 4,
+          "median_log10_high_over_low": 0.22336630686585007,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 4,
+          "median_log10_high_over_low": -0.08696657100785554,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 4,
+          "median_log10_high_over_low": -1.9294187015406816,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 4,
+          "median_log10_high_over_low": -1.9994800741338543,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": -4.639234663118023,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": -1.9073977549202492,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_independent_S\u2192S": {
+      "pairs": 38,
+      "materials": 19,
+      "chemical_systems": 19,
+      "low_median_loops": 19.0,
+      "high_median_loops": 19.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          0,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 38,
+          "median_log10_high_over_low": -0.0004383827382366841,
+          "lower_high_count": 22,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 38,
+          "median_log10_high_over_low": -0.03189318960197016,
+          "lower_high_count": 26,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 38,
+          "median_log10_high_over_low": -0.0013584416258532813,
+          "lower_high_count": 30,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 38,
+          "median_log10_high_over_low": 0.10805927426480255,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 38,
+          "median_log10_high_over_low": -0.012939398557136293,
+          "lower_high_count": 32,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 38,
+          "median_log10_high_over_low": 0.04430727154346333,
+          "lower_high_count": 18,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 38,
+          "median_log10_high_over_low": -0.04280248141181136,
+          "lower_high_count": 31,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 38,
+          "median_log10_high_over_low": 0.013433678155863178,
+          "lower_high_count": 16,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 7,
+          "median_log10_high_over_low": 0.11593458781538475,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 7,
+          "median_log10_high_over_low": -0.022000538939822994,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_F\u2192F": {
+      "pairs": 16,
+      "materials": 12,
+      "chemical_systems": 12,
+      "low_median_loops": 200.0,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          16,
+          16
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          16,
+          16
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          16,
+          16
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          13
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          16,
+          16
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 16,
+          "median_log10_high_over_low": 0.11523358032463596,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 16,
+          "median_log10_high_over_low": 1.7595041589570717,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 16,
+          "median_log10_high_over_low": 1.38409940664755,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 16,
+          "median_log10_high_over_low": 2.1804831770494415,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 16,
+          "median_log10_high_over_low": 0.6270307548572694,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 16,
+          "median_log10_high_over_low": 0.7219723911845644,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 16,
+          "median_log10_high_over_low": 1.121973830858547,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 16,
+          "median_log10_high_over_low": 1.0404596357582507,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 16,
+          "median_log10_high_over_low": 1.7094396124734543,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 16,
+          "median_log10_high_over_low": 1.7707219904639109,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 16,
+          "median_log10_high_over_low": 1.189122906155466,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 16,
+          "median_log10_high_over_low": 0.740076958039281,
+          "lower_high_count": 2,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_F\u2192S": {
+      "pairs": 68,
+      "materials": 43,
+      "chemical_systems": 42,
+      "low_median_loops": 200.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          66,
+          3
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          64,
+          4
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          65,
+          1
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          1
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          66,
+          3
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 68,
+          "median_log10_high_over_low": -0.0019341374488835187,
+          "lower_high_count": 38,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 68,
+          "median_log10_high_over_low": -1.021495016569399,
+          "lower_high_count": 52,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 68,
+          "median_log10_high_over_low": -0.02634921059231747,
+          "lower_high_count": 49,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 68,
+          "median_log10_high_over_low": -2.272061587334009,
+          "lower_high_count": 45,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 68,
+          "median_log10_high_over_low": -1.647418096102098,
+          "lower_high_count": 57,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 68,
+          "median_log10_high_over_low": -2.3508363372128627,
+          "lower_high_count": 57,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 68,
+          "median_log10_high_over_low": -4.842240433464941,
+          "lower_high_count": 65,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 68,
+          "median_log10_high_over_low": -4.6262894008457724,
+          "lower_high_count": 66,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 12,
+          "median_log10_high_over_low": -7.413839790551984,
+          "lower_high_count": 11,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 12,
+          "median_log10_high_over_low": -8.013470504585364,
+          "lower_high_count": 11,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 2,
+          "median_log10_high_over_low": 0.771252680750633,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 2,
+          "median_log10_high_over_low": 0.43929948474422453,
+          "lower_high_count": 1,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_F\u2192U": {
+      "pairs": 2,
+      "materials": 2,
+      "chemical_systems": 2,
+      "low_median_loops": 200.0,
+      "high_median_loops": 141.5,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          2,
+          2
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          2
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          2,
+          2
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          2
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          2,
+          2
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 2,
+          "median_log10_high_over_low": 0.33935387769579967,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 2,
+          "median_log10_high_over_low": 0.37171468801347113,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 2,
+          "median_log10_high_over_low": -1.240698260367476,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 2,
+          "median_log10_high_over_low": -3.5064397421306133,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 2,
+          "median_log10_high_over_low": 2.632873877656936,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 2,
+          "median_log10_high_over_low": 0.8752176065806635,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 2,
+          "median_log10_high_over_low": 2.607904313978677,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 2,
+          "median_log10_high_over_low": 3.156283272963785,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": 0.11968529491831786,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": -0.41147924305898753,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 2,
+          "median_log10_high_over_low": 1.236521015913747,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 2,
+          "median_log10_high_over_low": 2.245091814560299,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_S\u2192F": {
+      "pairs": 1,
+      "materials": 1,
+      "chemical_systems": 1,
+      "low_median_loops": 77.0,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          1
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          1,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          1
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          1
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 1,
+          "median_log10_high_over_low": 3.1418147491527537,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 1,
+          "median_log10_high_over_low": 6.395588806271025,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 1,
+          "median_log10_high_over_low": 2.2855207166119924,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 1,
+          "median_log10_high_over_low": 4.6996240544654695,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 1,
+          "median_log10_high_over_low": 2.5743755793106664,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 1,
+          "median_log10_high_over_low": 3.757548074181054,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 1,
+          "median_log10_high_over_low": -1.031510953397764,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 1,
+          "median_log10_high_over_low": -0.4339648504772475,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 1,
+          "median_log10_high_over_low": 1.7930527574825261,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 1,
+          "median_log10_high_over_low": 3.7836141684551294,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 1,
+          "median_log10_high_over_low": 3.83266654833122,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 1,
+          "median_log10_high_over_low": 6.052925592389728,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_S\u2192S": {
+      "pairs": 26,
+      "materials": 18,
+      "chemical_systems": 17,
+      "low_median_loops": 25.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          5,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          6,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          5,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          5,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 26,
+          "median_log10_high_over_low": 0.001256110686729772,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 26,
+          "median_log10_high_over_low": 0.05547907548942659,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 26,
+          "median_log10_high_over_low": -0.0003193021275112619,
+          "lower_high_count": 15,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 26,
+          "median_log10_high_over_low": 0.04080210719269731,
+          "lower_high_count": 7,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 26,
+          "median_log10_high_over_low": -0.3760927325396477,
+          "lower_high_count": 20,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 26,
+          "median_log10_high_over_low": 0.03767582135162788,
+          "lower_high_count": 9,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 26,
+          "median_log10_high_over_low": -1.7026566714176052,
+          "lower_high_count": 22,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 26,
+          "median_log10_high_over_low": -0.762282570096273,
+          "lower_high_count": 24,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 1,
+          "median_log10_high_over_low": 0.07812892752172253,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 1,
+          "median_log10_high_over_low": -0.6549783291588853,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_U\u2192S": {
+      "pairs": 4,
+      "materials": 4,
+      "chemical_systems": 4,
+      "low_median_loops": 128.5,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          4,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          3,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          4,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          4,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.0021198449821791636,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.6487075962953514,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 4,
+          "median_log10_high_over_low": -0.013025176848494498,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 4,
+          "median_log10_high_over_low": -0.32635050767280155,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 4,
+          "median_log10_high_over_low": -0.8556638809686966,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 4,
+          "median_log10_high_over_low": -1.6812843524351346,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 4,
+          "median_log10_high_over_low": -4.6527179043913005,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 4,
+          "median_log10_high_over_low": -4.121064983661984,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 1,
+          "median_log10_high_over_low": -8.83871823082995,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 1,
+          "median_log10_high_over_low": -8.77239054532876,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_U\u2192U": {
+      "pairs": 9,
+      "materials": 8,
+      "chemical_systems": 8,
+      "low_median_loops": 14.0,
+      "high_median_loops": 13.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          3,
+          2
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          3,
+          2
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          3,
+          2
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          3,
+          2
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 8,
+          "median_log10_high_over_low": -0.00047855427534609414,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 8,
+          "median_log10_high_over_low": 0.019445399083692624,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 8,
+          "median_log10_high_over_low": -0.0010123950558801735,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 8,
+          "median_log10_high_over_low": -0.006350258825583642,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 8,
+          "median_log10_high_over_low": -3.1985828048324786e-05,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 8,
+          "median_log10_high_over_low": -0.010572143100124973,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 7,
+          "median_log10_high_over_low": -0.5051485049109136,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 7,
+          "median_log10_high_over_low": -0.919473498489706,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": -0.7748080803433823,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": 0.2070042827587142,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_F\u2192F": {
+      "pairs": 4,
+      "materials": 3,
+      "chemical_systems": 3,
+      "low_median_loops": 200.0,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          4,
+          4
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          4,
+          4
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          4,
+          4
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          3
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          4,
+          4
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.9859288758817583,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 4,
+          "median_log10_high_over_low": -4.060120708972708,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 4,
+          "median_log10_high_over_low": -0.5961503603111671,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 4,
+          "median_log10_high_over_low": -3.6340666028768194,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 4,
+          "median_log10_high_over_low": -0.5990847084229133,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 4,
+          "median_log10_high_over_low": -2.4022080374029104,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 4,
+          "median_log10_high_over_low": 1.5287174197556548,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 4,
+          "median_log10_high_over_low": 0.748293949434977,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 4,
+          "median_log10_high_over_low": 0.5356631123040102,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 4,
+          "median_log10_high_over_low": 1.500261251599374,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 4,
+          "median_log10_high_over_low": 1.556025460836028,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 4,
+          "median_log10_high_over_low": 1.275510910685489,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_F\u2192S": {
+      "pairs": 19,
+      "materials": 12,
+      "chemical_systems": 12,
+      "low_median_loops": 200.0,
+      "high_median_loops": 19.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          19,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          19,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          19,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          19,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 19,
+          "median_log10_high_over_low": -8.182257129115947e-05,
+          "lower_high_count": 12,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 19,
+          "median_log10_high_over_low": -0.009944523712962786,
+          "lower_high_count": 11,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 19,
+          "median_log10_high_over_low": -0.0008235414428231847,
+          "lower_high_count": 14,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 19,
+          "median_log10_high_over_low": 0.021812113637471056,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 19,
+          "median_log10_high_over_low": -0.5761790717810413,
+          "lower_high_count": 19,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 19,
+          "median_log10_high_over_low": -1.712157096059153,
+          "lower_high_count": 13,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 19,
+          "median_log10_high_over_low": -4.9398614888963825,
+          "lower_high_count": 19,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 19,
+          "median_log10_high_over_low": -4.609993798482817,
+          "lower_high_count": 19,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 6,
+          "median_log10_high_over_low": -9.343904306886547,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 6,
+          "median_log10_high_over_low": -9.634095066692566,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_F\u2192U": {
+      "pairs": 1,
+      "materials": 1,
+      "chemical_systems": 1,
+      "low_median_loops": 200.0,
+      "high_median_loops": 69.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          1,
+          1
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          1,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          1,
+          1
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          1,
+          1
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 1,
+          "median_log10_high_over_low": -1.255883037102048,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 1,
+          "median_log10_high_over_low": -3.0854249009180776,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 1,
+          "median_log10_high_over_low": -0.44295198479938436,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 1,
+          "median_log10_high_over_low": -3.4767191608472974,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 1,
+          "median_log10_high_over_low": 0.889685740142872,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 1,
+          "median_log10_high_over_low": -1.0733017283135369,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 1,
+          "median_log10_high_over_low": 1.7282249836116084,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 1,
+          "median_log10_high_over_low": 1.6617544375051672,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 1,
+          "median_log10_high_over_low": 1.2833116177485042,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 1,
+          "median_log10_high_over_low": 0.5671849849763273,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.521464644266916,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.6440134036656291,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_S\u2192F": {
+      "pairs": 2,
+      "materials": 1,
+      "chemical_systems": 1,
+      "low_median_loops": 21.5,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          2
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          0,
+          2
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          2
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          2
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          2
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 2,
+          "median_log10_high_over_low": 3.8214321459965044,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 2,
+          "median_log10_high_over_low": 6.352053264293289,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 2,
+          "median_log10_high_over_low": 2.325268660470102,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 2,
+          "median_log10_high_over_low": 7.682998618541642,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 2,
+          "median_log10_high_over_low": 3.0502657054280604,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 2,
+          "median_log10_high_over_low": 4.258269815783981,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 2,
+          "median_log10_high_over_low": 5.46204325842946,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 2,
+          "median_log10_high_over_low": 7.49424013205057,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": 9.763755169150166,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": 10.501491261893174,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_S\u2192S": {
+      "pairs": 10,
+      "materials": 6,
+      "chemical_systems": 6,
+      "low_median_loops": 22.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          1,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          1,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          1,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          1,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 10,
+          "median_log10_high_over_low": 0.0001348597635452352,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 10,
+          "median_log10_high_over_low": -0.014949825822540484,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 10,
+          "median_log10_high_over_low": -9.020603263172052e-05,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 10,
+          "median_log10_high_over_low": 0.08399480121953493,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 10,
+          "median_log10_high_over_low": -0.022012070440861897,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 10,
+          "median_log10_high_over_low": -0.1710015986014065,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 10,
+          "median_log10_high_over_low": -0.37447541253344707,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 10,
+          "median_log10_high_over_low": 0.03068930629369683,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": -2.592730020666156,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": -3.6691756656321566,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_U\u2192S": {
+      "pairs": 2,
+      "materials": 2,
+      "chemical_systems": 2,
+      "low_median_loops": 36.5,
+      "high_median_loops": 20.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          2,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          2,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          2,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 2,
+          "median_log10_high_over_low": -0.0004101379681333056,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 2,
+          "median_log10_high_over_low": 0.00418529711876341,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 2,
+          "median_log10_high_over_low": -0.0005805985364553078,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 2,
+          "median_log10_high_over_low": 0.02804601335655189,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 2,
+          "median_log10_high_over_low": -1.2212564830907757,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 2,
+          "median_log10_high_over_low": -4.012032667144192,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 2,
+          "median_log10_high_over_low": -4.575614754524059,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 2,
+          "median_log10_high_over_low": -5.028168315777595,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 1,
+          "median_log10_high_over_low": -9.806944443443031,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 1,
+          "median_log10_high_over_low": -10.13925989751623,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_U\u2192U": {
+      "pairs": 4,
+      "materials": 4,
+      "chemical_systems": 4,
+      "low_median_loops": 26.0,
+      "high_median_loops": 27.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          2,
+          2
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          2
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          2,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          2,
+          2
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.00022203187649261428,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 4,
+          "median_log10_high_over_low": -0.021169967929171855,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 4,
+          "median_log10_high_over_low": -0.00045767352949429094,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 4,
+          "median_log10_high_over_low": 0.01098281545272294,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 4,
+          "median_log10_high_over_low": -0.004120616774899752,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 4,
+          "median_log10_high_over_low": 0.09529564313609022,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 3,
+          "median_log10_high_over_low": -0.18139463318122048,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 3,
+          "median_log10_high_over_low": 0.1972196520122773,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": 0.9366108918430281,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": 1.0413694041067645,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.8629597166616796,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.9126851059635067,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_all_F\u2192S": {
+      "pairs": 6,
+      "materials": 3,
+      "chemical_systems": 3,
+      "low_median_loops": 200.0,
+      "high_median_loops": 20.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          2,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          4,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          1,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          2,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 6,
+          "median_log10_high_over_low": -0.00040166838812422253,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 6,
+          "median_log10_high_over_low": -0.03871199607672217,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 6,
+          "median_log10_high_over_low": -0.0001793576829029879,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 6,
+          "median_log10_high_over_low": 0.4803718925558891,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 6,
+          "median_log10_high_over_low": -0.016820656542351292,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 6,
+          "median_log10_high_over_low": -0.6221768163201049,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 6,
+          "median_log10_high_over_low": -2.834001182966214,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 6,
+          "median_log10_high_over_low": -3.486108429170698,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": -4.639234663118023,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": -1.9073977549202492,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_all_S\u2192S": {
+      "pairs": 162,
+      "materials": 81,
+      "chemical_systems": 78,
+      "low_median_loops": 19.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          4,
+          4
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          6,
+          8
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          4,
+          4
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 162,
+          "median_log10_high_over_low": -0.0003579263895675147,
+          "lower_high_count": 98,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 162,
+          "median_log10_high_over_low": -0.030075981933641006,
+          "lower_high_count": 93,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 162,
+          "median_log10_high_over_low": -0.0010600531025186759,
+          "lower_high_count": 113,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 162,
+          "median_log10_high_over_low": 0.08997977318968403,
+          "lower_high_count": 41,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 162,
+          "median_log10_high_over_low": -0.011319224556723143,
+          "lower_high_count": 113,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 162,
+          "median_log10_high_over_low": 0.04430727154346333,
+          "lower_high_count": 61,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 162,
+          "median_log10_high_over_low": -0.03504908391054795,
+          "lower_high_count": 112,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 162,
+          "median_log10_high_over_low": 0.0071614276695381,
+          "lower_high_count": 75,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 23,
+          "median_log10_high_over_low": 0.032587336307385736,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 23,
+          "median_log10_high_over_low": -0.03824650832090485,
+          "lower_high_count": 14,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_F\u2192F": {
+      "pairs": 20,
+      "materials": 15,
+      "chemical_systems": 15,
+      "low_median_loops": 200.0,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          20,
+          20
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          20,
+          20
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          20,
+          20
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          16
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          20,
+          20
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 20,
+          "median_log10_high_over_low": 0.0068710375229261225,
+          "lower_high_count": 9,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 20,
+          "median_log10_high_over_low": 0.36683702590156825,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 20,
+          "median_log10_high_over_low": 0.3361709017768063,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 20,
+          "median_log10_high_over_low": 0.15748563682542122,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 20,
+          "median_log10_high_over_low": 0.6270307548572694,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 20,
+          "median_log10_high_over_low": 0.40450733573454384,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 20,
+          "median_log10_high_over_low": 1.2331081451294317,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 20,
+          "median_log10_high_over_low": 1.0021917073564017,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 20,
+          "median_log10_high_over_low": 1.330025680351771,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 20,
+          "median_log10_high_over_low": 1.6507203184660189,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 20,
+          "median_log10_high_over_low": 1.2388139043321678,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 20,
+          "median_log10_high_over_low": 0.740076958039281,
+          "lower_high_count": 2,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_F\u2192S": {
+      "pairs": 87,
+      "materials": 55,
+      "chemical_systems": 54,
+      "low_median_loops": 200.0,
+      "high_median_loops": 19.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          85,
+          3
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          83,
+          4
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          84,
+          1
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          1
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          85,
+          3
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 87,
+          "median_log10_high_over_low": -0.0002784714371841353,
+          "lower_high_count": 50,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 87,
+          "median_log10_high_over_low": -0.2118309085154688,
+          "lower_high_count": 63,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 87,
+          "median_log10_high_over_low": -0.0030366702929072766,
+          "lower_high_count": 63,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 87,
+          "median_log10_high_over_low": -0.32367028758582644,
+          "lower_high_count": 51,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 87,
+          "median_log10_high_over_low": -1.5994040720850828,
+          "lower_high_count": 76,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 87,
+          "median_log10_high_over_low": -2.2831449092923224,
+          "lower_high_count": 70,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 87,
+          "median_log10_high_over_low": -4.9398614888963825,
+          "lower_high_count": 84,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 87,
+          "median_log10_high_over_low": -4.609993798482817,
+          "lower_high_count": 85,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 18,
+          "median_log10_high_over_low": -9.022572385109875,
+          "lower_high_count": 17,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 18,
+          "median_log10_high_over_low": -8.484001119739272,
+          "lower_high_count": 17,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 2,
+          "median_log10_high_over_low": 0.771252680750633,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 2,
+          "median_log10_high_over_low": 0.43929948474422453,
+          "lower_high_count": 1,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_F\u2192U": {
+      "pairs": 3,
+      "materials": 3,
+      "chemical_systems": 3,
+      "low_median_loops": 200.0,
+      "high_median_loops": 116.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          3,
+          3
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          3,
+          3
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          3,
+          3
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          2
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          3,
+          3
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 3,
+          "median_log10_high_over_low": 0.0009022792750242841,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 3,
+          "median_log10_high_over_low": -0.09758070960862524,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 3,
+          "median_log10_high_over_low": -0.44295198479938436,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 3,
+          "median_log10_high_over_low": -3.4767191608472974,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 3,
+          "median_log10_high_over_low": 1.702147987025445,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 3,
+          "median_log10_high_over_low": 0.16153364861546926,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 3,
+          "median_log10_high_over_low": 1.8675894251958292,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 3,
+          "median_log10_high_over_low": 1.7871570548354998,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 3,
+          "median_log10_high_over_low": 0.37247032510296313,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 3,
+          "median_log10_high_over_low": -0.018834184422458333,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 3,
+          "median_log10_high_over_low": 1.0387970310156072,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 3,
+          "median_log10_high_over_low": 1.9276915221857651,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_S\u2192F": {
+      "pairs": 3,
+      "materials": 2,
+      "chemical_systems": 2,
+      "low_median_loops": 22.0,
+      "high_median_loops": 200.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          3
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          1,
+          3
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          3
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          2
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          3
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 3,
+          "median_log10_high_over_low": 3.511169613626293,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 3,
+          "median_log10_high_over_low": 6.395588806271025,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 3,
+          "median_log10_high_over_low": 2.2855207166119924,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 3,
+          "median_log10_high_over_low": 7.485316465426402,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 3,
+          "median_log10_high_over_low": 2.9763614177661837,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 3,
+          "median_log10_high_over_low": 4.038107890682084,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 3,
+          "median_log10_high_over_low": 5.1620590667855,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 3,
+          "median_log10_high_over_low": 6.716559460977564,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 3,
+          "median_log10_high_over_low": 9.569545371241404,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 3,
+          "median_log10_high_over_low": 9.90882861850311,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 1,
+          "median_log10_high_over_low": 3.83266654833122,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 1,
+          "median_log10_high_over_low": 6.052925592389728,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_S\u2192S": {
+      "pairs": 36,
+      "materials": 24,
+      "chemical_systems": 23,
+      "low_median_loops": 25.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          6,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          7,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          6,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          6,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 36,
+          "median_log10_high_over_low": 0.0005034493699761094,
+          "lower_high_count": 12,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 36,
+          "median_log10_high_over_low": 0.05273579857667861,
+          "lower_high_count": 14,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 36,
+          "median_log10_high_over_low": -9.020603263172052e-05,
+          "lower_high_count": 21,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 36,
+          "median_log10_high_over_low": 0.04277231469151638,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 36,
+          "median_log10_high_over_low": -0.20352998544883538,
+          "lower_high_count": 30,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 36,
+          "median_log10_high_over_low": 0.033309573609480954,
+          "lower_high_count": 14,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 36,
+          "median_log10_high_over_low": -1.4232433054732077,
+          "lower_high_count": 32,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 36,
+          "median_log10_high_over_low": -0.6497543848781631,
+          "lower_high_count": 29,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 3,
+          "median_log10_high_over_low": -0.6008706781940713,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 3,
+          "median_log10_high_over_low": -2.7764504679722317,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_U\u2192S": {
+      "pairs": 6,
+      "materials": 6,
+      "chemical_systems": 6,
+      "low_median_loops": 81.0,
+      "high_median_loops": 18.5,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          6,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          5,
+          1
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          6,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          6,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 6,
+          "median_log10_high_over_low": -0.0008961861141149902,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 6,
+          "median_log10_high_over_low": 0.00418529711876341,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 6,
+          "median_log10_high_over_low": -0.000957787634021537,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 6,
+          "median_log10_high_over_low": 0.02741093577372148,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 6,
+          "median_log10_high_over_low": -0.8556638809686966,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 6,
+          "median_log10_high_over_low": -3.410532773493899,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 6,
+          "median_log10_high_over_low": -4.643163912688804,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 6,
+          "median_log10_high_over_low": -4.256564755251423,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 2,
+          "median_log10_high_over_low": -9.322831337136492,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 2,
+          "median_log10_high_over_low": -9.455825221422494,
+          "lower_high_count": 2,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_all_U\u2192U": {
+      "pairs": 13,
+      "materials": 12,
+      "chemical_systems": 12,
+      "low_median_loops": 14.0,
+      "high_median_loops": 14.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          5,
+          4
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          5,
+          4
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          5,
+          2
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          5,
+          4
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 12,
+          "median_log10_high_over_low": -0.00022203187649261428,
+          "lower_high_count": 7,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 12,
+          "median_log10_high_over_low": 0.000168956609851203,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 12,
+          "median_log10_high_over_low": -0.0005626481966032543,
+          "lower_high_count": 9,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 12,
+          "median_log10_high_over_low": 0.008271106449527141,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 12,
+          "median_log10_high_over_low": -0.0037386919498456276,
+          "lower_high_count": 7,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 12,
+          "median_log10_high_over_low": 0.027527670000210218,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 10,
+          "median_log10_high_over_low": -0.34327156904606704,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 10,
+          "median_log10_high_over_low": -0.3612450666150086,
+          "lower_high_count": 5,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 4,
+          "median_log10_high_over_low": 0.6597456908345041,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 4,
+          "median_log10_high_over_low": 0.8446916654619194,
+          "lower_high_count": 1,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.8629597166616796,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 1,
+          "median_log10_high_over_low": 0.9126851059635067,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_development_all": {
+      "pairs": 126,
+      "materials": 63,
+      "chemical_systems": 60,
+      "low_median_loops": 19.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          6,
+          4
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          8,
+          8
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          1,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          6,
+          4
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 126,
+          "median_log10_high_over_low": -0.00033356127424526415,
+          "lower_high_count": 76,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 126,
+          "median_log10_high_over_low": -0.024284122358182936,
+          "lower_high_count": 69,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 126,
+          "median_log10_high_over_low": -0.0009555596638020604,
+          "lower_high_count": 85,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 126,
+          "median_log10_high_over_low": 0.082141068107403,
+          "lower_high_count": 35,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 126,
+          "median_log10_high_over_low": -0.011093594293453107,
+          "lower_high_count": 83,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 126,
+          "median_log10_high_over_low": 0.03893300611091753,
+          "lower_high_count": 45,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 126,
+          "median_log10_high_over_low": -0.029864831376675286,
+          "lower_high_count": 83,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 126,
+          "median_log10_high_over_low": 0.0026550716061450007,
+          "lower_high_count": 61,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 16,
+          "median_log10_high_over_low": -0.0013633964846179033,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 16,
+          "median_log10_high_over_low": -0.13419007045141587,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R6_independent_all": {
+      "pairs": 42,
+      "materials": 21,
+      "chemical_systems": 21,
+      "low_median_loops": 19.0,
+      "high_median_loops": 19.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          0,
+          0
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          2,
+          0
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          0,
+          0
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          0
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          0,
+          0
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 42,
+          "median_log10_high_over_low": -0.0004383827382366841,
+          "lower_high_count": 26,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 42,
+          "median_log10_high_over_low": -0.03712537256229598,
+          "lower_high_count": 30,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 42,
+          "median_log10_high_over_low": -0.0012623596622120888,
+          "lower_high_count": 33,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 42,
+          "median_log10_high_over_low": 0.10805927426480255,
+          "lower_high_count": 8,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 42,
+          "median_log10_high_over_low": -0.012556178913015817,
+          "lower_high_count": 34,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 42,
+          "median_log10_high_over_low": 0.04430727154346333,
+          "lower_high_count": 20,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 42,
+          "median_log10_high_over_low": -0.044052943276473674,
+          "lower_high_count": 35,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 42,
+          "median_log10_high_over_low": 0.013433678155863178,
+          "lower_high_count": 18,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 9,
+          "median_log10_high_over_low": 0.032587336307385736,
+          "lower_high_count": 4,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 9,
+          "median_log10_high_over_low": -0.03824650832090485,
+          "lower_high_count": 6,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 0,
+          "median_log10_high_over_low": null,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_development_all": {
+      "pairs": 126,
+      "materials": 63,
+      "chemical_systems": 60,
+      "low_median_loops": 200.0,
+      "high_median_loops": 18.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          96,
+          24
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          95,
+          27
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          95,
+          22
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          16
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          96,
+          24
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 125,
+          "median_log10_high_over_low": 1.5032479106888797e-05,
+          "lower_high_count": 59,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 125,
+          "median_log10_high_over_low": -0.0137847600220198,
+          "lower_high_count": 70,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 125,
+          "median_log10_high_over_low": -0.0012726255115983905,
+          "lower_high_count": 79,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 125,
+          "median_log10_high_over_low": -0.020094124270089414,
+          "lower_high_count": 64,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 125,
+          "median_log10_high_over_low": -0.6111951420679096,
+          "lower_high_count": 91,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 125,
+          "median_log10_high_over_low": -0.32269319492825027,
+          "lower_high_count": 77,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 124,
+          "median_log10_high_over_low": -3.4906272677279118,
+          "lower_high_count": 100,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 124,
+          "median_log10_high_over_low": -3.3197462300235347,
+          "lower_high_count": 103,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 35,
+          "median_log10_high_over_low": 0.07812892752172253,
+          "lower_high_count": 17,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 35,
+          "median_log10_high_over_low": -0.018834184422458333,
+          "lower_high_count": 18,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 21,
+          "median_log10_high_over_low": 1.1856425099075603,
+          "lower_high_count": 3,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 21,
+          "median_log10_high_over_low": 0.9276660452619603,
+          "lower_high_count": 3,
+          "equal_count": 0
+        }
+      }
+    },
+    "R10_independent_all": {
+      "pairs": 42,
+      "materials": 21,
+      "chemical_systems": 21,
+      "low_median_loops": 200.0,
+      "high_median_loops": 20.0,
+      "diagnostic_counts": {
+        "CHARGE_NORMALIZATION_FAILURE": [
+          29,
+          9
+        ],
+        "LINEARISATION_ENERGY_FAILURE": [
+          29,
+          9
+        ],
+        "INSUFFICIENT_EMPTY_STATES_WARNING": [
+          29,
+          7
+        ],
+        "RDIRAC_FAILURE": [
+          0,
+          5
+        ],
+        "SCF_DIVERGENCE_INDICATOR": [
+          29,
+          9
+        ]
+      },
+      "residuals": {
+        "potential_2": {
+          "n": 42,
+          "median_log10_high_over_low": -8.642827496109826e-05,
+          "lower_high_count": 25,
+          "equal_count": 0
+        },
+        "energy_change_2": {
+          "n": 42,
+          "median_log10_high_over_low": -0.01493400500652025,
+          "lower_high_count": 26,
+          "equal_count": 0
+        },
+        "potential_3": {
+          "n": 42,
+          "median_log10_high_over_low": -0.00045836913398014884,
+          "lower_high_count": 29,
+          "equal_count": 0
+        },
+        "energy_change_3": {
+          "n": 42,
+          "median_log10_high_over_low": 0.024091044559658086,
+          "lower_high_count": 14,
+          "equal_count": 0
+        },
+        "potential_5": {
+          "n": 42,
+          "median_log10_high_over_low": -0.10758663492991773,
+          "lower_high_count": 36,
+          "equal_count": 0
+        },
+        "energy_change_5": {
+          "n": 42,
+          "median_log10_high_over_low": -0.47130648756561555,
+          "lower_high_count": 25,
+          "equal_count": 0
+        },
+        "potential_10": {
+          "n": 41,
+          "median_log10_high_over_low": -2.764451318270633,
+          "lower_high_count": 33,
+          "equal_count": 0
+        },
+        "energy_change_10": {
+          "n": 41,
+          "median_log10_high_over_low": -2.0083948169250574,
+          "lower_high_count": 27,
+          "equal_count": 0
+        },
+        "potential_20": {
+          "n": 18,
+          "median_log10_high_over_low": -0.6802415474484853,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "energy_change_20": {
+          "n": 18,
+          "median_log10_high_over_low": -1.8854409542556614,
+          "lower_high_count": 10,
+          "equal_count": 0
+        },
+        "potential_50": {
+          "n": 6,
+          "median_log10_high_over_low": 1.2921358410113295,
+          "lower_high_count": 0,
+          "equal_count": 0
+        },
+        "energy_change_50": {
+          "n": 6,
+          "median_log10_high_over_low": 0.7783492548145678,
+          "lower_high_count": 0,
+          "equal_count": 0
+        }
+      }
+    }
+  },
+  "note": "Post-hoc descriptive analysis; exact INFO loop indices, no carry-forward, no causal inference; ratios restricted to paired finite positive values; later timepoints subject to attrition."
+}
