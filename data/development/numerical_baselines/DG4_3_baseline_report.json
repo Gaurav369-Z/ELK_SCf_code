@@ -1,0 +1,3077 @@
+{
+  "stage": "DG4_3",
+  "source_hashes": {
+    "development_all_945.csv": "78f26e4844fb6b22e71da6d6278009d90f1e2714e20f6463de933cfd50bd10c2",
+    "development_labeled_910.csv": "184630c76a54f4803b789d2bfa49c008ed2ac2a1f8211a709900895a5cffb07b",
+    "development_materials_63.csv": "de8a3eb52f09dbec7033eb069e3132fe9c8c15f65b92e83be3f787a9bd7c845b",
+    "post_execution_metadata.json": "c781a1ad85a8dbf55430fae7490f016e8dabdaa956a90f16d9ddb520665ec3e5"
+  },
+  "source_registry_sha256": "cc946d6b615faab074a909f12be72f446268ab8b0804d6c6a5f272c81ffc3033",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "method": {
+    "outer_folds": 5,
+    "inner_folds": 5,
+    "seed": 20261207,
+    "group": "chemical_system",
+    "features": [
+      "kdist_invA",
+      "rgkmax",
+      "eta_G"
+    ],
+    "positive_class": "failure / operational non-success",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "tuning_metric": "inner pooled OOF log loss",
+    "B3_prior": "Beta(1,1)",
+    "B5": "degree-2 polynomial main effects, squares, pairwise interactions",
+    "recall_policy": "maximize inner pooled OOF precision subject to recall >=0.90; ties higher recall then higher threshold",
+    "probability_metrics": "average precision (stepwise PR area), ROC AUC, Brier and log loss; hard rules not scored as probabilities",
+    "bootstrap": "4000 group-resampled fixed OOF predictions, conditional percentile intervals, no refitting"
+  },
+  "targets": {
+    "scientific": {
+      "n": 910,
+      "failures": 145,
+      "pooled": {
+        "B0": {
+          "default": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 765,
+            "FN": 145,
+            "accuracy": 0.8406593406593407,
+            "failure_recall": 0.0,
+            "failure_precision": null,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5,
+            "MCC": 0.0
+          },
+          "probability": {
+            "AP": 0.15345220914318225,
+            "ROC_AUC": 0.4839981969799414,
+            "Brier": 0.13399322259604413,
+            "log_loss": 0.4387307031085759
+          },
+          "recall90": {
+            "TP": 145,
+            "FP": 765,
+            "TN": 0,
+            "FN": 0,
+            "accuracy": 0.15934065934065933,
+            "failure_recall": 1.0,
+            "failure_precision": 0.15934065934065933,
+            "specificity": 0.0,
+            "balanced_accuracy": 0.5,
+            "MCC": 0.0
+          },
+          "calibration": [
+            {
+              "bin": 1,
+              "n": 910,
+              "mean_p": 0.1593281339884367,
+              "observed_failure_rate": 0.15934065934065933
+            }
+          ]
+        },
+        "B1": {
+          "default": {
+            "TP": 119,
+            "FP": 166,
+            "TN": 599,
+            "FN": 26,
+            "accuracy": 0.789010989010989,
+            "failure_recall": 0.8206896551724138,
+            "failure_precision": 0.41754385964912283,
+            "specificity": 0.7830065359477124,
+            "balanced_accuracy": 0.8018480955600631,
+            "MCC": 0.476398862451596
+          }
+        },
+        "B2": {
+          "default": {
+            "TP": 86,
+            "FP": 27,
+            "TN": 738,
+            "FN": 59,
+            "accuracy": 0.9054945054945055,
+            "failure_recall": 0.593103448275862,
+            "failure_precision": 0.7610619469026548,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7789046653144016,
+            "MCC": 0.6190590983137922
+          }
+        },
+        "B3": {
+          "default": {
+            "TP": 86,
+            "FP": 27,
+            "TN": 738,
+            "FN": 59,
+            "accuracy": 0.9054945054945055,
+            "failure_recall": 0.593103448275862,
+            "failure_precision": 0.7610619469026548,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7789046653144016,
+            "MCC": 0.6190590983137922
+          },
+          "probability": {
+            "AP": 0.609812042189854,
+            "ROC_AUC": 0.8844759972954699,
+            "Brier": 0.07929470283700202,
+            "log_loss": 0.2722255184341939
+          },
+          "recall90": {
+            "TP": 131,
+            "FP": 267,
+            "TN": 498,
+            "FN": 14,
+            "accuracy": 0.6912087912087912,
+            "failure_recall": 0.903448275862069,
+            "failure_precision": 0.32914572864321606,
+            "specificity": 0.6509803921568628,
+            "balanced_accuracy": 0.7772143340094659,
+            "MCC": 0.40905704861869374
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 550,
+              "mean_p": 0.04501342719433729,
+              "observed_failure_rate": 0.02909090909090909
+            },
+            {
+              "bin": 1,
+              "n": 170,
+              "mean_p": 0.15612805482114095,
+              "observed_failure_rate": 0.1588235294117647
+            },
+            {
+              "bin": 2,
+              "n": 67,
+              "mean_p": 0.25888559264061495,
+              "observed_failure_rate": 0.23880597014925373
+            },
+            {
+              "bin": 3,
+              "n": 10,
+              "mean_p": 0.34693877551020413,
+              "observed_failure_rate": 0.0
+            },
+            {
+              "bin": 7,
+              "n": 101,
+              "mean_p": 0.7434573548997693,
+              "observed_failure_rate": 0.7722772277227723
+            },
+            {
+              "bin": 8,
+              "n": 12,
+              "mean_p": 0.8095238095238096,
+              "observed_failure_rate": 0.6666666666666666
+            }
+          ]
+        },
+        "B4": {
+          "default": {
+            "TP": 86,
+            "FP": 27,
+            "TN": 738,
+            "FN": 59,
+            "accuracy": 0.9054945054945055,
+            "failure_recall": 0.593103448275862,
+            "failure_precision": 0.7610619469026548,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7789046653144016,
+            "MCC": 0.6190590983137922
+          },
+          "probability": {
+            "AP": 0.601886041145647,
+            "ROC_AUC": 0.8865990534144693,
+            "Brier": 0.0791955472087322,
+            "log_loss": 0.267583670608413
+          },
+          "recall90": {
+            "TP": 130,
+            "FP": 243,
+            "TN": 522,
+            "FN": 15,
+            "accuracy": 0.7164835164835165,
+            "failure_recall": 0.896551724137931,
+            "failure_precision": 0.3485254691689008,
+            "specificity": 0.6823529411764706,
+            "balanced_accuracy": 0.7894523326572008,
+            "MCC": 0.4308044785111572
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 563,
+              "mean_p": 0.0266356521640069,
+              "observed_failure_rate": 0.028419182948490232
+            },
+            {
+              "bin": 1,
+              "n": 165,
+              "mean_p": 0.15479486551064933,
+              "observed_failure_rate": 0.15151515151515152
+            },
+            {
+              "bin": 2,
+              "n": 12,
+              "mean_p": 0.20558716691720635,
+              "observed_failure_rate": 0.16666666666666666
+            },
+            {
+              "bin": 3,
+              "n": 34,
+              "mean_p": 0.37871473007279266,
+              "observed_failure_rate": 0.35294117647058826
+            },
+            {
+              "bin": 4,
+              "n": 23,
+              "mean_p": 0.4042491319241947,
+              "observed_failure_rate": 0.17391304347826086
+            },
+            {
+              "bin": 6,
+              "n": 48,
+              "mean_p": 0.682994500272637,
+              "observed_failure_rate": 0.8333333333333334
+            },
+            {
+              "bin": 7,
+              "n": 65,
+              "mean_p": 0.7255672162296843,
+              "observed_failure_rate": 0.7076923076923077
+            }
+          ]
+        },
+        "B5": {
+          "default": {
+            "TP": 86,
+            "FP": 27,
+            "TN": 738,
+            "FN": 59,
+            "accuracy": 0.9054945054945055,
+            "failure_recall": 0.593103448275862,
+            "failure_precision": 0.7610619469026548,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7789046653144016,
+            "MCC": 0.6190590983137922
+          },
+          "probability": {
+            "AP": 0.6211905857896599,
+            "ROC_AUC": 0.881884155961235,
+            "Brier": 0.07926712529280189,
+            "log_loss": 0.2778612963745877
+          },
+          "recall90": {
+            "TP": 130,
+            "FP": 294,
+            "TN": 471,
+            "FN": 15,
+            "accuracy": 0.6604395604395604,
+            "failure_recall": 0.896551724137931,
+            "failure_precision": 0.30660377358490565,
+            "specificity": 0.615686274509804,
+            "balanced_accuracy": 0.7561189993238675,
+            "MCC": 0.37582481103021537
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 563,
+              "mean_p": 0.034171821576232934,
+              "observed_failure_rate": 0.028419182948490232
+            },
+            {
+              "bin": 1,
+              "n": 177,
+              "mean_p": 0.15373622779762178,
+              "observed_failure_rate": 0.15254237288135594
+            },
+            {
+              "bin": 2,
+              "n": 47,
+              "mean_p": 0.2749240169564716,
+              "observed_failure_rate": 0.3404255319148936
+            },
+            {
+              "bin": 3,
+              "n": 10,
+              "mean_p": 0.35441378312907224,
+              "observed_failure_rate": 0.0
+            },
+            {
+              "bin": 6,
+              "n": 35,
+              "mean_p": 0.6785251234432721,
+              "observed_failure_rate": 0.8571428571428571
+            },
+            {
+              "bin": 7,
+              "n": 78,
+              "mean_p": 0.7451015739057363,
+              "observed_failure_rate": 0.717948717948718
+            }
+          ]
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 718,
+          "n_test": 192,
+          "test_failures": 31,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.4378570395654261
+              },
+              "threshold": 0.15517241379310345,
+              "inner_threshold_metrics": {
+                "TP": 114,
+                "FP": 604,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.15877437325905291,
+                "failure_recall": 1.0,
+                "failure_precision": 0.15877437325905291,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.16145833333333334,
+                "ROC_AUC": 0.5,
+                "Brier": 0.13539674357223588,
+                "log_loss": 0.44210708067460663
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 161,
+                "FN": 31,
+                "accuracy": 0.8385416666666666,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 31,
+                "FP": 161,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.16145833333333334,
+                "failure_recall": 1.0,
+                "failure_precision": 0.16145833333333334,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 24,
+                "FP": 39,
+                "TN": 122,
+                "FN": 7,
+                "accuracy": 0.7604166666666666,
+                "failure_recall": 0.7741935483870968,
+                "failure_precision": 0.38095238095238093,
+                "specificity": 0.7577639751552795,
+                "balanced_accuracy": 0.7659787617711882,
+                "MCC": 0.4168747689999888
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 19,
+                "FP": 6,
+                "TN": 155,
+                "FN": 12,
+                "accuracy": 0.90625,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.76,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.787818072530555,
+                "MCC": 0.6293809609089135
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.2741607218780961
+              },
+              "threshold": 0.125,
+              "inner_threshold_metrics": {
+                "TP": 103,
+                "FP": 168,
+                "TN": 436,
+                "FN": 11,
+                "accuracy": 0.7506963788300836,
+                "failure_recall": 0.9035087719298246,
+                "failure_precision": 0.3800738007380074,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8126815382827931,
+                "MCC": 0.4714815726858477
+              },
+              "probability": {
+                "AP": 0.602378600021424,
+                "ROC_AUC": 0.8862953315968743,
+                "Brier": 0.08122789683119895,
+                "log_loss": 0.2802804822906864
+              },
+              "default": {
+                "TP": 19,
+                "FP": 6,
+                "TN": 155,
+                "FN": 12,
+                "accuracy": 0.90625,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.76,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.787818072530555,
+                "MCC": 0.6293809609089135
+              },
+              "recall90": {
+                "TP": 26,
+                "FP": 50,
+                "TN": 111,
+                "FN": 5,
+                "accuracy": 0.7135416666666666,
+                "failure_recall": 0.8387096774193549,
+                "failure_precision": 0.34210526315789475,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7640753356040874,
+                "MCC": 0.39738898981024623
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3385253125703732,
+                "0.1": 0.2734303350557885,
+                "1.0": 0.2675105573636853,
+                "10.0": 0.2679781620219075,
+                "100.0": 0.2680563382792498
+              },
+              "threshold": 0.11212709701413152,
+              "inner_threshold_metrics": {
+                "TP": 103,
+                "FP": 168,
+                "TN": 436,
+                "FN": 11,
+                "accuracy": 0.7506963788300836,
+                "failure_recall": 0.9035087719298246,
+                "failure_precision": 0.3800738007380074,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8126815382827931,
+                "MCC": 0.4714815726858477
+              },
+              "probability": {
+                "AP": 0.6056339966532895,
+                "ROC_AUC": 0.8830895612101783,
+                "Brier": 0.0796461910624817,
+                "log_loss": 0.27330132643040644
+              },
+              "default": {
+                "TP": 19,
+                "FP": 6,
+                "TN": 155,
+                "FN": 12,
+                "accuracy": 0.90625,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.76,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.787818072530555,
+                "MCC": 0.6293809609089135
+              },
+              "recall90": {
+                "TP": 26,
+                "FP": 50,
+                "TN": 111,
+                "FN": 5,
+                "accuracy": 0.7135416666666666,
+                "failure_recall": 0.8387096774193549,
+                "failure_precision": 0.34210526315789475,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7640753356040874,
+                "MCC": 0.39738898981024623
+              }
+            },
+            "B5": {
+              "C": 0.1,
+              "inner_log_losses": {
+                "0.01": 0.3132703216605417,
+                "0.1": 0.27151541264532003,
+                "1.0": 0.2717697784873839,
+                "10.0": 0.28079219651484516,
+                "100.0": 0.2895554871892094
+              },
+              "threshold": 0.10951012619083164,
+              "inner_threshold_metrics": {
+                "TP": 103,
+                "FP": 168,
+                "TN": 436,
+                "FN": 11,
+                "accuracy": 0.7506963788300836,
+                "failure_recall": 0.9035087719298246,
+                "failure_precision": 0.3800738007380074,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8126815382827931,
+                "MCC": 0.4714815726858477
+              },
+              "probability": {
+                "AP": 0.6000371228604117,
+                "ROC_AUC": 0.8812863153676618,
+                "Brier": 0.08036761782710165,
+                "log_loss": 0.2800712669678605
+              },
+              "default": {
+                "TP": 19,
+                "FP": 6,
+                "TN": 155,
+                "FN": 12,
+                "accuracy": 0.90625,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.76,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.787818072530555,
+                "MCC": 0.6293809609089135
+              },
+              "recall90": {
+                "TP": 26,
+                "FP": 50,
+                "TN": 111,
+                "FN": 5,
+                "accuracy": 0.7135416666666666,
+                "failure_recall": 0.8387096774193549,
+                "failure_precision": 0.34210526315789475,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7640753356040874,
+                "MCC": 0.39738898981024623
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 728,
+          "n_test": 182,
+          "test_failures": 26,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.44579411536985075
+              },
+              "threshold": 0.15916955017301038,
+              "inner_threshold_metrics": {
+                "TP": 119,
+                "FP": 609,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.16346153846153846,
+                "failure_recall": 1.0,
+                "failure_precision": 0.16346153846153846,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.14285714285714285,
+                "ROC_AUC": 0.5,
+                "Brier": 0.12287352071005922,
+                "log_loss": 0.4117248911436986
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 156,
+                "FN": 26,
+                "accuracy": 0.8571428571428571,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 26,
+                "FP": 156,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.14285714285714285,
+                "failure_recall": 1.0,
+                "failure_precision": 0.14285714285714285,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 22,
+                "FP": 30,
+                "TN": 126,
+                "FN": 4,
+                "accuracy": 0.8131868131868132,
+                "failure_recall": 0.8461538461538461,
+                "failure_precision": 0.4230769230769231,
+                "specificity": 0.8076923076923077,
+                "balanced_accuracy": 0.8269230769230769,
+                "MCC": 0.5064670529655853
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 16,
+                "FP": 4,
+                "TN": 152,
+                "FN": 10,
+                "accuracy": 0.9230769230769231,
+                "failure_recall": 0.6153846153846154,
+                "failure_precision": 0.8,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7948717948717949,
+                "MCC": 0.659841607131634
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.28487605747710476
+              },
+              "threshold": 0.0975609756097561,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 235,
+                "TN": 374,
+                "FN": 11,
+                "accuracy": 0.6620879120879121,
+                "failure_recall": 0.907563025210084,
+                "failure_precision": 0.31486880466472306,
+                "specificity": 0.6141215106732348,
+                "balanced_accuracy": 0.7608422679416594,
+                "MCC": 0.38646722211830886
+              },
+              "probability": {
+                "AP": 0.684810199450398,
+                "ROC_AUC": 0.9235700197238659,
+                "Brier": 0.06436675741177338,
+                "log_loss": 0.229038023353101
+              },
+              "default": {
+                "TP": 16,
+                "FP": 4,
+                "TN": 152,
+                "FN": 10,
+                "accuracy": 0.9230769230769231,
+                "failure_recall": 0.6153846153846154,
+                "failure_precision": 0.8,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7948717948717949,
+                "MCC": 0.659841607131634
+              },
+              "recall90": {
+                "TP": 25,
+                "FP": 66,
+                "TN": 90,
+                "FN": 1,
+                "accuracy": 0.6318681318681318,
+                "failure_recall": 0.9615384615384616,
+                "failure_precision": 0.27472527472527475,
+                "specificity": 0.5769230769230769,
+                "balanced_accuracy": 0.7692307692307692,
+                "MCC": 0.3768445758127967
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.34700403797793317,
+                "0.1": 0.2850068537148686,
+                "1.0": 0.27931104390073114,
+                "10.0": 0.27951826065271557,
+                "100.0": 0.279559240512851
+              },
+              "threshold": 0.06274060878032359,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 255,
+                "TN": 354,
+                "FN": 11,
+                "accuracy": 0.6346153846153846,
+                "failure_recall": 0.907563025210084,
+                "failure_precision": 0.2975206611570248,
+                "specificity": 0.5812807881773399,
+                "balanced_accuracy": 0.7444219066937119,
+                "MCC": 0.3615367965421797
+              },
+              "probability": {
+                "AP": 0.68917335765971,
+                "ROC_AUC": 0.9178994082840237,
+                "Brier": 0.06351844160149295,
+                "log_loss": 0.22278912536781514
+              },
+              "default": {
+                "TP": 16,
+                "FP": 4,
+                "TN": 152,
+                "FN": 10,
+                "accuracy": 0.9230769230769231,
+                "failure_recall": 0.6153846153846154,
+                "failure_precision": 0.8,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7948717948717949,
+                "MCC": 0.659841607131634
+              },
+              "recall90": {
+                "TP": 24,
+                "FP": 54,
+                "TN": 102,
+                "FN": 2,
+                "accuracy": 0.6923076923076923,
+                "failure_recall": 0.9230769230769231,
+                "failure_precision": 0.3076923076923077,
+                "specificity": 0.6538461538461539,
+                "balanced_accuracy": 0.7884615384615385,
+                "MCC": 0.4079462199153159
+              }
+            },
+            "B5": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.324385619931359,
+                "0.1": 0.28283404601557116,
+                "1.0": 0.2811105054271644,
+                "10.0": 0.2866245844896654,
+                "100.0": 0.29238174715471027
+              },
+              "threshold": 0.06378224734174485,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 234,
+                "TN": 375,
+                "FN": 11,
+                "accuracy": 0.6634615384615384,
+                "failure_recall": 0.907563025210084,
+                "failure_precision": 0.3157894736842105,
+                "specificity": 0.6157635467980296,
+                "balanced_accuracy": 0.7616632860040569,
+                "MCC": 0.38774678748571767
+              },
+              "probability": {
+                "AP": 0.6839331918426211,
+                "ROC_AUC": 0.9174063116370809,
+                "Brier": 0.06368033263352502,
+                "log_loss": 0.22213076589208502
+              },
+              "default": {
+                "TP": 16,
+                "FP": 4,
+                "TN": 152,
+                "FN": 10,
+                "accuracy": 0.9230769230769231,
+                "failure_recall": 0.6153846153846154,
+                "failure_precision": 0.8,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7948717948717949,
+                "MCC": 0.659841607131634
+              },
+              "recall90": {
+                "TP": 24,
+                "FP": 67,
+                "TN": 89,
+                "FN": 2,
+                "accuracy": 0.6208791208791209,
+                "failure_recall": 0.9230769230769231,
+                "failure_precision": 0.26373626373626374,
+                "specificity": 0.5705128205128205,
+                "balanced_accuracy": 0.7467948717948718,
+                "MCC": 0.3454408611617303
+              }
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 723,
+          "n_test": 187,
+          "test_failures": 31,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.43616543469140945
+              },
+              "threshold": 0.1518324607329843,
+              "inner_threshold_metrics": {
+                "TP": 114,
+                "FP": 609,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.15767634854771784,
+                "failure_recall": 1.0,
+                "failure_precision": 0.15767634854771784,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.1657754010695187,
+                "ROC_AUC": 0.5,
+                "Brier": 0.13835951212150982,
+                "log_loss": 0.44936750203591286
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 156,
+                "FN": 31,
+                "accuracy": 0.8342245989304813,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 31,
+                "FP": 156,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.1657754010695187,
+                "failure_recall": 1.0,
+                "failure_precision": 0.1657754010695187,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 27,
+                "FP": 30,
+                "TN": 126,
+                "FN": 4,
+                "accuracy": 0.8181818181818182,
+                "failure_recall": 0.8709677419354839,
+                "failure_precision": 0.47368421052631576,
+                "specificity": 0.8076923076923077,
+                "balanced_accuracy": 0.8393300248138957,
+                "MCC": 0.548259703190774
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 19,
+                "FP": 3,
+                "TN": 153,
+                "FN": 12,
+                "accuracy": 0.9197860962566845,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.8636363636363636,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7968362282878412,
+                "MCC": 0.6852305764690011
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.28400366730282467
+              },
+              "threshold": 0.0975609756097561,
+              "inner_threshold_metrics": {
+                "TP": 104,
+                "FP": 272,
+                "TN": 337,
+                "FN": 10,
+                "accuracy": 0.6099585062240664,
+                "failure_recall": 0.9122807017543859,
+                "failure_precision": 0.2765957446808511,
+                "specificity": 0.5533661740558292,
+                "balanced_accuracy": 0.7328234379051075,
+                "MCC": 0.3396714972587151
+              },
+              "probability": {
+                "AP": 0.7415800279370472,
+                "ROC_AUC": 0.9336228287841191,
+                "Brier": 0.06755078355079584,
+                "log_loss": 0.23660370146331242
+              },
+              "default": {
+                "TP": 19,
+                "FP": 3,
+                "TN": 153,
+                "FN": 12,
+                "accuracy": 0.9197860962566845,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.8636363636363636,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7968362282878412,
+                "MCC": 0.6852305764690011
+              },
+              "recall90": {
+                "TP": 30,
+                "FP": 53,
+                "TN": 103,
+                "FN": 1,
+                "accuracy": 0.7112299465240641,
+                "failure_recall": 0.967741935483871,
+                "failure_precision": 0.3614457831325301,
+                "specificity": 0.6602564102564102,
+                "balanced_accuracy": 0.8139991728701406,
+                "MCC": 0.47005202717349415
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.34308363471235215,
+                "0.1": 0.2837344846214372,
+                "1.0": 0.2784683913960171,
+                "10.0": 0.27872113558941436,
+                "100.0": 0.2787665860665577
+              },
+              "threshold": 0.06276500769796096,
+              "inner_threshold_metrics": {
+                "TP": 103,
+                "FP": 271,
+                "TN": 338,
+                "FN": 11,
+                "accuracy": 0.6099585062240664,
+                "failure_recall": 0.9035087719298246,
+                "failure_precision": 0.27540106951871657,
+                "specificity": 0.555008210180624,
+                "balanced_accuracy": 0.7292584910552242,
+                "MCC": 0.3344013196963584
+              },
+              "probability": {
+                "AP": 0.7324653854230453,
+                "ROC_AUC": 0.9413771712158809,
+                "Brier": 0.06762120756321723,
+                "log_loss": 0.22611307943173717
+              },
+              "default": {
+                "TP": 19,
+                "FP": 3,
+                "TN": 153,
+                "FN": 12,
+                "accuracy": 0.9197860962566845,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.8636363636363636,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7968362282878412,
+                "MCC": 0.6852305764690011
+              },
+              "recall90": {
+                "TP": 31,
+                "FP": 52,
+                "TN": 104,
+                "FN": 0,
+                "accuracy": 0.7219251336898396,
+                "failure_recall": 1.0,
+                "failure_precision": 0.37349397590361444,
+                "specificity": 0.6666666666666666,
+                "balanced_accuracy": 0.8333333333333333,
+                "MCC": 0.4989949738581973
+              }
+            },
+            "B5": {
+              "C": 0.1,
+              "inner_log_losses": {
+                "0.01": 0.3214210588177229,
+                "0.1": 0.2829556025994132,
+                "1.0": 0.2844694801561309,
+                "10.0": 0.2918332835739421,
+                "100.0": 0.2978739569456283
+              },
+              "threshold": 0.05987699232890672,
+              "inner_threshold_metrics": {
+                "TP": 103,
+                "FP": 271,
+                "TN": 338,
+                "FN": 11,
+                "accuracy": 0.6099585062240664,
+                "failure_recall": 0.9035087719298246,
+                "failure_precision": 0.27540106951871657,
+                "specificity": 0.555008210180624,
+                "balanced_accuracy": 0.7292584910552242,
+                "MCC": 0.3344013196963584
+              },
+              "probability": {
+                "AP": 0.7530522613275057,
+                "ROC_AUC": 0.9431348221670803,
+                "Brier": 0.0683503473267056,
+                "log_loss": 0.23497715974767483
+              },
+              "default": {
+                "TP": 19,
+                "FP": 3,
+                "TN": 153,
+                "FN": 12,
+                "accuracy": 0.9197860962566845,
+                "failure_recall": 0.6129032258064516,
+                "failure_precision": 0.8636363636363636,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7968362282878412,
+                "MCC": 0.6852305764690011
+              },
+              "recall90": {
+                "TP": 31,
+                "FP": 78,
+                "TN": 78,
+                "FN": 0,
+                "accuracy": 0.5828877005347594,
+                "failure_recall": 1.0,
+                "failure_precision": 0.28440366972477066,
+                "specificity": 0.5,
+                "balanced_accuracy": 0.75,
+                "MCC": 0.3770965855883414
+              }
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 741,
+          "n_test": 169,
+          "test_failures": 27,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.43883476561145485
+              },
+              "threshold": 0.15397631133671744,
+              "inner_threshold_metrics": {
+                "TP": 118,
+                "FP": 623,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.1592442645074224,
+                "failure_recall": 1.0,
+                "failure_precision": 0.1592442645074224,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.15976331360946747,
+                "ROC_AUC": 0.5,
+                "Brier": 0.13423926664596073,
+                "log_loss": 0.4392781961340081
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 142,
+                "FN": 27,
+                "accuracy": 0.8402366863905325,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 27,
+                "FP": 142,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.15976331360946747,
+                "failure_recall": 1.0,
+                "failure_precision": 0.15976331360946747,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 20,
+                "FP": 33,
+                "TN": 109,
+                "FN": 7,
+                "accuracy": 0.7633136094674556,
+                "failure_recall": 0.7407407407407407,
+                "failure_precision": 0.37735849056603776,
+                "specificity": 0.7676056338028169,
+                "balanced_accuracy": 0.7541731872717787,
+                "MCC": 0.4014383467689282
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 16,
+                "FP": 6,
+                "TN": 136,
+                "FN": 11,
+                "accuracy": 0.8994082840236687,
+                "failure_recall": 0.5925925925925926,
+                "failure_precision": 0.7272727272727273,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.775169535732916,
+                "MCC": 0.5992201282917153
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.26167596456514136
+              },
+              "threshold": 0.11428571428571428,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 195,
+                "TN": 428,
+                "FN": 10,
+                "accuracy": 0.7233468286099866,
+                "failure_recall": 0.9152542372881356,
+                "failure_precision": 0.3564356435643564,
+                "specificity": 0.6869983948635634,
+                "balanced_accuracy": 0.8011263160758495,
+                "MCC": 0.44823458638812197
+              },
+              "probability": {
+                "AP": 0.5792819976614407,
+                "ROC_AUC": 0.8260302556077204,
+                "Brier": 0.09149927450685104,
+                "log_loss": 0.3203254682720217
+              },
+              "default": {
+                "TP": 16,
+                "FP": 6,
+                "TN": 136,
+                "FN": 11,
+                "accuracy": 0.8994082840236687,
+                "failure_recall": 0.5925925925925926,
+                "failure_precision": 0.7272727272727273,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.775169535732916,
+                "MCC": 0.5992201282917153
+              },
+              "recall90": {
+                "TP": 21,
+                "FP": 43,
+                "TN": 99,
+                "FN": 6,
+                "accuracy": 0.7100591715976331,
+                "failure_recall": 0.7777777777777778,
+                "failure_precision": 0.328125,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7374804381846636,
+                "MCC": 0.3587560676167955
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.33141120686861225,
+                "0.1": 0.26099413643863817,
+                "1.0": 0.2533603516972125,
+                "10.0": 0.25362151185066073,
+                "100.0": 0.2536803865027932
+              },
+              "threshold": 0.12084669256385405,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 175,
+                "TN": 448,
+                "FN": 10,
+                "accuracy": 0.7503373819163293,
+                "failure_recall": 0.9152542372881356,
+                "failure_precision": 0.38162544169611307,
+                "specificity": 0.7191011235955056,
+                "balanced_accuracy": 0.8171776804418206,
+                "MCC": 0.47774008734711904
+              },
+              "probability": {
+                "AP": 0.5244992940138138,
+                "ROC_AUC": 0.8239436619718309,
+                "Brier": 0.09466280398047623,
+                "log_loss": 0.33172906933458945
+              },
+              "default": {
+                "TP": 16,
+                "FP": 6,
+                "TN": 136,
+                "FN": 11,
+                "accuracy": 0.8994082840236687,
+                "failure_recall": 0.5925925925925926,
+                "failure_precision": 0.7272727272727273,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.775169535732916,
+                "MCC": 0.5992201282917153
+              },
+              "recall90": {
+                "TP": 21,
+                "FP": 43,
+                "TN": 99,
+                "FN": 6,
+                "accuracy": 0.7100591715976331,
+                "failure_recall": 0.7777777777777778,
+                "failure_precision": 0.328125,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7374804381846636,
+                "MCC": 0.3587560676167955
+              }
+            },
+            "B5": {
+              "C": 10.0,
+              "inner_log_losses": {
+                "0.01": 0.30672705907001974,
+                "0.1": 0.26025027984998367,
+                "1.0": 0.25432968502575576,
+                "10.0": 0.254086048002235,
+                "100.0": 0.254222780606421
+              },
+              "threshold": 0.08769667485197778,
+              "inner_threshold_metrics": {
+                "TP": 108,
+                "FP": 175,
+                "TN": 448,
+                "FN": 10,
+                "accuracy": 0.7503373819163293,
+                "failure_recall": 0.9152542372881356,
+                "failure_precision": 0.38162544169611307,
+                "specificity": 0.7191011235955056,
+                "balanced_accuracy": 0.8171776804418206,
+                "MCC": 0.47774008734711904
+              },
+              "probability": {
+                "AP": 0.577364435046901,
+                "ROC_AUC": 0.8238132498695878,
+                "Brier": 0.09264911943983128,
+                "log_loss": 0.3613161477659858
+              },
+              "default": {
+                "TP": 16,
+                "FP": 6,
+                "TN": 136,
+                "FN": 11,
+                "accuracy": 0.8994082840236687,
+                "failure_recall": 0.5925925925925926,
+                "failure_precision": 0.7272727272727273,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.775169535732916,
+                "MCC": 0.5992201282917153
+              },
+              "recall90": {
+                "TP": 21,
+                "FP": 43,
+                "TN": 99,
+                "FN": 6,
+                "accuracy": 0.7100591715976331,
+                "failure_recall": 0.7777777777777778,
+                "failure_precision": 0.328125,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7374804381846636,
+                "MCC": 0.3587560676167955
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "n_train": 730,
+          "n_test": 180,
+          "test_failures": 30,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.4357627765663199
+              },
+              "threshold": 0.1545138888888889,
+              "inner_threshold_metrics": {
+                "TP": 115,
+                "FP": 615,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.15753424657534246,
+                "failure_recall": 1.0,
+                "failure_precision": 0.15753424657534246,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.16666666666666666,
+                "ROC_AUC": 0.5,
+                "Brier": 0.13897228998561337,
+                "log_loss": 0.4508706229097969
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 150,
+                "FN": 30,
+                "accuracy": 0.8333333333333334,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 30,
+                "FP": 150,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.16666666666666666,
+                "failure_recall": 1.0,
+                "failure_precision": 0.16666666666666666,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 26,
+                "FP": 34,
+                "TN": 116,
+                "FN": 4,
+                "accuracy": 0.7888888888888889,
+                "failure_recall": 0.8666666666666667,
+                "failure_precision": 0.43333333333333335,
+                "specificity": 0.7733333333333333,
+                "balanced_accuracy": 0.8200000000000001,
+                "MCC": 0.5059644256269407
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.26616443304914145
+              },
+              "threshold": 0.09523809523809523,
+              "inner_threshold_metrics": {
+                "TP": 105,
+                "FP": 270,
+                "TN": 345,
+                "FN": 10,
+                "accuracy": 0.6164383561643836,
+                "failure_recall": 0.9130434782608695,
+                "failure_precision": 0.28,
+                "specificity": 0.5609756097560976,
+                "balanced_accuracy": 0.7370095440084836,
+                "MCC": 0.3455035372873564
+              },
+              "probability": {
+                "AP": 0.5865079365079364,
+                "ROC_AUC": 0.8959999999999999,
+                "Brier": 0.09306833125267906,
+                "log_loss": 0.2991475145190509
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 29,
+                "FP": 55,
+                "TN": 95,
+                "FN": 1,
+                "accuracy": 0.6888888888888889,
+                "failure_recall": 0.9666666666666667,
+                "failure_precision": 0.34523809523809523,
+                "specificity": 0.6333333333333333,
+                "balanced_accuracy": 0.8,
+                "MCC": 0.4482107285003976
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3338147305601266,
+                "0.1": 0.26722124269901865,
+                "1.0": 0.2602299562873775,
+                "10.0": 0.2603277629875435,
+                "100.0": 0.26035772146104097
+              },
+              "threshold": 0.05766112903870168,
+              "inner_threshold_metrics": {
+                "TP": 104,
+                "FP": 242,
+                "TN": 373,
+                "FN": 11,
+                "accuracy": 0.6534246575342466,
+                "failure_recall": 0.9043478260869565,
+                "failure_precision": 0.30057803468208094,
+                "specificity": 0.6065040650406504,
+                "balanced_accuracy": 0.7554259455638035,
+                "MCC": 0.37271581575981033
+              },
+              "probability": {
+                "AP": 0.5432208994708996,
+                "ROC_AUC": 0.892,
+                "Brier": 0.09206857343031116,
+                "log_loss": 0.2896350343933051
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 44,
+                "TN": 106,
+                "FN": 2,
+                "accuracy": 0.7444444444444445,
+                "failure_recall": 0.9333333333333333,
+                "failure_precision": 0.3888888888888889,
+                "specificity": 0.7066666666666667,
+                "balanced_accuracy": 0.8200000000000001,
+                "MCC": 0.48686449556014766
+              }
+            },
+            "B5": {
+              "C": 0.1,
+              "inner_log_losses": {
+                "0.01": 0.3067392860278861,
+                "0.1": 0.2647326641698718,
+                "1.0": 0.26539940043373167,
+                "10.0": 0.2718834142016819,
+                "100.0": 0.2776418151019035
+              },
+              "threshold": 0.058986100690673594,
+              "inner_threshold_metrics": {
+                "TP": 104,
+                "FP": 261,
+                "TN": 354,
+                "FN": 11,
+                "accuracy": 0.6273972602739726,
+                "failure_recall": 0.9043478260869565,
+                "failure_precision": 0.28493150684931506,
+                "specificity": 0.5756097560975609,
+                "balanced_accuracy": 0.7399787910922587,
+                "MCC": 0.34970067491506956
+              },
+              "probability": {
+                "AP": 0.5406249999999999,
+                "ROC_AUC": 0.8866666666666667,
+                "Brier": 0.09263035954955122,
+                "log_loss": 0.29805077336344055
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 56,
+                "TN": 94,
+                "FN": 2,
+                "accuracy": 0.6777777777777778,
+                "failure_recall": 0.9333333333333333,
+                "failure_precision": 0.3333333333333333,
+                "specificity": 0.6266666666666667,
+                "balanced_accuracy": 0.78,
+                "MCC": 0.4183300132670378
+              }
+            }
+          }
+        }
+      ],
+      "AP_differences_vs_B3": {
+        "B4-B3": {
+          "replicates": 4000,
+          "AP_difference": -0.007926001044206932,
+          "95_percentile_interval": [
+            -0.04931026916927675,
+            0.03053342397274204
+          ]
+        },
+        "B5-B3": {
+          "replicates": 4000,
+          "AP_difference": 0.011378543599805946,
+          "95_percentile_interval": [
+            -0.03829136259534262,
+            0.05906853979200312
+          ]
+        }
+      }
+    },
+    "operational": {
+      "n": 945,
+      "failures": 180,
+      "pooled": {
+        "B0": {
+          "default": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 765,
+            "FN": 180,
+            "accuracy": 0.8095238095238095,
+            "failure_recall": 0.0,
+            "failure_precision": null,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5,
+            "MCC": 0.0
+          },
+          "probability": {
+            "AP": 0.18066218487394958,
+            "ROC_AUC": 0.47069716775599124,
+            "Brier": 0.15434795287933623,
+            "log_loss": 0.48740746155206977
+          },
+          "recall90": {
+            "TP": 180,
+            "FP": 765,
+            "TN": 0,
+            "FN": 0,
+            "accuracy": 0.19047619047619047,
+            "failure_recall": 1.0,
+            "failure_precision": 0.19047619047619047,
+            "specificity": 0.0,
+            "balanced_accuracy": 0.5,
+            "MCC": 0.0
+          },
+          "calibration": [
+            {
+              "bin": 1,
+              "n": 945,
+              "mean_p": 0.19046125116713353,
+              "observed_failure_rate": 0.19047619047619047
+            }
+          ]
+        },
+        "B1": {
+          "default": {
+            "TP": 149,
+            "FP": 166,
+            "TN": 599,
+            "FN": 31,
+            "accuracy": 0.7915343915343915,
+            "failure_recall": 0.8277777777777777,
+            "failure_precision": 0.473015873015873,
+            "specificity": 0.7830065359477124,
+            "balanced_accuracy": 0.8053921568627451,
+            "MCC": 0.5087791359227762
+          }
+        },
+        "B2": {
+          "default": {
+            "TP": 99,
+            "FP": 27,
+            "TN": 738,
+            "FN": 81,
+            "accuracy": 0.8857142857142857,
+            "failure_recall": 0.55,
+            "failure_precision": 0.7857142857142857,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7573529411764706,
+            "MCC": 0.5945643676931176
+          }
+        },
+        "B3": {
+          "default": {
+            "TP": 99,
+            "FP": 27,
+            "TN": 738,
+            "FN": 81,
+            "accuracy": 0.8857142857142857,
+            "failure_recall": 0.55,
+            "failure_precision": 0.7857142857142857,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7573529411764706,
+            "MCC": 0.5945643676931176
+          },
+          "probability": {
+            "AP": 0.6473634685416135,
+            "ROC_AUC": 0.883035584604212,
+            "Brier": 0.0918773335692168,
+            "log_loss": 0.30572859404151254
+          },
+          "recall90": {
+            "TP": 160,
+            "FP": 231,
+            "TN": 534,
+            "FN": 20,
+            "accuracy": 0.7343915343915344,
+            "failure_recall": 0.8888888888888888,
+            "failure_precision": 0.4092071611253197,
+            "specificity": 0.6980392156862745,
+            "balanced_accuracy": 0.7934640522875817,
+            "MCC": 0.46795987351534407
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 516,
+              "mean_p": 0.046575617961094044,
+              "observed_failure_rate": 0.03488372093023256
+            },
+            {
+              "bin": 1,
+              "n": 177,
+              "mean_p": 0.1624826777529048,
+              "observed_failure_rate": 0.12994350282485875
+            },
+            {
+              "bin": 2,
+              "n": 38,
+              "mean_p": 0.27358490566037746,
+              "observed_failure_rate": 0.3684210526315789
+            },
+            {
+              "bin": 3,
+              "n": 88,
+              "mean_p": 0.3457868782161235,
+              "observed_failure_rate": 0.29545454545454547
+            },
+            {
+              "bin": 7,
+              "n": 89,
+              "mean_p": 0.7510069959720159,
+              "observed_failure_rate": 0.797752808988764
+            },
+            {
+              "bin": 8,
+              "n": 37,
+              "mean_p": 0.8296787353391127,
+              "observed_failure_rate": 0.7567567567567568
+            }
+          ]
+        },
+        "B4": {
+          "default": {
+            "TP": 99,
+            "FP": 27,
+            "TN": 738,
+            "FN": 81,
+            "accuracy": 0.8857142857142857,
+            "failure_recall": 0.55,
+            "failure_precision": 0.7857142857142857,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7573529411764706,
+            "MCC": 0.5945643676931176
+          },
+          "probability": {
+            "AP": 0.6519556974543437,
+            "ROC_AUC": 0.8862890341321714,
+            "Brier": 0.09267761324401545,
+            "log_loss": 0.30438142537086965
+          },
+          "recall90": {
+            "TP": 160,
+            "FP": 256,
+            "TN": 509,
+            "FN": 20,
+            "accuracy": 0.707936507936508,
+            "failure_recall": 0.8888888888888888,
+            "failure_precision": 0.38461538461538464,
+            "specificity": 0.665359477124183,
+            "balanced_accuracy": 0.7771241830065359,
+            "MCC": 0.4384265946119684
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 567,
+              "mean_p": 0.03312425416112918,
+              "observed_failure_rate": 0.03527336860670194
+            },
+            {
+              "bin": 1,
+              "n": 88,
+              "mean_p": 0.18641274348682343,
+              "observed_failure_rate": 0.1590909090909091
+            },
+            {
+              "bin": 2,
+              "n": 101,
+              "mean_p": 0.22879836017547753,
+              "observed_failure_rate": 0.24752475247524752
+            },
+            {
+              "bin": 4,
+              "n": 63,
+              "mean_p": 0.4726597341682585,
+              "observed_failure_rate": 0.3492063492063492
+            },
+            {
+              "bin": 6,
+              "n": 39,
+              "mean_p": 0.685151466902949,
+              "observed_failure_rate": 0.8205128205128205
+            },
+            {
+              "bin": 7,
+              "n": 87,
+              "mean_p": 0.7490775868030871,
+              "observed_failure_rate": 0.7701149425287356
+            }
+          ]
+        },
+        "B5": {
+          "default": {
+            "TP": 99,
+            "FP": 27,
+            "TN": 738,
+            "FN": 81,
+            "accuracy": 0.8857142857142857,
+            "failure_recall": 0.55,
+            "failure_precision": 0.7857142857142857,
+            "specificity": 0.9647058823529412,
+            "balanced_accuracy": 0.7573529411764706,
+            "MCC": 0.5945643676931176
+          },
+          "probability": {
+            "AP": 0.6415562374903394,
+            "ROC_AUC": 0.8807334785766158,
+            "Brier": 0.09225397594844865,
+            "log_loss": 0.3115245642303993
+          },
+          "recall90": {
+            "TP": 161,
+            "FP": 280,
+            "TN": 485,
+            "FN": 19,
+            "accuracy": 0.6835978835978836,
+            "failure_recall": 0.8944444444444445,
+            "failure_precision": 0.36507936507936506,
+            "specificity": 0.6339869281045751,
+            "balanced_accuracy": 0.7642156862745098,
+            "MCC": 0.41593072261263886
+          },
+          "calibration": [
+            {
+              "bin": 0,
+              "n": 567,
+              "mean_p": 0.03642020823962288,
+              "observed_failure_rate": 0.03527336860670194
+            },
+            {
+              "bin": 1,
+              "n": 88,
+              "mean_p": 0.1680908976189439,
+              "observed_failure_rate": 0.17045454545454544
+            },
+            {
+              "bin": 2,
+              "n": 88,
+              "mean_p": 0.23901891661691294,
+              "observed_failure_rate": 0.26136363636363635
+            },
+            {
+              "bin": 3,
+              "n": 64,
+              "mean_p": 0.3469639191561879,
+              "observed_failure_rate": 0.328125
+            },
+            {
+              "bin": 4,
+              "n": 12,
+              "mean_p": 0.40523338487353283,
+              "observed_failure_rate": 0.16666666666666666
+            },
+            {
+              "bin": 6,
+              "n": 13,
+              "mean_p": 0.6804472548567999,
+              "observed_failure_rate": 0.8461538461538461
+            },
+            {
+              "bin": 7,
+              "n": 76,
+              "mean_p": 0.7497020769043622,
+              "observed_failure_rate": 0.7894736842105263
+            },
+            {
+              "bin": 8,
+              "n": 37,
+              "mean_p": 0.8274118650694955,
+              "observed_failure_rate": 0.7567567567567568
+            }
+          ]
+        }
+      },
+      "folds": [
+        {
+          "fold": 1,
+          "n_train": 750,
+          "n_test": 195,
+          "test_failures": 34,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.49519824274790075
+              },
+              "threshold": 0.18333333333333332,
+              "inner_threshold_metrics": {
+                "TP": 146,
+                "FP": 604,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.19466666666666665,
+                "failure_recall": 1.0,
+                "failure_precision": 0.19466666666666665,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.17435897435897435,
+                "ROC_AUC": 0.5,
+                "Brier": 0.1443703247863248,
+                "log_loss": 0.4640830988093887
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 161,
+                "FN": 34,
+                "accuracy": 0.8256410256410256,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 34,
+                "FP": 161,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.17435897435897435,
+                "failure_recall": 1.0,
+                "failure_precision": 0.17435897435897435,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 26,
+                "FP": 39,
+                "TN": 122,
+                "FN": 8,
+                "accuracy": 0.7589743589743589,
+                "failure_recall": 0.7647058823529411,
+                "failure_precision": 0.4,
+                "specificity": 0.7577639751552795,
+                "balanced_accuracy": 0.7612349287541103,
+                "MCC": 0.4205186699446449
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 20,
+                "FP": 6,
+                "TN": 155,
+                "FN": 14,
+                "accuracy": 0.8974358974358975,
+                "failure_recall": 0.5882352941176471,
+                "failure_precision": 0.7692307692307693,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.7754841066861528,
+                "MCC": 0.6149628975732127
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.3077489649070269
+              },
+              "threshold": 0.14634146341463414,
+              "inner_threshold_metrics": {
+                "TP": 132,
+                "FP": 168,
+                "TN": 436,
+                "FN": 14,
+                "accuracy": 0.7573333333333333,
+                "failure_recall": 0.9041095890410958,
+                "failure_precision": 0.44,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8129819468384287,
+                "MCC": 0.5059146973256389
+              },
+              "probability": {
+                "AP": 0.602310924369748,
+                "ROC_AUC": 0.8776032151991232,
+                "Brier": 0.09178994082840237,
+                "log_loss": 0.3078585478264298
+              },
+              "default": {
+                "TP": 20,
+                "FP": 6,
+                "TN": 155,
+                "FN": 14,
+                "accuracy": 0.8974358974358975,
+                "failure_recall": 0.5882352941176471,
+                "failure_precision": 0.7692307692307693,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.7754841066861528,
+                "MCC": 0.6149628975732127
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 50,
+                "TN": 111,
+                "FN": 6,
+                "accuracy": 0.7128205128205128,
+                "failure_recall": 0.8235294117647058,
+                "failure_precision": 0.358974358974359,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7564852027767628,
+                "MCC": 0.39728711011386125
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3764659302125927,
+                "0.1": 0.3097416573287791,
+                "1.0": 0.3036266672673998,
+                "10.0": 0.3039046455252778,
+                "100.0": 0.30395676521198295
+              },
+              "threshold": 0.1451843209219867,
+              "inner_threshold_metrics": {
+                "TP": 132,
+                "FP": 168,
+                "TN": 436,
+                "FN": 14,
+                "accuracy": 0.7573333333333333,
+                "failure_recall": 0.9041095890410958,
+                "failure_precision": 0.44,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8129819468384287,
+                "MCC": 0.5059146973256389
+              },
+              "probability": {
+                "AP": 0.6048480930833873,
+                "ROC_AUC": 0.8752283522104494,
+                "Brier": 0.09181526144568387,
+                "log_loss": 0.3049906796640034
+              },
+              "default": {
+                "TP": 20,
+                "FP": 6,
+                "TN": 155,
+                "FN": 14,
+                "accuracy": 0.8974358974358975,
+                "failure_recall": 0.5882352941176471,
+                "failure_precision": 0.7692307692307693,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.7754841066861528,
+                "MCC": 0.6149628975732127
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 50,
+                "TN": 111,
+                "FN": 6,
+                "accuracy": 0.7128205128205128,
+                "failure_recall": 0.8235294117647058,
+                "failure_precision": 0.358974358974359,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7564852027767628,
+                "MCC": 0.39728711011386125
+              }
+            },
+            "B5": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3548377299468857,
+                "0.1": 0.30754264546110766,
+                "1.0": 0.30653445538038115,
+                "10.0": 0.3120295695835657,
+                "100.0": 0.31695894616508263
+              },
+              "threshold": 0.13283663014143607,
+              "inner_threshold_metrics": {
+                "TP": 132,
+                "FP": 168,
+                "TN": 436,
+                "FN": 14,
+                "accuracy": 0.7573333333333333,
+                "failure_recall": 0.9041095890410958,
+                "failure_precision": 0.44,
+                "specificity": 0.7218543046357616,
+                "balanced_accuracy": 0.8129819468384287,
+                "MCC": 0.5059146973256389
+              },
+              "probability": {
+                "AP": 0.6048480930833873,
+                "ROC_AUC": 0.8752283522104494,
+                "Brier": 0.09180950504870279,
+                "log_loss": 0.3071507540211831
+              },
+              "default": {
+                "TP": 20,
+                "FP": 6,
+                "TN": 155,
+                "FN": 14,
+                "accuracy": 0.8974358974358975,
+                "failure_recall": 0.5882352941176471,
+                "failure_precision": 0.7692307692307693,
+                "specificity": 0.9627329192546584,
+                "balanced_accuracy": 0.7754841066861528,
+                "MCC": 0.6149628975732127
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 50,
+                "TN": 111,
+                "FN": 6,
+                "accuracy": 0.7128205128205128,
+                "failure_recall": 0.8235294117647058,
+                "failure_precision": 0.358974358974359,
+                "specificity": 0.6894409937888198,
+                "balanced_accuracy": 0.7564852027767628,
+                "MCC": 0.39728711011386125
+              }
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 750,
+          "n_test": 195,
+          "test_failures": 39,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.48557656393165244
+              },
+              "threshold": 0.17094017094017094,
+              "inner_threshold_metrics": {
+                "TP": 141,
+                "FP": 609,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.188,
+                "failure_recall": 1.0,
+                "failure_precision": 0.188,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.2,
+                "ROC_AUC": 0.5,
+                "Brier": 0.16014399999999998,
+                "log_loss": 0.5008666142868048
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 156,
+                "FN": 39,
+                "accuracy": 0.8,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 39,
+                "FP": 156,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.2,
+                "failure_recall": 1.0,
+                "failure_precision": 0.2,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 35,
+                "FP": 30,
+                "TN": 126,
+                "FN": 4,
+                "accuracy": 0.8256410256410256,
+                "failure_recall": 0.8974358974358975,
+                "failure_precision": 0.5384615384615384,
+                "specificity": 0.8076923076923077,
+                "balanced_accuracy": 0.8525641025641026,
+                "MCC": 0.5983211225424633
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 22,
+                "FP": 4,
+                "TN": 152,
+                "FN": 17,
+                "accuracy": 0.8923076923076924,
+                "failure_recall": 0.5641025641025641,
+                "failure_precision": 0.8461538461538461,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7692307692307692,
+                "MCC": 0.6336059750618254
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.3167715365808111
+              },
+              "threshold": 0.11904761904761904,
+              "inner_threshold_metrics": {
+                "TP": 127,
+                "FP": 235,
+                "TN": 374,
+                "FN": 14,
+                "accuracy": 0.668,
+                "failure_recall": 0.900709219858156,
+                "failure_precision": 0.35082872928176795,
+                "specificity": 0.6141215106732348,
+                "balanced_accuracy": 0.7574153652656954,
+                "MCC": 0.40254322056391223
+              },
+              "probability": {
+                "AP": 0.761801446416831,
+                "ROC_AUC": 0.9337606837606838,
+                "Brier": 0.08091715976331361,
+                "log_loss": 0.2709791835708113
+              },
+              "default": {
+                "TP": 22,
+                "FP": 4,
+                "TN": 152,
+                "FN": 17,
+                "accuracy": 0.8923076923076924,
+                "failure_recall": 0.5641025641025641,
+                "failure_precision": 0.8461538461538461,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7692307692307692,
+                "MCC": 0.6336059750618254
+              },
+              "recall90": {
+                "TP": 37,
+                "FP": 41,
+                "TN": 115,
+                "FN": 2,
+                "accuracy": 0.7794871794871795,
+                "failure_recall": 0.9487179487179487,
+                "failure_precision": 0.47435897435897434,
+                "specificity": 0.7371794871794872,
+                "balanced_accuracy": 0.842948717948718,
+                "MCC": 0.5600329112773506
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3779509284323079,
+                "0.1": 0.318519299515168,
+                "1.0": 0.3135134670234438,
+                "10.0": 0.31365414580719425,
+                "100.0": 0.31368260305835155
+              },
+              "threshold": 0.07946213076305975,
+              "inner_threshold_metrics": {
+                "TP": 127,
+                "FP": 242,
+                "TN": 367,
+                "FN": 14,
+                "accuracy": 0.6586666666666666,
+                "failure_recall": 0.900709219858156,
+                "failure_precision": 0.34417344173441733,
+                "specificity": 0.6026272577996716,
+                "balanced_accuracy": 0.7516682388289138,
+                "MCC": 0.3933697296755346
+              },
+              "probability": {
+                "AP": 0.7611021457175303,
+                "ROC_AUC": 0.9294871794871795,
+                "Brier": 0.08184582534632066,
+                "log_loss": 0.27020131963962474
+              },
+              "default": {
+                "TP": 22,
+                "FP": 4,
+                "TN": 152,
+                "FN": 17,
+                "accuracy": 0.8923076923076924,
+                "failure_recall": 0.5641025641025641,
+                "failure_precision": 0.8461538461538461,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7692307692307692,
+                "MCC": 0.6336059750618254
+              },
+              "recall90": {
+                "TP": 37,
+                "FP": 54,
+                "TN": 102,
+                "FN": 2,
+                "accuracy": 0.7128205128205128,
+                "failure_recall": 0.9487179487179487,
+                "failure_precision": 0.4065934065934066,
+                "specificity": 0.6538461538461539,
+                "balanced_accuracy": 0.8012820512820513,
+                "MCC": 0.48312609114938254
+              }
+            },
+            "B5": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3593614948200105,
+                "0.1": 0.3164664157674187,
+                "1.0": 0.3144247220524796,
+                "10.0": 0.31917922698842843,
+                "100.0": 0.32462986848966346
+              },
+              "threshold": 0.0816803054151546,
+              "inner_threshold_metrics": {
+                "TP": 127,
+                "FP": 254,
+                "TN": 355,
+                "FN": 14,
+                "accuracy": 0.6426666666666667,
+                "failure_recall": 0.900709219858156,
+                "failure_precision": 0.3333333333333333,
+                "specificity": 0.5829228243021346,
+                "balanced_accuracy": 0.7418160220801453,
+                "MCC": 0.37797023446230477
+              },
+              "probability": {
+                "AP": 0.7607604646066184,
+                "ROC_AUC": 0.9294871794871795,
+                "Brier": 0.08070672602907411,
+                "log_loss": 0.2651293871742468
+              },
+              "default": {
+                "TP": 22,
+                "FP": 4,
+                "TN": 152,
+                "FN": 17,
+                "accuracy": 0.8923076923076924,
+                "failure_recall": 0.5641025641025641,
+                "failure_precision": 0.8461538461538461,
+                "specificity": 0.9743589743589743,
+                "balanced_accuracy": 0.7692307692307692,
+                "MCC": 0.6336059750618254
+              },
+              "recall90": {
+                "TP": 37,
+                "FP": 67,
+                "TN": 89,
+                "FN": 2,
+                "accuracy": 0.6461538461538462,
+                "failure_recall": 0.9487179487179487,
+                "failure_precision": 0.3557692307692308,
+                "specificity": 0.5705128205128205,
+                "balanced_accuracy": 0.7596153846153846,
+                "MCC": 0.4163107806712764
+              }
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 750,
+          "n_test": 195,
+          "test_failures": 39,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.4846136321416016
+              },
+              "threshold": 0.17666666666666667,
+              "inner_threshold_metrics": {
+                "TP": 141,
+                "FP": 609,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.188,
+                "failure_recall": 1.0,
+                "failure_precision": 0.188,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.2,
+                "ROC_AUC": 0.5,
+                "Brier": 0.16014399999999998,
+                "log_loss": 0.5008666142868048
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 156,
+                "FN": 39,
+                "accuracy": 0.8,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 39,
+                "FP": 156,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.2,
+                "failure_recall": 1.0,
+                "failure_precision": 0.2,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 35,
+                "FP": 30,
+                "TN": 126,
+                "FN": 4,
+                "accuracy": 0.8256410256410256,
+                "failure_recall": 0.8974358974358975,
+                "failure_precision": 0.5384615384615384,
+                "specificity": 0.8076923076923077,
+                "balanced_accuracy": 0.8525641025641026,
+                "MCC": 0.5983211225424633
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 23,
+                "FP": 3,
+                "TN": 153,
+                "FN": 16,
+                "accuracy": 0.9025641025641026,
+                "failure_recall": 0.5897435897435898,
+                "failure_precision": 0.8846153846153846,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7852564102564102,
+                "MCC": 0.6713206164345531
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.3222543551258558
+              },
+              "threshold": 0.11904761904761904,
+              "inner_threshold_metrics": {
+                "TP": 128,
+                "FP": 272,
+                "TN": 337,
+                "FN": 13,
+                "accuracy": 0.62,
+                "failure_recall": 0.9078014184397163,
+                "failure_precision": 0.32,
+                "specificity": 0.5533661740558292,
+                "balanced_accuracy": 0.7305837962477728,
+                "MCC": 0.3611710780109575
+              },
+              "probability": {
+                "AP": 0.7915844838921763,
+                "ROC_AUC": 0.9455128205128206,
+                "Brier": 0.07519723865877713,
+                "log_loss": 0.2570534795152064
+              },
+              "default": {
+                "TP": 23,
+                "FP": 3,
+                "TN": 153,
+                "FN": 16,
+                "accuracy": 0.9025641025641026,
+                "failure_recall": 0.5897435897435898,
+                "failure_precision": 0.8846153846153846,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7852564102564102,
+                "MCC": 0.6713206164345531
+              },
+              "recall90": {
+                "TP": 38,
+                "FP": 53,
+                "TN": 103,
+                "FN": 1,
+                "accuracy": 0.7230769230769231,
+                "failure_recall": 0.9743589743589743,
+                "failure_precision": 0.4175824175824176,
+                "specificity": 0.6602564102564102,
+                "balanced_accuracy": 0.8173076923076923,
+                "MCC": 0.5088242874871156
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.37970065652179535,
+                "0.1": 0.3225362432008577,
+                "1.0": 0.31777369616552265,
+                "10.0": 0.3179094562413686,
+                "100.0": 0.317935968727569
+              },
+              "threshold": 0.08500594885996503,
+              "inner_threshold_metrics": {
+                "TP": 127,
+                "FP": 233,
+                "TN": 376,
+                "FN": 14,
+                "accuracy": 0.6706666666666666,
+                "failure_recall": 0.900709219858156,
+                "failure_precision": 0.3527777777777778,
+                "specificity": 0.6174055829228243,
+                "balanced_accuracy": 0.7590574013904902,
+                "MCC": 0.4051918012972412
+              },
+              "probability": {
+                "AP": 0.7965811965811965,
+                "ROC_AUC": 0.9487179487179487,
+                "Brier": 0.0753686930591378,
+                "log_loss": 0.24894084765088142
+              },
+              "default": {
+                "TP": 23,
+                "FP": 3,
+                "TN": 153,
+                "FN": 16,
+                "accuracy": 0.9025641025641026,
+                "failure_recall": 0.5897435897435898,
+                "failure_precision": 0.8846153846153846,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7852564102564102,
+                "MCC": 0.6713206164345531
+              },
+              "recall90": {
+                "TP": 38,
+                "FP": 53,
+                "TN": 103,
+                "FN": 1,
+                "accuracy": 0.7230769230769231,
+                "failure_recall": 0.9743589743589743,
+                "failure_precision": 0.4175824175824176,
+                "specificity": 0.6602564102564102,
+                "balanced_accuracy": 0.8173076923076923,
+                "MCC": 0.5088242874871156
+              }
+            },
+            "B5": {
+              "C": 0.1,
+              "inner_log_losses": {
+                "0.01": 0.36248313719921826,
+                "0.1": 0.32208699230583937,
+                "1.0": 0.32300550293648206,
+                "10.0": 0.329567759363045,
+                "100.0": 0.33523001787357376
+              },
+              "threshold": 0.08263203431990228,
+              "inner_threshold_metrics": {
+                "TP": 127,
+                "FP": 263,
+                "TN": 346,
+                "FN": 14,
+                "accuracy": 0.6306666666666667,
+                "failure_recall": 0.900709219858156,
+                "failure_precision": 0.32564102564102565,
+                "specificity": 0.5681444991789819,
+                "balanced_accuracy": 0.734426859518569,
+                "MCC": 0.366667159366755
+              },
+              "probability": {
+                "AP": 0.7976495726495726,
+                "ROC_AUC": 0.9508547008547008,
+                "Brier": 0.07601270617825703,
+                "log_loss": 0.25678150661383004
+              },
+              "default": {
+                "TP": 23,
+                "FP": 3,
+                "TN": 153,
+                "FN": 16,
+                "accuracy": 0.9025641025641026,
+                "failure_recall": 0.5897435897435898,
+                "failure_precision": 0.8846153846153846,
+                "specificity": 0.9807692307692307,
+                "balanced_accuracy": 0.7852564102564102,
+                "MCC": 0.6713206164345531
+              },
+              "recall90": {
+                "TP": 38,
+                "FP": 53,
+                "TN": 103,
+                "FN": 1,
+                "accuracy": 0.7230769230769231,
+                "failure_recall": 0.9743589743589743,
+                "failure_precision": 0.4175824175824176,
+                "specificity": 0.6602564102564102,
+                "balanced_accuracy": 0.8173076923076923,
+                "MCC": 0.5088242874871156
+              }
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 765,
+          "n_test": 180,
+          "test_failures": 38,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.4802640147049945
+              },
+              "threshold": 0.18,
+              "inner_threshold_metrics": {
+                "TP": 142,
+                "FP": 623,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.18562091503267975,
+                "failure_recall": 1.0,
+                "failure_precision": 0.18562091503267975,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.2111111111111111,
+                "ROC_AUC": 0.5,
+                "Brier": 0.1671929599726601,
+                "log_loss": 0.5175034235117233
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 142,
+                "FN": 38,
+                "accuracy": 0.7888888888888889,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 38,
+                "FP": 142,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.2111111111111111,
+                "failure_recall": 1.0,
+                "failure_precision": 0.2111111111111111,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 27,
+                "FP": 33,
+                "TN": 109,
+                "FN": 11,
+                "accuracy": 0.7555555555555555,
+                "failure_recall": 0.7105263157894737,
+                "failure_precision": 0.45,
+                "specificity": 0.7676056338028169,
+                "balanced_accuracy": 0.7390659747961452,
+                "MCC": 0.413921025402879
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 18,
+                "FP": 6,
+                "TN": 136,
+                "FN": 20,
+                "accuracy": 0.8555555555555555,
+                "failure_recall": 0.47368421052631576,
+                "failure_precision": 0.75,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.7157153446997776,
+                "MCC": 0.517939562307775
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.28256956132498523
+              },
+              "threshold": 0.13953488372093023,
+              "inner_threshold_metrics": {
+                "TP": 131,
+                "FP": 175,
+                "TN": 448,
+                "FN": 11,
+                "accuracy": 0.7568627450980392,
+                "failure_recall": 0.9225352112676056,
+                "failure_precision": 0.42810457516339867,
+                "specificity": 0.7191011235955056,
+                "balanced_accuracy": 0.8208181674315556,
+                "MCC": 0.5092254362435608
+              },
+              "probability": {
+                "AP": 0.5834551656920078,
+                "ROC_AUC": 0.8146775389177168,
+                "Brier": 0.12077845021953246,
+                "log_loss": 0.3997339539337155
+              },
+              "default": {
+                "TP": 18,
+                "FP": 6,
+                "TN": 136,
+                "FN": 20,
+                "accuracy": 0.8555555555555555,
+                "failure_recall": 0.47368421052631576,
+                "failure_precision": 0.75,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.7157153446997776,
+                "MCC": 0.517939562307775
+              },
+              "recall90": {
+                "TP": 29,
+                "FP": 43,
+                "TN": 99,
+                "FN": 9,
+                "accuracy": 0.7111111111111111,
+                "failure_recall": 0.7631578947368421,
+                "failure_precision": 0.4027777777777778,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7301704966641958,
+                "MCC": 0.3834753875658667
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.35676123349802435,
+                "0.1": 0.2842162322511629,
+                "1.0": 0.2764477095537287,
+                "10.0": 0.27667540043053435,
+                "100.0": 0.2767295813298416
+              },
+              "threshold": 0.15333873049864555,
+              "inner_threshold_metrics": {
+                "TP": 131,
+                "FP": 175,
+                "TN": 448,
+                "FN": 11,
+                "accuracy": 0.7568627450980392,
+                "failure_recall": 0.9225352112676056,
+                "failure_precision": 0.42810457516339867,
+                "specificity": 0.7191011235955056,
+                "balanced_accuracy": 0.8208181674315556,
+                "MCC": 0.5092254362435608
+              },
+              "probability": {
+                "AP": 0.5895801688564847,
+                "ROC_AUC": 0.8246849518161602,
+                "Brier": 0.12485604445302378,
+                "log_loss": 0.4170222422710244
+              },
+              "default": {
+                "TP": 18,
+                "FP": 6,
+                "TN": 136,
+                "FN": 20,
+                "accuracy": 0.8555555555555555,
+                "failure_recall": 0.47368421052631576,
+                "failure_precision": 0.75,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.7157153446997776,
+                "MCC": 0.517939562307775
+              },
+              "recall90": {
+                "TP": 29,
+                "FP": 43,
+                "TN": 99,
+                "FN": 9,
+                "accuracy": 0.7111111111111111,
+                "failure_recall": 0.7631578947368421,
+                "failure_precision": 0.4027777777777778,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7301704966641958,
+                "MCC": 0.3834753875658667
+              }
+            },
+            "B5": {
+              "C": 10.0,
+              "inner_log_losses": {
+                "0.01": 0.33381364239563643,
+                "0.1": 0.28272259245135795,
+                "1.0": 0.2758173205009751,
+                "10.0": 0.2753030930684112,
+                "100.0": 0.2754718300042293
+              },
+              "threshold": 0.11990005497192105,
+              "inner_threshold_metrics": {
+                "TP": 129,
+                "FP": 167,
+                "TN": 456,
+                "FN": 13,
+                "accuracy": 0.7647058823529411,
+                "failure_recall": 0.9084507042253521,
+                "failure_precision": 0.4358108108108108,
+                "specificity": 0.7319422150882825,
+                "balanced_accuracy": 0.8201964596568173,
+                "MCC": 0.51121364827405
+              },
+              "probability": {
+                "AP": 0.586299397483608,
+                "ROC_AUC": 0.8157894736842105,
+                "Brier": 0.12249699531259838,
+                "log_loss": 0.4447218146580102
+              },
+              "default": {
+                "TP": 18,
+                "FP": 6,
+                "TN": 136,
+                "FN": 20,
+                "accuracy": 0.8555555555555555,
+                "failure_recall": 0.47368421052631576,
+                "failure_precision": 0.75,
+                "specificity": 0.9577464788732394,
+                "balanced_accuracy": 0.7157153446997776,
+                "MCC": 0.517939562307775
+              },
+              "recall90": {
+                "TP": 29,
+                "FP": 43,
+                "TN": 99,
+                "FN": 9,
+                "accuracy": 0.7111111111111111,
+                "failure_recall": 0.7631578947368421,
+                "failure_precision": 0.4027777777777778,
+                "specificity": 0.6971830985915493,
+                "balanced_accuracy": 0.7301704966641958,
+                "MCC": 0.3834753875658667
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "n_train": 765,
+          "n_test": 180,
+          "test_failures": 30,
+          "models": {
+            "B0": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.4955934684416436
+              },
+              "threshold": 0.18833333333333332,
+              "inner_threshold_metrics": {
+                "TP": 150,
+                "FP": 615,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.19607843137254902,
+                "failure_recall": 1.0,
+                "failure_precision": 0.19607843137254902,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "probability": {
+                "AP": 0.16666666666666666,
+                "ROC_AUC": 0.5,
+                "Brier": 0.13975394079200312,
+                "log_loss": 0.45341806163839493
+              },
+              "default": {
+                "TP": 0,
+                "FP": 0,
+                "TN": 150,
+                "FN": 30,
+                "accuracy": 0.8333333333333334,
+                "failure_recall": 0.0,
+                "failure_precision": null,
+                "specificity": 1.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              },
+              "recall90": {
+                "TP": 30,
+                "FP": 150,
+                "TN": 0,
+                "FN": 0,
+                "accuracy": 0.16666666666666666,
+                "failure_recall": 1.0,
+                "failure_precision": 0.16666666666666666,
+                "specificity": 0.0,
+                "balanced_accuracy": 0.5,
+                "MCC": 0.0
+              }
+            },
+            "B1": {
+              "default": {
+                "TP": 26,
+                "FP": 34,
+                "TN": 116,
+                "FN": 4,
+                "accuracy": 0.7888888888888889,
+                "failure_recall": 0.8666666666666667,
+                "failure_precision": 0.43333333333333335,
+                "specificity": 0.7733333333333333,
+                "balanced_accuracy": 0.8200000000000001,
+                "MCC": 0.5059644256269407
+              }
+            },
+            "B2": {
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              }
+            },
+            "B3": {
+              "C": null,
+              "inner_log_losses": {
+                "None": 0.30730042347084924
+              },
+              "threshold": 0.11627906976744186,
+              "inner_threshold_metrics": {
+                "TP": 135,
+                "FP": 251,
+                "TN": 364,
+                "FN": 15,
+                "accuracy": 0.6522875816993464,
+                "failure_recall": 0.9,
+                "failure_precision": 0.34974093264248707,
+                "specificity": 0.591869918699187,
+                "balanced_accuracy": 0.7459349593495935,
+                "MCC": 0.3905891664224314
+              },
+              "probability": {
+                "AP": 0.5899801587301587,
+                "ROC_AUC": 0.8986666666666666,
+                "Brier": 0.09301451683082157,
+                "log_loss": 0.2997923529624068
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 44,
+                "TN": 106,
+                "FN": 2,
+                "accuracy": 0.7444444444444445,
+                "failure_recall": 0.9333333333333333,
+                "failure_precision": 0.3888888888888889,
+                "specificity": 0.7066666666666667,
+                "balanced_accuracy": 0.8200000000000001,
+                "MCC": 0.48686449556014766
+              }
+            },
+            "B4": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.3752965813591018,
+                "0.1": 0.31002510092839475,
+                "1.0": 0.30419400466805313,
+                "10.0": 0.30437880201478146,
+                "100.0": 0.30441600055539575
+              },
+              "threshold": 0.0815603048671624,
+              "inner_threshold_metrics": {
+                "TP": 135,
+                "FP": 241,
+                "TN": 374,
+                "FN": 15,
+                "accuracy": 0.665359477124183,
+                "failure_recall": 0.9,
+                "failure_precision": 0.35904255319148937,
+                "specificity": 0.608130081300813,
+                "balanced_accuracy": 0.7540650406504066,
+                "MCC": 0.4035425836379159
+              },
+              "probability": {
+                "AP": 0.5885416666666667,
+                "ROC_AUC": 0.8946666666666667,
+                "Brier": 0.09191916357265315,
+                "log_loss": 0.2881696567253227
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 28,
+                "FP": 56,
+                "TN": 94,
+                "FN": 2,
+                "accuracy": 0.6777777777777778,
+                "failure_recall": 0.9333333333333333,
+                "failure_precision": 0.3333333333333333,
+                "specificity": 0.6266666666666667,
+                "balanced_accuracy": 0.78,
+                "MCC": 0.4183300132670378
+              }
+            },
+            "B5": {
+              "C": 1.0,
+              "inner_log_losses": {
+                "0.01": 0.35323040980052006,
+                "0.1": 0.30717670336971714,
+                "1.0": 0.3065677972597046,
+                "10.0": 0.3117575794046231,
+                "100.0": 0.317347484752683
+              },
+              "threshold": 0.06902688261590613,
+              "inner_threshold_metrics": {
+                "TP": 135,
+                "FP": 271,
+                "TN": 344,
+                "FN": 15,
+                "accuracy": 0.6261437908496732,
+                "failure_recall": 0.9,
+                "failure_precision": 0.33251231527093594,
+                "specificity": 0.5593495934959349,
+                "balanced_accuracy": 0.7296747967479675,
+                "MCC": 0.36544016870209134
+              },
+              "probability": {
+                "AP": 0.5885416666666667,
+                "ROC_AUC": 0.8946666666666667,
+                "Brier": 0.09259669638938706,
+                "log_loss": 0.2926320290915547
+              },
+              "default": {
+                "TP": 16,
+                "FP": 8,
+                "TN": 142,
+                "FN": 14,
+                "accuracy": 0.8777777777777778,
+                "failure_recall": 0.5333333333333333,
+                "failure_precision": 0.6666666666666666,
+                "specificity": 0.9466666666666667,
+                "balanced_accuracy": 0.74,
+                "MCC": 0.5262348115842176
+              },
+              "recall90": {
+                "TP": 29,
+                "FP": 67,
+                "TN": 83,
+                "FN": 1,
+                "accuracy": 0.6222222222222222,
+                "failure_recall": 0.9666666666666667,
+                "failure_precision": 0.3020833333333333,
+                "specificity": 0.5533333333333333,
+                "balanced_accuracy": 0.76,
+                "MCC": 0.38844929803367795
+              }
+            }
+          }
+        }
+      ],
+      "AP_differences_vs_B3": {
+        "B4-B3": {
+          "replicates": 4000,
+          "AP_difference": 0.004592228912730145,
+          "95_percentile_interval": [
+            -0.008545662776804158,
+            0.01753562558050902
+          ]
+        },
+        "B5-B3": {
+          "replicates": 4000,
+          "AP_difference": -0.00580723105127412,
+          "95_percentile_interval": [
+            -0.014538571625870692,
+            0.0029710258267668754
+          ]
+        }
+      }
+    }
+  },
+  "output_sha256": {
+    "DG4_3_group_splits.json": "976aa095ea864cc52805758f439646e058d6e152924d139e3856f78dfd61f60a",
+    "DG4_3_scientific_oof.csv": "ecd8888ad5dfb4e16bc9a3e7f15179d03ebcbd5e0980f7f64250985705d866e6",
+    "DG4_3_operational_oof.csv": "84c75ee15c1c7927af4e65a06927f58acaed1a3367b3d4d0b505e9a08696fb21"
+  },
+  "status": "PASS",
+  "new_elk_executions": 0,
+  "holdout_used": false
+}
