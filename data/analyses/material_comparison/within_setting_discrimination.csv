@@ -1,0 +1,9 @@
+endpoint,model,informative_configurations,positive_negative_pairs,within_setting_auc
+scientific,B3,11,583,0.5
+scientific,B4,11,583,0.5
+scientific,B5,11,583,0.5
+scientific,ML,11,583,0.7564322469982847
+operational,B3,11,692,0.5
+operational,B4,11,692,0.5
+operational,B5,11,692,0.5
+operational,ML,11,692,0.7861271676300579
