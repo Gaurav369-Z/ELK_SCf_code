@@ -1,5 +1,3 @@
-"""Determine pending parameter points and their center, axial and corner execution order. Outcomes are assigned independently for each point."""
-
 from __future__ import annotations
 
 from typing import Any
@@ -50,7 +48,6 @@ def execution_priority(
         "CORNER": 2,
     }[cls]
 
-    # Deterministic ordering within each class.
     return (
         rank,
         float(point["kdist_invA"]),
