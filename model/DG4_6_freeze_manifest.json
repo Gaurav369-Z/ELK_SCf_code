@@ -1,0 +1,139 @@
+{
+  "stage": "DG4_6",
+  "status": "MODEL_FROZEN_HISTORY_GATE_PENDING",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "source_hashes": {
+    "development_all_945.csv": "78f26e4844fb6b22e71da6d6278009d90f1e2714e20f6463de933cfd50bd10c2",
+    "development_labeled_910.csv": "184630c76a54f4803b789d2bfa49c008ed2ac2a1f8211a709900895a5cffb07b",
+    "development_materials_63.csv": "de8a3eb52f09dbec7033eb069e3132fe9c8c15f65b92e83be3f787a9bd7c845b",
+    "post_execution_metadata.json": "c781a1ad85a8dbf55430fae7490f016e8dabdaa956a90f16d9ddb520665ec3e5"
+  },
+  "registry_sha256": "cc946d6b615faab074a909f12be72f446268ab8b0804d6c6a5f272c81ffc3033",
+  "batch_manifest_sha256": {
+    "A": "5c70d54c3a0e95cadeb25b5494cc6f1ce3425bd0030b66a6f6fb7ebf7b5c060b",
+    "B": "62aee9b4119999b6f2762f34934f26f574ae86dab35d6b089f7d283d0af24de4",
+    "C": "0dff96500e6668c9992cba523707b111c91ef555e6aa425f3e79d59043fb64b1",
+    "D": "7aea9b9bbdd93af9c4c91658ffb780723e74f4a61b2cc5d7d4bcdb56c105b7eb"
+  },
+  "source_reports": {
+    "DG4_3": "217f9ae03733a19969359a7850cf5f7e842d6e581d18a3216f50bc5674fe06d8",
+    "DG4_5G": "c03a794a6b6a0d6bc29e6e7744d57416e5f6851548f76d62038f6b7dd593a881",
+    "route": "54a0145c2351cf0f0463eaefc04a13532d46cff7793b596d16a7c8b1ab46e973",
+    "splits": "976aa095ea864cc52805758f439646e058d6e152924d139e3856f78dfd61f60a",
+    "DG3_4A": "dfa1799cb445b2120ed6c9378fd93d69a39924c1c565842f45774a98b9e75014"
+  },
+  "fit": {
+    "scientific": {
+      "training_rows": 910,
+      "training_positive": 145,
+      "selected_C": 1.0,
+      "guard_threshold": 0.14844920833446013,
+      "B3_threshold": 0.09615384615384616,
+      "near_constant_features": [],
+      "selection_cv_logloss": {
+        "0.01": 0.2668489237098189,
+        "0.1": 0.21445980182348223,
+        "1.0": 0.20993475741201578,
+        "10.0": 0.21772395651177084,
+        "100.0": 0.23602336239058977
+      },
+      "threshold_selection_guard_metrics": {
+        "TP": 131,
+        "FP": 95,
+        "TN": 670,
+        "FN": 14,
+        "accuracy": 0.8802197802197802,
+        "failure_recall": 0.903448275862069,
+        "failure_precision": 0.5796460176991151,
+        "specificity": 0.8758169934640523,
+        "balanced_accuracy": 0.8896326346630606,
+        "MCC": 0.6601122148260392
+      },
+      "threshold_selection_B3_metrics": {
+        "TP": 131,
+        "FP": 267,
+        "TN": 498,
+        "FN": 14,
+        "accuracy": 0.6912087912087912,
+        "failure_recall": 0.903448275862069,
+        "failure_precision": 0.32914572864321606,
+        "specificity": 0.6509803921568628,
+        "balanced_accuracy": 0.7772143340094659,
+        "MCC": 0.40905704861869374
+      },
+      "note": "These full-development cross-fitted predictions tune C and thresholds; not new unbiased validation estimates."
+    },
+    "operational": {
+      "training_rows": 945,
+      "training_positive": 180,
+      "selected_C": 1.0,
+      "guard_threshold": 0.11107183344671508,
+      "B3_threshold": 0.11320754716981132,
+      "near_constant_features": [],
+      "selection_cv_logloss": {
+        "0.01": 0.30341457733079763,
+        "0.1": 0.24163991805024598,
+        "1.0": 0.2319726526933139,
+        "10.0": 0.23700108891415497,
+        "100.0": 0.24492471975373659
+      },
+      "threshold_selection_guard_metrics": {
+        "TP": 162,
+        "FP": 149,
+        "TN": 616,
+        "FN": 18,
+        "accuracy": 0.8232804232804233,
+        "failure_recall": 0.9,
+        "failure_precision": 0.5209003215434084,
+        "specificity": 0.8052287581699347,
+        "balanced_accuracy": 0.8526143790849674,
+        "MCC": 0.5893484701857347
+      },
+      "threshold_selection_B3_metrics": {
+        "TP": 162,
+        "FP": 267,
+        "TN": 498,
+        "FN": 18,
+        "accuracy": 0.6984126984126984,
+        "failure_recall": 0.9,
+        "failure_precision": 0.3776223776223776,
+        "specificity": 0.6509803921568628,
+        "balanced_accuracy": 0.7754901960784314,
+        "MCC": 0.4345598686850345
+      },
+      "note": "These full-development cross-fitted predictions tune C and thresholds; not new unbiased validation estimates."
+    }
+  },
+  "holdout_feature_only": true,
+  "holdout_outcomes_used": false,
+  "holdout_routing": {
+    "scientific": {
+      "fallback_materials": [],
+      "fallback_points": 0,
+      "risk_flags": 107,
+      "B3_risk_flags": 126
+    },
+    "operational": {
+      "fallback_materials": [],
+      "fallback_points": 0,
+      "risk_flags": 126,
+      "B3_risk_flags": 126
+    }
+  },
+  "new_elk_executions": 0,
+  "output_sha256": {
+    "DG4_6_frozen_models.json": "10ae5718434ccbd146418ed1843e20cb9f38ae6e0a61c6e9ab2bf85eba96b748",
+    "DG4_6_Batch_D_frozen_predictions.csv": "05c96822da8533fb0e8edc9eee5ea30bff63798ba7b0f1e35495ed6390815e59",
+    "DG4_6_Batch_D_features.csv": "c6345a0d64ad6449bef39234854578037a3172e145f55864c61bf5d81a5b7bcd"
+  },
+  "code_sha256": {
+    "dg4_6_freeze.py": "c1db4a21041b6a6c532564897d5894396616c7f96a8d99d0ace289258cdc8f21",
+    "dg4_3_baselines.py": "149aa89ea4547ef0a5bec139eda1632367d0ef7ec583b933d55b962c577e500d",
+    "dg4_5g_safeguards.py": "5b4437574e20c1f640f641c8b1c4cc16aaf9c02682f0b40009c16bd376203a69"
+  }
+}

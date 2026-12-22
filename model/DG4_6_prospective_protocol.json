@@ -1,0 +1,33 @@
+{
+  "stage": "DG5",
+  "status": "PRE_OUTCOME_PROTOCOL_FROZEN_HISTORY_REVIEW_PENDING",
+  "primary_model": "scientific guarded M6 with B3 fallback",
+  "primary_endpoint": "confirmed SCF failure among resolved outcomes, label 1 for failure in prediction files",
+  "secondary_endpoint": "operational non-success among all attempts, label 1 for non-success",
+  "evaluation_population": "all 21 reserved chemical systems, 15 frozen configurations each; no selective exclusion; unresolved outcomes excluded only from primary endpoint",
+  "comparison": "same points, frozen B3 probability and threshold; no retuning or selecting a different model using Batch D",
+  "metrics": [
+    "AP",
+    "ROC AUC",
+    "Brier",
+    "log loss",
+    "failure recall",
+    "failure precision",
+    "false positives",
+    "false positive rate",
+    "balanced accuracy",
+    "MCC",
+    "coverage and censoring"
+  ],
+  "primary_success_criteria": {
+    "recall_minimum_point_estimate": 0.9,
+    "AP_difference_vs_B3": "positive",
+    "false_positive_rate_difference_vs_B3": "negative at frozen branch thresholds",
+    "uncertainty": "paired chemical-system-cluster bootstrap, 10000 replicates seed 20261207; report percentile 95% intervals; no formal noninferiority claim without margin; inconclusive if intervals are wide or recall deficient"
+  },
+  "decision": "If primary criteria are unmet, diagnose failure and determine whether additional data or model revision is needed; preserve this holdout test as fixed and do not reuse it as independent validation after tuning. If met, assess uncertainty, applicability domain and computational benefit before publication.",
+  "execution": "All 315 points must be attempted under unchanged ELK protocol irrespective of risk flags. Preserve unresolved labels and raw execution timing. No automatic reruns or skipping based on predictions.",
+  "cost_analysis": "separate subsequent replay of comparable decision policies at matched numerical/scientific endpoint, include all overhead, not accuracy optimization; do not claim savings from flags alone",
+  "freeze_manifest_sha256": "e6dc04f0a14574ce1fa6fa773bf50551a542766c7216324b1a3438cf6c83c884",
+  "prediction_sha256": "05c96822da8533fb0e8edc9eee5ea30bff63798ba7b0f1e35495ed6390815e59"
+}
