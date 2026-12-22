@@ -1,0 +1,10 @@
+# Historical ML freeze: Python 3.13.5, first three package versions below.
+# Release trajectory replay tested with Python 3.12.16 and all listed versions.
+# These are NOT a complete historical environment lock.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+scipy==1.17.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+matplotlib==3.10.8
