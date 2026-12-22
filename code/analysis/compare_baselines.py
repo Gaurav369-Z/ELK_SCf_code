@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""DG10.4E: retrospective B4/B5 comparator fits on ABC only; frozen B3/ML untouched.
-Usage: python compare_baselines.py --root /path/to/analysis_inputs --output-dir /path/to/new/output
-"""
 import argparse, json, hashlib, tempfile, tarfile, zipfile, sys, platform, subprocess, os
 from pathlib import Path
 import numpy as np, pandas as pd, sklearn
@@ -27,7 +23,6 @@ def main(root,out):
         env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
         with (out/'reproduction.log').open('w') as log: subprocess.run([sys.executable,str(f/'dg4_3_baselines.py'),str(dev),'--output-dir',str(repro)],env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
         reproduced={k:sha(repro/n)==freeze['source_reports'][k] for k,n in [('DG4_3','DG4_3_baseline_report.json'),('splits','DG4_3_group_splits.json')]}
-        # Exact hashes are environment-sensitive; original procedure and metrics still reported if not exact.
         sys.path.insert(0,str(f)); import dg4_3_baselines as b
         from dg4_6_freeze import predict as frozen_predict
         a,l,manifest=b.load(dev); assert manifest['output_sha256']==freeze['source_hashes']
@@ -48,7 +43,6 @@ def main(root,out):
             assert not calc.fallback.any()
             for name,pc,hc in [('B3','B3_p','B3_risk_flag'),('ML','route_p','risk_flag')]:
                 predictions[f'{target}_{name}_p']=frozen[f'{target}_{pc}']; predictions[f'{target}_{name}_flag']=frozen[f'{target}_{hc}']
-            # Equivalent full-ABC cross-fit selection procedure used to freeze the original model.
             fit_records[target]={}
             for name in ['B4','B5']:
                 pp={c:np.full(len(d),np.nan) for c in b.C_GRID}
@@ -62,12 +56,10 @@ def main(root,out):
                 model=make_pipeline(*steps).fit(d[b.N].to_numpy(),d.y); p=model.predict_proba(features[b.N].to_numpy())[:,1]; assert np.array_equal(p,b.predict(name,d,features,c))
                 predictions[f'{target}_{name}_p']=p; predictions[f'{target}_{name}_flag']=(p>=t).astype(int)
                 fit_records[target][name]={'C':c,'threshold':t,'selection_logloss':losses,'selection_metrics':b.hard_metrics(d.y,pp[c]>=t),'features':b.N,'coefficients':model[-1].coef_[0].tolist(),'intercept':float(model[-1].intercept_[0]),'scalers':[{'mean':s.mean_.tolist(),'scale':s.scale_.tolist()} for s in model if isinstance(s,StandardScaler)],'polynomial_powers':model[1].powers_.tolist() if name=='B5' else None}
-        # Persist predictions and model selection before loading outcomes for new evaluation.
         pd.DataFrame(development).to_csv(out/'development_metrics.csv',index=False)
         predictions.to_csv(out/'supplementary_predictions_before_join.csv',index=False,float_format='%.17g'); (out/'baseline_fit_parameters.json').write_text(json.dumps(fit_records,indent=2)+'\n')
         reg=pd.DataFrame(json.loads((final/'elk_dataset/dataset.json').read_text())); actual=pd.DataFrame(json.loads((final/'ml_development_v1/dg5_final_validation/DG5_3_Batch_D_actual_outcomes.json').read_text())); assert actual.point_id.is_unique and set(actual.point_id)==set(features.point_id)
         dr=reg[reg.point_id.isin(features.point_id)].set_index('point_id').sort_index(); ar=actual.set_index('point_id').sort_index(); pd.testing.assert_frame_equal(dr[ar.columns],ar,check_dtype=False)
-        # All development scientific and operational labels match registry.
         av=a.merge(reg[['point_id','binary_target','structure_hash']],on='point_id',suffixes=('','_reg'),validate='one_to_one'); assert len(av)==945 and av.structure_hash.equals(av.structure_hash_reg) and np.allclose(av.target_scf_success,av.binary_target,equal_nan=True)
         d=predictions.merge(actual[['point_id','structure_hash','binary_target','scientific_label']],on=['point_id','structure_hash'],validate='one_to_one'); assert len(d)==315
         d.to_csv(out/'predictions_with_outcomes.csv',index=False,float_format='%.17g'); metrics=[]; contrasts=[]; within=[]; misses=[]
@@ -81,7 +73,6 @@ def main(root,out):
                 return np.array([average_precision_score(yy,p,sample_weight=ww),roc_auc_score(yy,p,sample_weight=ww),ww[(yy==1)&(h==1)].sum()/pos,ww[(yy==0)&(h==1)].sum()/neg,np.average((yy-p)**2,weights=ww)])
             for m in models:
                 metrics.append({'endpoint':target,'model':m,'n':len(y),'positive':int(sum(y)),**b.prob_metrics(y,ps[m]),**b.hard_metrics(y,hs[m]),'false_positive_rate':float(hs[m][y==0].mean())})
-            # Within-setting AUC: only within identical numerical configurations, pooled positive-negative pairs.
             for m in models:
                 wins=0.; pairs=0; informative=0
                 for _,g in t.assign(y=y,p=ps[m]).groupby(b.N):
@@ -94,14 +85,12 @@ def main(root,out):
             pos=weights@y; neg=weights@(1-y); good=(pos>0)&(neg>0); weights=weights[good]; pos=pos[good]; neg=neg[good]
             v={}; point={m:vals(m) for m in models}
             for m in models:
-                # Exact tied-score weighted AP and ROC AUC, using score groups in descending order.
                 scores,si=np.unique(ps[m],return_inverse=True); si=len(scores)-1-si
                 mask=np.eye(len(scores))[si]; wp=weights@(mask*y[:,None]); wn=weights@(mask*(1-y)[:,None]); cp=wp.cumsum(1); cn=wn.cumsum(1)
                 ap=(wp*np.divide(cp,cp+cn,out=np.zeros_like(cp),where=(cp+cn)>0)).sum(1)/pos
                 auc=(wp*(neg[:,None]-cn+.5*wn)).sum(1)/(pos*neg)
                 rec=(weights@(y*hs[m]))/pos; fpr=(weights@((1-y)*hs[m]))/neg; br=(weights@((y-ps[m])**2))/weights.sum(1)
                 v[m]=np.column_stack([ap,auc,rec,fpr,br]); assert np.isfinite(v[m]).all()
-                # Independently check the first 10 bootstrap draws against scikit-learn.
                 for i in range(10): assert np.allclose(v[m][i],vals(m,weights[i]),atol=1e-12,rtol=0)
             for m in models[:-1]:
                 diff=np.asarray(v['ML'])-np.asarray(v[m]);
