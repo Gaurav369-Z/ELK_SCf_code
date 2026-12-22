@@ -1,0 +1,40 @@
+{
+  "raw_archive_sha256": "7bcbe679cd301764a730590dc6be304bfafa396641058f479ed9689fb2a4c1cc",
+  "validation_archive_sha256": "dffffe57b9bea2369410d6e3be131a486b06754b286eae9271f75a4b12a3093c",
+  "canonical_points": 1260,
+  "files_by_type": {
+    "elk.in": 1260,
+    "INFO.OUT": 1260,
+    "TOTENERGY.OUT": 1260,
+    "DTOTENERGY.OUT": 1260,
+    "RMSDVS.OUT": 1260,
+    "metadata.json": 1260,
+    "stdout.log": 1260,
+    "stderr.log": 1260
+  },
+  "reparsed_label_counts": {
+    "UNRESOLVED": 47,
+    "SCF_SUCCESS": 1014,
+    "SCF_FAILURE": 199
+  },
+  "all_success_energies_and_targets_verified": true,
+  "raw_mixing_type_counts": {
+    "3": 1260
+  },
+  "start_counts": {
+    "atomic densities": 1260
+  },
+  "binary_hash_counts": {
+    "436615635a9450fe355d423310b90b6c72bdfa8f33fdd78a34faa2a525c89245": 1260
+  },
+  "input_hash_relation_to_base_metadata": {
+    "different": 1259,
+    "identical": 1
+  },
+  "freeze_bundle_hashes_verified": 11,
+  "frozen_prediction_sha256": "05c96822da8533fb0e8edc9eee5ea30bff63798ba7b0f1e35495ed6390815e59",
+  "frozen_model_sha256": "10ae5718434ccbd146418ed1843e20cb9f38ae6e0a61c6e9ab2bf85eba96b748",
+  "frozen_B3_and_ML_scores_and_flags_reconciled": 315,
+  "fallback_activations": 0,
+  "limitations": "Archive integrity and internal linkage verified; does not prove chronology independently of archived provenance or rule out undocumented history. Interrupted attempt excluded from canonical count; no return_code.txt files (metadata carries codes)."
+}

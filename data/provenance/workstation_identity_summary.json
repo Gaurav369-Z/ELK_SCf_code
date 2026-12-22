@@ -1,0 +1,51 @@
+{
+  "binary": {
+    "status": "MATCH",
+    "expected": "436615635a9450fe355d423310b90b6c72bdfa8f33fdd78a34faa2a525c89245",
+    "actual": "436615635a9450fe355d423310b90b6c72bdfa8f33fdd78a34faa2a525c89245"
+  },
+  "f0_code": {
+    "status": "MATCH",
+    "expected": "3fc7a148dbe48c0c77f0d45b337ae1458490dcde690787d2a9395fb7031c3364",
+    "actual": "3fc7a148dbe48c0c77f0d45b337ae1458490dcde690787d2a9395fb7031c3364"
+  },
+  "elk_release_archive": {
+    "status": "MISSING",
+    "expected": "dbb1f94bc14fd3247080ac3e56ee28d5d8f65ef364bdd4bef2e0d63b8d81fa56"
+  },
+  "mc3d_release_archive": {
+    "status": "MATCH",
+    "expected": "e8685514f00efb1b724792cb1f29d158",
+    "actual": "e8685514f00efb1b724792cb1f29d158",
+    "local_sha256": "19b273b37afdbb07daf78e0cbb70db5c1e391816358b2083b5f21118b866eff0"
+  },
+  "species_summary": {
+    "MATCH": 46
+  },
+  "disk_cif_summary": {
+    "MATCH": 581
+  },
+  "disk_selected_summary": {
+    "MATCH": 84
+  },
+  "archive_cif_summary": {
+    "MATCH": 581
+  },
+  "archive_selected_summary": {
+    "MATCH": 84
+  },
+  "limitations": [
+    "Matching historical executable and species checksums validates local identity, not a reproducible build.",
+    "Released source checksum and source-byte comparisons do not prove which source was compiled; build metadata remains separate.",
+    "MC3D archive identity requires publisher MD5 comparison; per-CIF SHA-256 validates actual candidate source bytes.",
+    "Missing files are pending checks, not evidence of different historical calculations. Review the source excerpts before asserting mixer defaults.",
+    "No author data, absolute filesystem paths, command execution, compilation, DFT or ML fitting in this report."
+  ],
+  "source_identity_status": {
+    "readinput.f90": "LOCAL_ONLY",
+    "init1.f90": "LOCAL_ONLY",
+    "mixerifc.f90": "LOCAL_ONLY",
+    "gndstate.f90": "LOCAL_ONLY",
+    "init0.f90": "LOCAL_ONLY"
+  }
+}
