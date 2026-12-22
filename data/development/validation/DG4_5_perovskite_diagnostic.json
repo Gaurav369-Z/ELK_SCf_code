@@ -1,0 +1,235 @@
+{
+  "C": 0.1,
+  "n_test": 86,
+  "test_failures": 36,
+  "intercept": -3.084955578975047,
+  "contributions": [
+    {
+      "feature": "kdist_invA",
+      "mean_logit_contribution": 0.0021081403326503167,
+      "training_scale": 0.9999999999999943,
+      "coefficient": -0.05381467052484818
+    },
+    {
+      "feature": "rgkmax",
+      "mean_logit_contribution": -0.00361602476650128,
+      "training_scale": 1.0000000000000009,
+      "coefficient": 1.3856323785467515
+    },
+    {
+      "feature": "eta_G",
+      "mean_logit_contribution": 0.022359475577025178,
+      "training_scale": 1.000000000000002,
+      "coefficient": -0.6474748968245634
+    },
+    {
+      "feature": "kdist_invA^2",
+      "mean_logit_contribution": 0.0004737448485114686,
+      "training_scale": 0.6860445726993746,
+      "coefficient": -0.03267989609686978
+    },
+    {
+      "feature": "kdist_invA rgkmax",
+      "mean_logit_contribution": 0.0006210468654373443,
+      "training_scale": 1.0896840571594315,
+      "coefficient": -0.024269413390728353
+    },
+    {
+      "feature": "kdist_invA eta_G",
+      "mean_logit_contribution": -1.2671301596547428e-07,
+      "training_scale": 1.0871567380598157,
+      "coefficient": -0.006011134049754822
+    },
+    {
+      "feature": "rgkmax^2",
+      "mean_logit_contribution": 0.002095674236460605,
+      "training_scale": 0.7227240332159971,
+      "coefficient": 0.271412174788767
+    },
+    {
+      "feature": "rgkmax eta_G",
+      "mean_logit_contribution": 0.027613042663292352,
+      "training_scale": 1.0980467335265294,
+      "coefficient": -0.6898108591987118
+    },
+    {
+      "feature": "eta_G^2",
+      "mean_logit_contribution": 0.008571001227586188,
+      "training_scale": 0.7136270378034798,
+      "coefficient": 0.33576839796985425
+    },
+    {
+      "feature": "n_elements_standardized",
+      "mean_logit_contribution": 0.017813700265877735,
+      "training_scale": 0.4537845149330518,
+      "coefficient": 0.006266106321236886
+    },
+    {
+      "feature": "composition_entropy",
+      "mean_logit_contribution": -0.06675659671322352,
+      "training_scale": 0.31171564735430046,
+      "coefficient": -0.04492898254965267
+    },
+    {
+      "feature": "atomic_number_mean",
+      "mean_logit_contribution": 0.030147635423669012,
+      "training_scale": 15.081874024837402,
+      "coefficient": -0.06029826034180916
+    },
+    {
+      "feature": "atomic_number_min",
+      "mean_logit_contribution": 0.14453237239208175,
+      "training_scale": 16.331701482838067,
+      "coefficient": -0.19310878995739403
+    },
+    {
+      "feature": "atomic_number_max",
+      "mean_logit_contribution": 0.04770837633922086,
+      "training_scale": 17.896138479926176,
+      "coefficient": 0.09664798642602931
+    },
+    {
+      "feature": "atomic_number_std",
+      "mean_logit_contribution": 0.27036579149394635,
+      "training_scale": 8.24344863358479,
+      "coefficient": 0.2684104670087129
+    },
+    {
+      "feature": "electronegativity_mean",
+      "mean_logit_contribution": 0.038191522094424134,
+      "training_scale": 0.548619144770112,
+      "coefficient": 0.028914815355268728
+    },
+    {
+      "feature": "electronegativity_std",
+      "mean_logit_contribution": 0.3442409937862831,
+      "training_scale": 0.41409782808085216,
+      "coefficient": 0.23650508226230563
+    },
+    {
+      "feature": "atomic_radius_mean",
+      "mean_logit_contribution": 0.020411890032331858,
+      "training_scale": 0.38457677482234487,
+      "coefficient": -0.02409849737169956
+    },
+    {
+      "feature": "atomic_radius_std",
+      "mean_logit_contribution": 0.207518075804961,
+      "training_scale": 0.24090219207107974,
+      "coefficient": 0.13024033139422792
+    },
+    {
+      "feature": "primitive_natoms",
+      "mean_logit_contribution": 0.22608014460018805,
+      "training_scale": 2.3701353779624146,
+      "coefficient": 0.24805202941164806
+    },
+    {
+      "feature": "volume_per_atom_A3",
+      "mean_logit_contribution": -0.14425602519535927,
+      "training_scale": 17.954602860742597,
+      "coefficient": 0.22219695487974275
+    },
+    {
+      "feature": "density_g_cm3",
+      "mean_logit_contribution": 0.1812520548189813,
+      "training_scale": 2.5358976384902516,
+      "coefficient": 0.5959090469987172
+    },
+    {
+      "feature": "lattice_length_min_A",
+      "mean_logit_contribution": -0.030824593064823682,
+      "training_scale": 0.9277078547921384,
+      "coefficient": -0.19239980006418095
+    },
+    {
+      "feature": "lattice_length_max_A",
+      "mean_logit_contribution": 0.008834086094273734,
+      "training_scale": 2.786900954759243,
+      "coefficient": -0.04691287421213004
+    },
+    {
+      "feature": "lattice_anisotropy",
+      "mean_logit_contribution": 0.026869501960842892,
+      "training_scale": 0.698688946616945,
+      "coefficient": -0.10090697473563848
+    },
+    {
+      "feature": "lattice_angle_min_deg",
+      "mean_logit_contribution": 0.06187203999666981,
+      "training_scale": 18.236364368469694,
+      "coefficient": 0.07131178127872802
+    },
+    {
+      "feature": "lattice_angle_max_deg",
+      "mean_logit_contribution": 0.05289056826143896,
+      "training_scale": 22.305171232624534,
+      "coefficient": 0.09061649395758659
+    },
+    {
+      "feature": "reciprocal_min_invA",
+      "mean_logit_contribution": 0.014832020289869852,
+      "training_scale": 0.5999262942020493,
+      "coefficient": -0.02933997351125685
+    },
+    {
+      "feature": "reciprocal_max_invA",
+      "mean_logit_contribution": 0.152872920359494,
+      "training_scale": 0.48351807467835445,
+      "coefficient": -0.168976250153277
+    },
+    {
+      "feature": "reciprocal_anisotropy",
+      "mean_logit_contribution": 0.025974745614892807,
+      "training_scale": 0.8401726817866005,
+      "coefficient": -0.09602932510469603
+    },
+    {
+      "feature": "nearest_neighbor_min_A",
+      "mean_logit_contribution": 0.0855429091760831,
+      "training_scale": 0.7090568642239146,
+      "coefficient": -0.08312713784979799
+    },
+    {
+      "feature": "nearest_neighbor_mean_A",
+      "mean_logit_contribution": 0.06597351150145395,
+      "training_scale": 0.7090431684693619,
+      "coefficient": -0.08312785018045926
+    },
+    {
+      "feature": "nearest_neighbor_std_A",
+      "mean_logit_contribution": -62.22425073500814,
+      "training_scale": 0.00013346262877893166,
+      "coefficient": -0.02487100176968076
+    }
+  ],
+  "out_of_training_range": [
+    {
+      "feature": "n_elements_standardized",
+      "training_min": 1.0,
+      "training_max": 2.0,
+      "test_min": 3.0,
+      "test_max": 3.0
+    },
+    {
+      "feature": "composition_entropy",
+      "training_min": -0.0,
+      "training_max": 0.6931471805599453,
+      "test_min": 0.9502705392332348,
+      "test_max": 0.9502705392332348
+    },
+    {
+      "feature": "nearest_neighbor_std_A",
+      "training_min": 0.0,
+      "training_max": 0.0008825252659564,
+      "test_min": 0.3108500831414693,
+      "test_max": 0.3667688973667856
+    }
+  ],
+  "failure_probabilities_on_actual_failures": {
+    "min": 3.623513999868135e-31,
+    "max": 6.094958163754429e-25
+  },
+  "new_elk_executions": 0,
+  "holdout_used": false
+}
