@@ -1,0 +1,7 @@
+chemical_system,material_id,formula,prototype_family,all_F,all_U,R10_F,R10_U,R10_recovery_count,interaction
+B-N,mc3d-66325,BN,ROCKSALT_AB,2,0,2,0,2,1.0
+B-N,mc3d-83946,BN,WURTZITE_AB,0,2,0,2,0,0.0
+Si,mc3d-42058,Si,ELEMENT_DIAMOND,2,0,2,0,2,1.0
+Si,mc3d-74243,Si,ELEMENT_BCC,1,1,1,1,1,1.0
+Te,mc3d-18080,Te,ELEMENT_DIAMOND,1,0,1,0,1,0.5
+Te,mc3d-79872,Te,ELEMENT_BCC,0,0,0,0,0,0.0

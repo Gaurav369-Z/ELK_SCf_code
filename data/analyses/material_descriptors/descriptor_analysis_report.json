@@ -1,0 +1,212 @@
+{
+  "input_sha256": {
+    "DG5_Final_Validation_Data.tar.gz": "dffffe57b9bea2369410d6e3be131a486b06754b286eae9271f75a4b12a3093c",
+    "DG_2R_material_descriptors.csv": "57d48bc08e1a687e57dc2924450ad3d1ec7ebfdbbbf52b09b6280f309366a7a4",
+    "DG4_1_ML_development_dataset.tar.gz": "9d21fcd4aac288e233b6f1bac7241a56436b514e4b70ec77e469af9cc0a80bcb",
+    "DG10_4A/canonical_energy_audit.csv": "045d9cc131635ca2a64e79f495ced313693367e3c5e1c23a26a7742827e256cc",
+    "DG10_2_analysis/matched_pairs.csv": "dd33a506af2fbeba06bf3179c50135ceb7c4c6c2295e4f0a55ca23a848877a43"
+  },
+  "n_materials": 84,
+  "n_groups": 81,
+  "seed": 20261220,
+  "bootstrap_replicates": 4000,
+  "permutations": 9999,
+  "descriptor_family": [
+    "primitive_natoms",
+    "volume_A3",
+    "volume_per_atom_A3",
+    "density_g_cm3",
+    "reciprocal_max_invA",
+    "lattice_anisotropy",
+    "nearest_neighbor_mean_A",
+    "nearest_neighbor_std_A",
+    "atomic_number_mean",
+    "electronegativity_std",
+    "composition_entropy",
+    "rmt_avg_bohr"
+  ],
+  "endpoints": [
+    "all_failure_burden",
+    "R10_failure_burden",
+    "R10_recovery_burden",
+    "interaction"
+  ],
+  "development_BH_significant": [
+    {
+      "cohort": "development",
+      "response": "all_failure_burden",
+      "descriptor": "density_g_cm3",
+      "n_groups": 60,
+      "rho": 0.5128677931733168,
+      "ci_low": 0.30813140832152,
+      "ci_high": 0.6719723101857543,
+      "permutation_p": 0.0002,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.008
+    },
+    {
+      "cohort": "development",
+      "response": "all_failure_burden",
+      "descriptor": "nearest_neighbor_std_A",
+      "n_groups": 60,
+      "rho": 0.32423593647995674,
+      "ci_low": -0.021003580068254445,
+      "ci_high": 0.5754390663891136,
+      "permutation_p": 0.0106,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.04625454545454546
+    },
+    {
+      "cohort": "development",
+      "response": "all_failure_burden",
+      "descriptor": "electronegativity_std",
+      "n_groups": 60,
+      "rho": 0.44022487486510825,
+      "ci_low": 0.20890448917332216,
+      "ci_high": 0.6345918075822744,
+      "permutation_p": 0.0005,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.008
+    },
+    {
+      "cohort": "development",
+      "response": "all_failure_burden",
+      "descriptor": "composition_entropy",
+      "n_groups": 60,
+      "rho": 0.3971353658737874,
+      "ci_low": 0.13904483333779907,
+      "ci_high": 0.6041437413121526,
+      "permutation_p": 0.0022,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.016457142857142858
+    },
+    {
+      "cohort": "development",
+      "response": "R10_failure_burden",
+      "descriptor": "density_g_cm3",
+      "n_groups": 60,
+      "rho": 0.44993130126844355,
+      "ci_low": 0.22707591421060355,
+      "ci_high": 0.6262345080205586,
+      "permutation_p": 0.0004,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.008
+    },
+    {
+      "cohort": "development",
+      "response": "R10_failure_burden",
+      "descriptor": "nearest_neighbor_std_A",
+      "n_groups": 60,
+      "rho": 0.31560037164283766,
+      "ci_low": -0.022074690615706112,
+      "ci_high": 0.5508495183735665,
+      "permutation_p": 0.0121,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.0484
+    },
+    {
+      "cohort": "development",
+      "response": "R10_failure_burden",
+      "descriptor": "electronegativity_std",
+      "n_groups": 60,
+      "rho": 0.3888424941704615,
+      "ci_low": 0.1418284874713336,
+      "ci_high": 0.5995486230710263,
+      "permutation_p": 0.0021,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.016457142857142858
+    },
+    {
+      "cohort": "development",
+      "response": "R10_failure_burden",
+      "descriptor": "composition_entropy",
+      "n_groups": 60,
+      "rho": 0.35592371588094446,
+      "ci_low": 0.09338994558158428,
+      "ci_high": 0.5814207931188816,
+      "permutation_p": 0.0053,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.027839999999999997
+    },
+    {
+      "cohort": "development",
+      "response": "R10_recovery_burden",
+      "descriptor": "atomic_number_mean",
+      "n_groups": 60,
+      "rho": 0.37602800189740615,
+      "ci_low": 0.1199806125691734,
+      "ci_high": 0.5877842719244598,
+      "permutation_p": 0.0023,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.016457142857142858
+    },
+    {
+      "cohort": "development",
+      "response": "R10_recovery_burden",
+      "descriptor": "rmt_avg_bohr",
+      "n_groups": 60,
+      "rho": 0.3866836814302272,
+      "ci_low": 0.13694278397333115,
+      "ci_high": 0.5968162493637649,
+      "permutation_p": 0.0024,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.016457142857142858
+    },
+    {
+      "cohort": "development",
+      "response": "interaction",
+      "descriptor": "atomic_number_mean",
+      "n_groups": 60,
+      "rho": 0.34987788190793706,
+      "ci_low": 0.0942756806581195,
+      "ci_high": 0.5578737065189356,
+      "permutation_p": 0.0058,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.027839999999999997
+    },
+    {
+      "cohort": "development",
+      "response": "interaction",
+      "descriptor": "rmt_avg_bohr",
+      "n_groups": 60,
+      "rho": 0.37887319307078193,
+      "ci_low": 0.1353484056994098,
+      "ci_high": 0.579700157387082,
+      "permutation_p": 0.0028,
+      "bootstrap_valid": 4000,
+      "BH_q": 0.0168
+    }
+  ],
+  "independent_BH_significant": [],
+  "G_vector_geometric_check": {
+    "spearman": 0.9994582008323625,
+    "median_observed_over_predicted": 1.0005464328602498,
+    "n_materials": 84
+  },
+  "cohort_summary": [
+    {
+      "cohort": "development",
+      "materials": 63,
+      "groups": 60,
+      "confirmed_failures": 145,
+      "unresolved": 35,
+      "materials_with_failure": 52,
+      "R10_recovery_count": 68,
+      "R10_initial_F": 86,
+      "R10_materials_with_recovery": 43,
+      "mean_interaction": 0.5476190476190477
+    },
+    {
+      "cohort": "independent",
+      "materials": 21,
+      "groups": 21,
+      "confirmed_failures": 54,
+      "unresolved": 12,
+      "materials_with_failure": 19,
+      "R10_recovery_count": 19,
+      "R10_initial_F": 24,
+      "R10_materials_with_recovery": 12,
+      "mean_interaction": 0.35714285714285715
+    }
+  ]
+}
