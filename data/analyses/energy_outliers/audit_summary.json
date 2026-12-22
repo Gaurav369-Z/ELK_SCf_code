@@ -1,0 +1,231 @@
+{
+  "affected_materials": 8,
+  "canonical_points": 1260,
+  "clean_endpoints": 13,
+  "cutoff_interaction_sensitivity": [
+    {
+      "cohort": "all",
+      "endpoint": "success",
+      "gain_R10_pp": 53.57142857142857,
+      "gain_R6_pp": 3.571428571428571,
+      "interaction_pp": 50.0,
+      "matched_k_material_units": 168,
+      "materials": 84,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "all",
+      "endpoint": "clean",
+      "gain_R10_pp": 62.5,
+      "gain_R6_pp": 2.380952380952381,
+      "interaction_pp": 60.11904761904762,
+      "matched_k_material_units": 168,
+      "materials": 84,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "all",
+      "endpoint": "success",
+      "gain_R10_pp": 53.94736842105263,
+      "gain_R6_pp": 3.9473684210526314,
+      "interaction_pp": 50.0,
+      "matched_k_material_units": 152,
+      "materials": 76,
+      "subset": "exclude_8_affected_materials"
+    },
+    {
+      "cohort": "all",
+      "endpoint": "clean",
+      "gain_R10_pp": 59.86842105263158,
+      "gain_R6_pp": 2.631578947368421,
+      "interaction_pp": 57.236842105263165,
+      "matched_k_material_units": 152,
+      "materials": 76,
+      "subset": "exclude_8_affected_materials"
+    },
+    {
+      "cohort": "development",
+      "endpoint": "success",
+      "gain_R10_pp": 56.34920634920635,
+      "gain_R6_pp": 1.5873015873015872,
+      "interaction_pp": 54.76190476190476,
+      "matched_k_material_units": 126,
+      "materials": 63,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "development",
+      "endpoint": "clean",
+      "gain_R10_pp": 63.49206349206349,
+      "gain_R6_pp": 0,
+      "interaction_pp": 63.49206349206349,
+      "matched_k_material_units": 126,
+      "materials": 63,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "development",
+      "endpoint": "success",
+      "gain_R10_pp": 56.14035087719298,
+      "gain_R6_pp": 1.7543859649122806,
+      "interaction_pp": 54.3859649122807,
+      "matched_k_material_units": 114,
+      "materials": 57,
+      "subset": "exclude_8_affected_materials"
+    },
+    {
+      "cohort": "development",
+      "endpoint": "clean",
+      "gain_R10_pp": 61.40350877192983,
+      "gain_R6_pp": 0,
+      "interaction_pp": 61.40350877192983,
+      "matched_k_material_units": 114,
+      "materials": 57,
+      "subset": "exclude_8_affected_materials"
+    },
+    {
+      "cohort": "independent",
+      "endpoint": "success",
+      "gain_R10_pp": 45.23809523809524,
+      "gain_R6_pp": 9.523809523809524,
+      "interaction_pp": 35.714285714285715,
+      "matched_k_material_units": 42,
+      "materials": 21,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "independent",
+      "endpoint": "clean",
+      "gain_R10_pp": 59.523809523809526,
+      "gain_R6_pp": 9.523809523809524,
+      "interaction_pp": 50.0,
+      "matched_k_material_units": 42,
+      "materials": 21,
+      "subset": "all_materials"
+    },
+    {
+      "cohort": "independent",
+      "endpoint": "success",
+      "gain_R10_pp": 47.368421052631575,
+      "gain_R6_pp": 10.526315789473683,
+      "interaction_pp": 36.84210526315789,
+      "matched_k_material_units": 38,
+      "materials": 19,
+      "subset": "exclude_8_affected_materials"
+    },
+    {
+      "cohort": "independent",
+      "endpoint": "clean",
+      "gain_R10_pp": 55.26315789473685,
+      "gain_R6_pp": 10.526315789473683,
+      "interaction_pp": 44.736842105263165,
+      "matched_k_material_units": 38,
+      "materials": 19,
+      "subset": "exclude_8_affected_materials"
+    }
+  ],
+  "energy_sensitivity": [
+    {
+      "materials": 84,
+      "max_eV_atom": 28016.759880552792,
+      "max_meV_atom": 28016759.88055279,
+      "median_meV_atom": 3.839315443432076,
+      "over_10eV": 14,
+      "p90_meV_atom": 410.7606414490673,
+      "p95_meV_atom": 569.7657302416854,
+      "pairs": 1212,
+      "subset": "all_operational_SCF_success_pairs",
+      "within_10meV": 738,
+      "within_1meV": 387,
+      "within_5meV": 646
+    },
+    {
+      "materials": 84,
+      "max_eV_atom": 1.7815818191710726,
+      "max_meV_atom": 1781.5818191710725,
+      "median_meV_atom": 3.6400720212555746,
+      "over_10eV": 0,
+      "p90_meV_atom": 378.2325936071641,
+      "p95_meV_atom": 524.1682516890847,
+      "pairs": 1198,
+      "subset": "exclude_only_14_extreme_pairs",
+      "within_10meV": 738,
+      "within_1meV": 387,
+      "within_5meV": 646
+    },
+    {
+      "materials": 84,
+      "max_eV_atom": 1.7815818191710726,
+      "max_meV_atom": 1781.5818191710725,
+      "median_meV_atom": 3.6400720212555746,
+      "over_10eV": 0,
+      "p90_meV_atom": 378.2325936071641,
+      "p95_meV_atom": 524.1682516890847,
+      "pairs": 1198,
+      "subset": "exclude_all_pairs_touching_9_warned_extreme_endpoints",
+      "within_10meV": 738,
+      "within_1meV": 387,
+      "within_5meV": 646
+    },
+    {
+      "materials": 80,
+      "max_eV_atom": 1.267452797553126,
+      "max_meV_atom": 1267.452797553126,
+      "median_meV_atom": 3.6443985214192294,
+      "over_10eV": 0,
+      "p90_meV_atom": 360.13178753844545,
+      "p95_meV_atom": 523.0056028865683,
+      "pairs": 1014,
+      "subset": "both_endpoints_warning_free",
+      "within_10meV": 632,
+      "within_1meV": 326,
+      "within_5meV": 547
+    },
+    {
+      "materials": 44,
+      "max_eV_atom": 28016.759880552792,
+      "max_meV_atom": 28016759.88055279,
+      "median_meV_atom": 4.766870097108848,
+      "over_10eV": 14,
+      "p90_meV_atom": 639.4687753031194,
+      "p95_meV_atom": 404143.80949496076,
+      "pairs": 198,
+      "subset": "at_least_one_warning_endpoint",
+      "within_10meV": 106,
+      "within_1meV": 61,
+      "within_5meV": 99
+    },
+    {
+      "materials": 76,
+      "max_eV_atom": 1.7815818191710726,
+      "max_meV_atom": 1781.5818191710725,
+      "median_meV_atom": 3.588243695209195,
+      "over_10eV": 0,
+      "p90_meV_atom": 360.6448694795123,
+      "p95_meV_atom": 503.9789159015366,
+      "pairs": 1083,
+      "subset": "exclude_all_8_affected_materials",
+      "within_10meV": 678,
+      "within_1meV": 358,
+      "within_5meV": 594
+    }
+  ],
+  "extreme_pairs": 14,
+  "new_elk_executions": 0,
+  "new_model_fits": 0,
+  "pair_warning_patterns": {
+    "both_warned": 1,
+    "high_warned": 8,
+    "low_warned": 5
+  },
+  "source_sha256": {
+    "canonical_csv": "045d9cc131635ca2a64e79f495ced313693367e3c5e1c23a26a7742827e256cc",
+    "input_manifest": "7ed5ea3adc39bad50b1823393815d92f1fe5f513f0ff3c452607a5013b310034",
+    "pairs_csv": "14accf1804556947288a6f98090e80e73b1106f758662dbbf1196fbfa3c9fcc4",
+    "raw_archive": "7bcbe679cd301764a730590dc6be304bfafa396641058f479ed9689fb2a4c1cc",
+    "registry_archive": "dffffe57b9bea2369410d6e3be131a486b06754b286eae9271f75a4b12a3093c"
+  },
+  "successful_pairs": 1212,
+  "unique_endpoints": 22,
+  "warned_endpoints": 9
+}
