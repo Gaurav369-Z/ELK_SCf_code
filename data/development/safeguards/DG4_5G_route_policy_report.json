@@ -1,0 +1,145 @@
+{
+  "method": "Use guarded model probability and its independently inner-selected threshold inside domain; B3 probability and B3 inner-selected threshold outside. Post-hoc policy comparison on development data.",
+  "targets": {
+    "scientific": {
+      "group": {
+        "AP": 0.7891188660438795,
+        "ROC_AUC": 0.9485327924273158,
+        "Brier": 0.06424821179242717,
+        "log_loss": 0.20971562588346815,
+        "TP": 136,
+        "FP": 120,
+        "TN": 645,
+        "FN": 9,
+        "accuracy": 0.8582417582417582,
+        "failure_recall": 0.9379310344827586,
+        "failure_precision": 0.53125,
+        "specificity": 0.8431372549019608,
+        "balanced_accuracy": 0.8905341446923597,
+        "MCC": 0.6357624419163488,
+        "fallback_points": 38,
+        "fallback_materials": 3,
+        "paired_vs_B3": {
+          "AP": {
+            "difference": 0.17930682385402552,
+            "interval": [
+              0.0985871974858153,
+              0.24329447136088647
+            ]
+          },
+          "recall": {
+            "difference": 0.034482758620689655,
+            "interval": [
+              -0.04699584531799297,
+              0.11806469298245609
+            ]
+          },
+          "FPR": {
+            "difference": -0.19215686274509805,
+            "interval": [
+              -0.2369107449536536,
+              -0.13839335760977556
+            ]
+          },
+          "Brier": {
+            "difference": -0.015046491044574846,
+            "interval": [
+              -0.02676760323200431,
+              -0.004928764709010407
+            ]
+          }
+        },
+        "output_sha256": "50a5b8746a1c631cd5c9fc55a58a41f7c3ae49f1bf19b4ad2dae2632119e0da2"
+      },
+      "prototype": {
+        "AP": 0.5840919127726089,
+        "ROC_AUC": 0.8657561415370746,
+        "Brier": 0.08175170562004383,
+        "log_loss": 0.28322701977001674,
+        "TP": 130,
+        "FP": 243,
+        "TN": 522,
+        "FN": 15,
+        "accuracy": 0.7164835164835165,
+        "failure_recall": 0.896551724137931,
+        "failure_precision": 0.3485254691689008,
+        "specificity": 0.6823529411764706,
+        "balanced_accuracy": 0.7894523326572008,
+        "MCC": 0.4308044785111572,
+        "fallback_points": 910,
+        "fallback_materials": 63,
+        "output_sha256": "505fc43c41cb618064dae55ff3aabe2b660448363b5dc2f1e5dc23e10d29ac71"
+      }
+    },
+    "operational": {
+      "group": {
+        "AP": 0.8083577747345828,
+        "ROC_AUC": 0.9412127814088599,
+        "Brier": 0.07057720506333998,
+        "log_loss": 0.23262574667859778,
+        "TP": 164,
+        "FP": 159,
+        "TN": 606,
+        "FN": 16,
+        "accuracy": 0.8148148148148148,
+        "failure_recall": 0.9111111111111111,
+        "failure_precision": 0.5077399380804953,
+        "specificity": 0.792156862745098,
+        "balanced_accuracy": 0.8516339869281045,
+        "MCC": 0.5822256804671254,
+        "fallback_points": 45,
+        "fallback_materials": 3,
+        "paired_vs_B3": {
+          "AP": {
+            "difference": 0.16099430619296928,
+            "interval": [
+              0.09105740726398527,
+              0.22151002747327453
+            ]
+          },
+          "recall": {
+            "difference": 0.022222222222222223,
+            "interval": [
+              -0.03774786684292753,
+              0.07909884208759858
+            ]
+          },
+          "FPR": {
+            "difference": -0.09411764705882353,
+            "interval": [
+              -0.13953867872973466,
+              -0.039574637106985104
+            ]
+          },
+          "Brier": {
+            "difference": -0.021300128505876842,
+            "interval": [
+              -0.0330770047393856,
+              -0.010862663908727472
+            ]
+          }
+        },
+        "output_sha256": "b55ea2846a4bc7586ff9133c5d8caba3485cb56a2ea9a943c151bbec531b5f59"
+      },
+      "prototype": {
+        "AP": 0.6181441491763807,
+        "ROC_AUC": 0.8661328976034858,
+        "Brier": 0.09559821985341599,
+        "log_loss": 0.3187212665543686,
+        "TP": 156,
+        "FP": 244,
+        "TN": 521,
+        "FN": 24,
+        "accuracy": 0.7164021164021164,
+        "failure_recall": 0.8666666666666667,
+        "failure_precision": 0.39,
+        "specificity": 0.681045751633987,
+        "balanced_accuracy": 0.7738562091503268,
+        "MCC": 0.4353026501110921,
+        "fallback_points": 945,
+        "fallback_materials": 63,
+        "output_sha256": "89024745d73abf35c1b2bbde82511f539cc985207477b6afebfd9bfd520e072c"
+      }
+    }
+  }
+}

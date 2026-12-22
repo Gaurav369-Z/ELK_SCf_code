@@ -1,0 +1,3707 @@
+{
+  "stage": "DG4_5G",
+  "source_hashes": {
+    "development_all_945.csv": "78f26e4844fb6b22e71da6d6278009d90f1e2714e20f6463de933cfd50bd10c2",
+    "development_labeled_910.csv": "184630c76a54f4803b789d2bfa49c008ed2ac2a1f8211a709900895a5cffb07b",
+    "development_materials_63.csv": "de8a3eb52f09dbec7033eb069e3132fe9c8c15f65b92e83be3f787a9bd7c845b",
+    "post_execution_metadata.json": "c781a1ad85a8dbf55430fae7490f016e8dabdaa956a90f16d9ddb520665ec3e5"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "method": {
+    "clip": "material z scores clipped at +/-5",
+    "guard": "clip and zero features with training std <=0.001*max(1,abs(mean))",
+    "hybrid": "guard + B3 if unseen prototype OR any material descriptor farther than 5*max(std,floor) from mean",
+    "selection": "same C grid, pooled inner log loss, mixed threshold selected inside training fold",
+    "bootstrap": "2000 fixed prediction chemical-system resamples"
+  },
+  "targets": {
+    "scientific": {
+      "model": "M6",
+      "material_features": [
+        "n_elements_standardized",
+        "composition_entropy",
+        "atomic_number_mean",
+        "atomic_number_min",
+        "atomic_number_max",
+        "atomic_number_std",
+        "electronegativity_mean",
+        "electronegativity_std",
+        "atomic_radius_mean",
+        "atomic_radius_std",
+        "primitive_natoms",
+        "volume_per_atom_A3",
+        "density_g_cm3",
+        "lattice_length_min_A",
+        "lattice_length_max_A",
+        "lattice_anisotropy",
+        "lattice_angle_min_deg",
+        "lattice_angle_max_deg",
+        "reciprocal_min_invA",
+        "reciprocal_max_invA",
+        "reciprocal_anisotropy",
+        "nearest_neighbor_min_A",
+        "nearest_neighbor_mean_A",
+        "nearest_neighbor_std_A"
+      ],
+      "group": {
+        "pooled": {
+          "B3": {
+            "AP": 0.609812042189854,
+            "ROC_AUC": 0.8844759972954699,
+            "Brier": 0.07929470283700202,
+            "log_loss": 0.2722255184341939,
+            "TP": 131,
+            "FP": 267,
+            "TN": 498,
+            "FN": 14,
+            "accuracy": 0.6912087912087912,
+            "failure_recall": 0.903448275862069,
+            "failure_precision": 0.32914572864321606,
+            "specificity": 0.6509803921568628,
+            "balanced_accuracy": 0.7772143340094659,
+            "MCC": 0.40905704861869374
+          },
+          "clip": {
+            "AP": 0.779377668783978,
+            "ROC_AUC": 0.9428532792427315,
+            "Brier": 0.06625027791366504,
+            "log_loss": 0.21587734233808423,
+            "TP": 133,
+            "FP": 108,
+            "TN": 657,
+            "FN": 12,
+            "accuracy": 0.8681318681318682,
+            "failure_recall": 0.9172413793103448,
+            "failure_precision": 0.5518672199170125,
+            "specificity": 0.8588235294117647,
+            "balanced_accuracy": 0.8880324543610547,
+            "MCC": 0.6437113769838148
+          },
+          "guard": {
+            "AP": 0.779377668783978,
+            "ROC_AUC": 0.9428532792427315,
+            "Brier": 0.06625027791366504,
+            "log_loss": 0.21587734233808423,
+            "TP": 133,
+            "FP": 108,
+            "TN": 657,
+            "FN": 12,
+            "accuracy": 0.8681318681318682,
+            "failure_recall": 0.9172413793103448,
+            "failure_precision": 0.5518672199170125,
+            "specificity": 0.8588235294117647,
+            "balanced_accuracy": 0.8880324543610547,
+            "MCC": 0.6437113769838148
+          },
+          "hybrid": {
+            "AP": 0.7891188660438795,
+            "ROC_AUC": 0.9485327924273158,
+            "Brier": 0.06424821179242717,
+            "log_loss": 0.20971562588346818,
+            "TP": 136,
+            "FP": 113,
+            "TN": 652,
+            "FN": 9,
+            "accuracy": 0.865934065934066,
+            "failure_recall": 0.9379310344827586,
+            "failure_precision": 0.5461847389558233,
+            "specificity": 0.8522875816993464,
+            "balanced_accuracy": 0.8951093080910525,
+            "MCC": 0.6487264002071186
+          }
+        },
+        "fallback_points": 38,
+        "fallback_materials": 3,
+        "novel_points": 0,
+        "far_points": 38,
+        "fold_details": [
+          {
+            "fold": "1",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.125
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.10330780976987568,
+                "inner_log_loss": 0.20565620828061357
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.10330780976987568,
+                "inner_log_loss": 0.20565620828061357
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.12701011269621623,
+                "inner_log_loss": 0.20187325789095917
+              }
+            }
+          },
+          {
+            "fold": "2",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-71072",
+              "mc3d-77283"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.0975609756097561
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.17139735830272507,
+                "inner_log_loss": 0.2158814911932835
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.17139735830272507,
+                "inner_log_loss": 0.2158814911932835
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.18345752428184162,
+                "inner_log_loss": 0.2206625697177253
+              }
+            }
+          },
+          {
+            "fold": "3",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-78442"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.0975609756097561
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.15220604363733586,
+                "inner_log_loss": 0.22286206293931046
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.15220604363733586,
+                "inner_log_loss": 0.22286206293931046
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.1333011493496053,
+                "inner_log_loss": 0.2238584847417765
+              }
+            }
+          },
+          {
+            "fold": "4",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.11428571428571428
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.13752893491685242,
+                "inner_log_loss": 0.21909968826895934
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.13752893491685242,
+                "inner_log_loss": 0.21909968826895934
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.14223536082300595,
+                "inner_log_loss": 0.2156639652068276
+              }
+            }
+          },
+          {
+            "fold": "5",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.09523809523809523
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.17244525877118463,
+                "inner_log_loss": 0.2012127020637017
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.17244525877118463,
+                "inner_log_loss": 0.2012127020637017
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.16947674585763078,
+                "inner_log_loss": 0.19898844208688526
+              }
+            }
+          }
+        ],
+        "per_fold": {
+          "1": {
+            "B3": {
+              "AP": 0.602378600021424,
+              "ROC_AUC": 0.8862953315968743,
+              "Brier": 0.08122789683119895,
+              "log_loss": 0.2802804822906864,
+              "TP": 26,
+              "FP": 50,
+              "TN": 111,
+              "FN": 5,
+              "accuracy": 0.7135416666666666,
+              "failure_recall": 0.8387096774193549,
+              "failure_precision": 0.34210526315789475,
+              "specificity": 0.6894409937888198,
+              "balanced_accuracy": 0.7640753356040874,
+              "MCC": 0.39738898981024623
+            },
+            "clip": {
+              "AP": 0.7500207446669072,
+              "ROC_AUC": 0.9352835103185734,
+              "Brier": 0.0787601282231995,
+              "log_loss": 0.24211729735935794,
+              "TP": 29,
+              "FP": 28,
+              "TN": 133,
+              "FN": 2,
+              "accuracy": 0.84375,
+              "failure_recall": 0.9354838709677419,
+              "failure_precision": 0.5087719298245614,
+              "specificity": 0.8260869565217391,
+              "balanced_accuracy": 0.8807854137447405,
+              "MCC": 0.6133378586246649
+            },
+            "guard": {
+              "AP": 0.7500207446669072,
+              "ROC_AUC": 0.9352835103185734,
+              "Brier": 0.0787601282231995,
+              "log_loss": 0.24211729735935794,
+              "TP": 29,
+              "FP": 28,
+              "TN": 133,
+              "FN": 2,
+              "accuracy": 0.84375,
+              "failure_recall": 0.9354838709677419,
+              "failure_precision": 0.5087719298245614,
+              "specificity": 0.8260869565217391,
+              "balanced_accuracy": 0.8807854137447405,
+              "MCC": 0.6133378586246649
+            },
+            "hybrid": {
+              "AP": 0.7500207446669072,
+              "ROC_AUC": 0.9352835103185734,
+              "Brier": 0.0787601282231995,
+              "log_loss": 0.24211729735935794,
+              "TP": 29,
+              "FP": 26,
+              "TN": 135,
+              "FN": 2,
+              "accuracy": 0.8541666666666666,
+              "failure_recall": 0.9354838709677419,
+              "failure_precision": 0.5272727272727272,
+              "specificity": 0.8385093167701864,
+              "balanced_accuracy": 0.8869965938689641,
+              "MCC": 0.6299256530458004
+            }
+          },
+          "2": {
+            "B3": {
+              "AP": 0.684810199450398,
+              "ROC_AUC": 0.9235700197238659,
+              "Brier": 0.06436675741177338,
+              "log_loss": 0.229038023353101,
+              "TP": 25,
+              "FP": 66,
+              "TN": 90,
+              "FN": 1,
+              "accuracy": 0.6318681318681318,
+              "failure_recall": 0.9615384615384616,
+              "failure_precision": 0.27472527472527475,
+              "specificity": 0.5769230769230769,
+              "balanced_accuracy": 0.7692307692307692,
+              "MCC": 0.3768445758127967
+            },
+            "clip": {
+              "AP": 0.8278691916086134,
+              "ROC_AUC": 0.9344181459566075,
+              "Brier": 0.058156188153561175,
+              "log_loss": 0.20458074236496965,
+              "TP": 20,
+              "FP": 12,
+              "TN": 144,
+              "FN": 6,
+              "accuracy": 0.9010989010989011,
+              "failure_recall": 0.7692307692307693,
+              "failure_precision": 0.625,
+              "specificity": 0.9230769230769231,
+              "balanced_accuracy": 0.8461538461538463,
+              "MCC": 0.6363961030678927
+            },
+            "guard": {
+              "AP": 0.8278691916086134,
+              "ROC_AUC": 0.9344181459566075,
+              "Brier": 0.058156188153561175,
+              "log_loss": 0.20458074236496965,
+              "TP": 20,
+              "FP": 12,
+              "TN": 144,
+              "FN": 6,
+              "accuracy": 0.9010989010989011,
+              "failure_recall": 0.7692307692307693,
+              "failure_precision": 0.625,
+              "specificity": 0.9230769230769231,
+              "balanced_accuracy": 0.8461538461538463,
+              "MCC": 0.6363961030678927
+            },
+            "hybrid": {
+              "AP": 0.8900381135150482,
+              "ROC_AUC": 0.9674556213017751,
+              "Brier": 0.04771513636779924,
+              "log_loss": 0.17020566694128011,
+              "TP": 23,
+              "FP": 13,
+              "TN": 143,
+              "FN": 3,
+              "accuracy": 0.9120879120879121,
+              "failure_recall": 0.8846153846153846,
+              "failure_precision": 0.6388888888888888,
+              "specificity": 0.9166666666666666,
+              "balanced_accuracy": 0.9006410256410255,
+              "MCC": 0.7038931024994646
+            }
+          },
+          "3": {
+            "B3": {
+              "AP": 0.7415800279370472,
+              "ROC_AUC": 0.9336228287841191,
+              "Brier": 0.06755078355079584,
+              "log_loss": 0.23660370146331242,
+              "TP": 30,
+              "FP": 53,
+              "TN": 103,
+              "FN": 1,
+              "accuracy": 0.7112299465240641,
+              "failure_recall": 0.967741935483871,
+              "failure_precision": 0.3614457831325301,
+              "specificity": 0.6602564102564102,
+              "balanced_accuracy": 0.8139991728701406,
+              "MCC": 0.47005202717349415
+            },
+            "clip": {
+              "AP": 0.8376771110965173,
+              "ROC_AUC": 0.9693961952026469,
+              "Brier": 0.05851000521991083,
+              "log_loss": 0.19500121770161902,
+              "TP": 31,
+              "FP": 24,
+              "TN": 132,
+              "FN": 0,
+              "accuracy": 0.8716577540106952,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5636363636363636,
+              "specificity": 0.8461538461538461,
+              "balanced_accuracy": 0.9230769230769231,
+              "MCC": 0.690596174998875
+            },
+            "guard": {
+              "AP": 0.8376771110965173,
+              "ROC_AUC": 0.9693961952026469,
+              "Brier": 0.05851000521991083,
+              "log_loss": 0.19500121770161902,
+              "TP": 31,
+              "FP": 24,
+              "TN": 132,
+              "FN": 0,
+              "accuracy": 0.8716577540106952,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5636363636363636,
+              "specificity": 0.8461538461538461,
+              "balanced_accuracy": 0.9230769230769231,
+              "MCC": 0.690596174998875
+            },
+            "hybrid": {
+              "AP": 0.8373524357718419,
+              "ROC_AUC": 0.9691894127377999,
+              "Brier": 0.05892920979040394,
+              "log_loss": 0.1984723500728003,
+              "TP": 31,
+              "FP": 29,
+              "TN": 127,
+              "FN": 0,
+              "accuracy": 0.8449197860962567,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5166666666666667,
+              "specificity": 0.8141025641025641,
+              "balanced_accuracy": 0.907051282051282,
+              "MCC": 0.6485519702534702
+            }
+          },
+          "4": {
+            "B3": {
+              "AP": 0.5792819976614407,
+              "ROC_AUC": 0.8260302556077204,
+              "Brier": 0.09149927450685104,
+              "log_loss": 0.3203254682720217,
+              "TP": 21,
+              "FP": 43,
+              "TN": 99,
+              "FN": 6,
+              "accuracy": 0.7100591715976331,
+              "failure_recall": 0.7777777777777778,
+              "failure_precision": 0.328125,
+              "specificity": 0.6971830985915493,
+              "balanced_accuracy": 0.7374804381846636,
+              "MCC": 0.3587560676167955
+            },
+            "clip": {
+              "AP": 0.843266017002684,
+              "ROC_AUC": 0.9535732916014605,
+              "Brier": 0.06153866697358076,
+              "log_loss": 0.20056129984448492,
+              "TP": 25,
+              "FP": 18,
+              "TN": 124,
+              "FN": 2,
+              "accuracy": 0.8816568047337278,
+              "failure_recall": 0.9259259259259259,
+              "failure_precision": 0.5813953488372093,
+              "specificity": 0.8732394366197183,
+              "balanced_accuracy": 0.899582681272822,
+              "MCC": 0.6722691873431269
+            },
+            "guard": {
+              "AP": 0.843266017002684,
+              "ROC_AUC": 0.9535732916014605,
+              "Brier": 0.06153866697358076,
+              "log_loss": 0.20056129984448492,
+              "TP": 25,
+              "FP": 18,
+              "TN": 124,
+              "FN": 2,
+              "accuracy": 0.8816568047337278,
+              "failure_recall": 0.9259259259259259,
+              "failure_precision": 0.5813953488372093,
+              "specificity": 0.8732394366197183,
+              "balanced_accuracy": 0.899582681272822,
+              "MCC": 0.6722691873431269
+            },
+            "hybrid": {
+              "AP": 0.843266017002684,
+              "ROC_AUC": 0.9535732916014605,
+              "Brier": 0.06153866697358076,
+              "log_loss": 0.20056129984448492,
+              "TP": 25,
+              "FP": 17,
+              "TN": 125,
+              "FN": 2,
+              "accuracy": 0.8875739644970414,
+              "failure_recall": 0.9259259259259259,
+              "failure_precision": 0.5952380952380952,
+              "specificity": 0.8802816901408451,
+              "balanced_accuracy": 0.9031038080333855,
+              "MCC": 0.6835124745195548
+            }
+          },
+          "5": {
+            "B3": {
+              "AP": 0.5865079365079364,
+              "ROC_AUC": 0.8959999999999999,
+              "Brier": 0.09306833125267906,
+              "log_loss": 0.2991475145190509,
+              "TP": 29,
+              "FP": 55,
+              "TN": 95,
+              "FN": 1,
+              "accuracy": 0.6888888888888889,
+              "failure_recall": 0.9666666666666667,
+              "failure_precision": 0.34523809523809523,
+              "specificity": 0.6333333333333333,
+              "balanced_accuracy": 0.8,
+              "MCC": 0.4482107285003976
+            },
+            "clip": {
+              "AP": 0.7975715583845218,
+              "ROC_AUC": 0.94,
+              "Brier": 0.07355542413319038,
+              "log_loss": 0.23537821077952623,
+              "TP": 28,
+              "FP": 26,
+              "TN": 124,
+              "FN": 2,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 0.9333333333333333,
+              "failure_precision": 0.5185185185185185,
+              "specificity": 0.8266666666666667,
+              "balanced_accuracy": 0.88,
+              "MCC": 0.6180700462007377
+            },
+            "guard": {
+              "AP": 0.7975715583845218,
+              "ROC_AUC": 0.94,
+              "Brier": 0.07355542413319038,
+              "log_loss": 0.23537821077952623,
+              "TP": 28,
+              "FP": 26,
+              "TN": 124,
+              "FN": 2,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 0.9333333333333333,
+              "failure_precision": 0.5185185185185185,
+              "specificity": 0.8266666666666667,
+              "balanced_accuracy": 0.88,
+              "MCC": 0.6180700462007377
+            },
+            "hybrid": {
+              "AP": 0.7975715583845218,
+              "ROC_AUC": 0.94,
+              "Brier": 0.07355542413319038,
+              "log_loss": 0.23537821077952623,
+              "TP": 28,
+              "FP": 28,
+              "TN": 122,
+              "FN": 2,
+              "accuracy": 0.8333333333333334,
+              "failure_recall": 0.9333333333333333,
+              "failure_precision": 0.5,
+              "specificity": 0.8133333333333334,
+              "balanced_accuracy": 0.8733333333333333,
+              "MCC": 0.6010743070375286
+            }
+          }
+        },
+        "original": {
+          "AP": 0.7781658917776224,
+          "ROC_AUC": 0.9423213883254451,
+          "Brier": 0.06667807085569775,
+          "log_loss": 0.21693246371391792,
+          "TP": 133,
+          "FP": 110,
+          "TN": 655,
+          "FN": 12,
+          "accuracy": 0.865934065934066,
+          "failure_recall": 0.9172413793103448,
+          "failure_precision": 0.5473251028806584,
+          "specificity": 0.8562091503267973,
+          "balanced_accuracy": 0.8867252648185711,
+          "MCC": 0.6398544668510635
+        },
+        "paired_bootstrap": {
+          "hybrid-B3": {
+            "AP": {
+              "difference": 0.17930682385402552,
+              "interval": [
+                0.0985871974858153,
+                0.24329447136088647
+              ]
+            },
+            "recall": {
+              "difference": 0.034482758620689655,
+              "interval": [
+                -0.04699584531799297,
+                0.11806469298245609
+              ]
+            },
+            "FPR": {
+              "difference": -0.20130718954248367,
+              "interval": [
+                -0.2453780405784105,
+                -0.14814814814814814
+              ]
+            },
+            "Brier": {
+              "difference": -0.015046491044574848,
+              "interval": [
+                -0.026767603232004313,
+                -0.004928764709010409
+              ]
+            }
+          },
+          "hybrid-original": {
+            "AP": {
+              "difference": 0.010952974266257076,
+              "interval": [
+                -0.0013901312329533233,
+                0.03469289350179354
+              ]
+            },
+            "recall": {
+              "difference": 0.020689655172413793,
+              "interval": [
+                0.0,
+                0.06870229007633588
+              ]
+            },
+            "FPR": {
+              "difference": 0.00392156862745098,
+              "interval": [
+                -0.004037957508949929,
+                0.013873024938130574
+              ]
+            },
+            "Brier": {
+              "difference": -0.002429859063270589,
+              "interval": [
+                -0.007085298691630515,
+                0.0001985679147415558
+              ]
+            }
+          },
+          "guard-original": {
+            "AP": {
+              "difference": 0.0012117770063555522,
+              "interval": [
+                -0.001097390528444328,
+                0.0044281267925414735
+              ]
+            },
+            "recall": {
+              "difference": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "FPR": {
+              "difference": -0.00261437908496732,
+              "interval": [
+                -0.006711634913761998,
+                0.0
+              ]
+            },
+            "Brier": {
+              "difference": -0.000427792942032719,
+              "interval": [
+                -0.001281568061390752,
+                6.42043490486197e-05
+              ]
+            }
+          }
+        }
+      },
+      "prototype": {
+        "pooled": {
+          "B3": {
+            "AP": 0.5840919127726089,
+            "ROC_AUC": 0.8657561415370746,
+            "Brier": 0.08175170562004383,
+            "log_loss": 0.28322701977001674,
+            "TP": 130,
+            "FP": 243,
+            "TN": 522,
+            "FN": 15,
+            "accuracy": 0.7164835164835165,
+            "failure_recall": 0.896551724137931,
+            "failure_precision": 0.3485254691689008,
+            "specificity": 0.6823529411764706,
+            "balanced_accuracy": 0.7894523326572008,
+            "MCC": 0.4308044785111572
+          },
+          "clip": {
+            "AP": 0.7708383562132374,
+            "ROC_AUC": 0.9387964841108857,
+            "Brier": 0.06933295920804122,
+            "log_loss": 0.22323266754248558,
+            "TP": 130,
+            "FP": 100,
+            "TN": 665,
+            "FN": 15,
+            "accuracy": 0.8736263736263736,
+            "failure_recall": 0.896551724137931,
+            "failure_precision": 0.5652173913043478,
+            "specificity": 0.869281045751634,
+            "balanced_accuracy": 0.8829163849447825,
+            "MCC": 0.6449563011928238
+          },
+          "guard": {
+            "AP": 0.7793908712500709,
+            "ROC_AUC": 0.9390308767185035,
+            "Brier": 0.06731728999795542,
+            "log_loss": 0.21871665987314934,
+            "TP": 131,
+            "FP": 103,
+            "TN": 662,
+            "FN": 14,
+            "accuracy": 0.8714285714285714,
+            "failure_recall": 0.903448275862069,
+            "failure_precision": 0.5598290598290598,
+            "specificity": 0.865359477124183,
+            "balanced_accuracy": 0.884403876493126,
+            "MCC": 0.643800332003376
+          },
+          "hybrid": {
+            "AP": 0.5840919127726089,
+            "ROC_AUC": 0.8657561415370746,
+            "Brier": 0.08175170562004383,
+            "log_loss": 0.28322701977001674,
+            "TP": 118,
+            "FP": 178,
+            "TN": 587,
+            "FN": 27,
+            "accuracy": 0.7747252747252747,
+            "failure_recall": 0.8137931034482758,
+            "failure_precision": 0.39864864864864863,
+            "specificity": 0.7673202614379085,
+            "balanced_accuracy": 0.7905566824430922,
+            "MCC": 0.45398922078374815
+          }
+        },
+        "fallback_points": 910,
+        "fallback_materials": 63,
+        "novel_points": 910,
+        "far_points": 178,
+        "fold_details": [
+          {
+            "fold": "CORUNDUM_A2O3",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-21139",
+              "mc3d-51848"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.1
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.13236588434860136,
+                "inner_log_loss": 0.20406772904907164
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.13236588434860136,
+                "inner_log_loss": 0.20406772904907164
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.16184318726532923,
+                "inner_log_loss": 0.19850967594505142
+              }
+            }
+          },
+          {
+            "fold": "CSCL_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-17105",
+              "mc3d-22148",
+              "mc3d-28174",
+              "mc3d-47317",
+              "mc3d-49917",
+              "mc3d-5015",
+              "mc3d-60612",
+              "mc3d-76205",
+              "mc3d-83915",
+              "mc3d-83933"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.13953488372093023
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.13228887004687248,
+                "inner_log_loss": 0.20087658897129892
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.13228887004687248,
+                "inner_log_loss": 0.20087658897129892
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1794220843052411,
+                "inner_log_loss": 0.19232054551384822
+              }
+            }
+          },
+          {
+            "fold": "CUBIC_PEROVSKITE_ABO3",
+            "dropped": [
+              "nearest_neighbor_std_A"
+            ],
+            "fallback_materials": [
+              "mc3d-16144",
+              "mc3d-31423",
+              "mc3d-40098",
+              "mc3d-40177",
+              "mc3d-47347",
+              "mc3d-56188"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.1
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.11748181092294586,
+                "inner_log_loss": 0.19532116117514406
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.09518266746402086,
+                "inner_log_loss": 0.19518305501530267
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.10312694507802167,
+                "inner_log_loss": 0.19085408954304117
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_BCC",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-12610",
+              "mc3d-65410",
+              "mc3d-71072",
+              "mc3d-74243",
+              "mc3d-79202",
+              "mc3d-79872"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10869565217391304
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.17411060254437688,
+                "inner_log_loss": 0.2120066572870784
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.17411060254437688,
+                "inner_log_loss": 0.2120066572870784
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1333978752054927,
+                "inner_log_loss": 0.21694084464485813
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_DIAMOND",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-18080",
+              "mc3d-2177",
+              "mc3d-42058",
+              "mc3d-74346"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10416666666666667
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.17353111793907935,
+                "inner_log_loss": 0.20868103310472566
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.17353111793907935,
+                "inner_log_loss": 0.20868103310472566
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.17875748802545333,
+                "inner_log_loss": 0.2106535108222388
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_FCC",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-24666",
+              "mc3d-40139",
+              "mc3d-42055",
+              "mc3d-52990",
+              "mc3d-70370",
+              "mc3d-80955"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10638297872340426
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.1316800335491235,
+                "inner_log_loss": 0.22584823525670822
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.1316800335491235,
+                "inner_log_loss": 0.22584823525670822
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.14356561700583292,
+                "inner_log_loss": 0.21985412305877747
+              }
+            }
+          },
+          {
+            "fold": "FLUORITE_ANTIFLUORITE_OXIDE",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-14001",
+              "mc3d-37664",
+              "mc3d-49753"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10204081632653061
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.12796976358230489,
+                "inner_log_loss": 0.20764795673680067
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.12796976358230489,
+                "inner_log_loss": 0.20764795673680067
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.15659152792005784,
+                "inner_log_loss": 0.2045429478132662
+              }
+            }
+          },
+          {
+            "fold": "ROCKSALT_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-11481",
+              "mc3d-14456",
+              "mc3d-24625",
+              "mc3d-40941",
+              "mc3d-44231",
+              "mc3d-55818",
+              "mc3d-63788",
+              "mc3d-66325",
+              "mc3d-68738",
+              "mc3d-81508"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.09523809523809523
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.16781507744649435,
+                "inner_log_loss": 0.2204745727328332
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.16781507744649435,
+                "inner_log_loss": 0.2204745727328332
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.1693211477605547,
+                "inner_log_loss": 0.21621668325912868
+              }
+            }
+          },
+          {
+            "fold": "RUTILE_OXIDE",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-3835",
+              "mc3d-55789"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.09803921568627451
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.14034477548307459,
+                "inner_log_loss": 0.22766808107095982
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.14034477548307459,
+                "inner_log_loss": 0.22766808107095982
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.15999057721592813,
+                "inner_log_loss": 0.21392429365560903
+              }
+            }
+          },
+          {
+            "fold": "WURTZITE_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-20373",
+              "mc3d-61037",
+              "mc3d-73468",
+              "mc3d-77283",
+              "mc3d-78442",
+              "mc3d-83946"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10869565217391304
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.13757117449614362,
+                "inner_log_loss": 0.23322261513118125
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.13757117449614362,
+                "inner_log_loss": 0.23322261513118125
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.15555555555555556,
+                "inner_log_loss": 0.22349632252370957
+              }
+            }
+          },
+          {
+            "fold": "ZINCBLENDE_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-13434",
+              "mc3d-36303",
+              "mc3d-44098",
+              "mc3d-45379",
+              "mc3d-68274",
+              "mc3d-68440",
+              "mc3d-71807",
+              "mc3d-73725"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.08888888888888889
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.11909754191235257,
+                "inner_log_loss": 0.20484614972555934
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.11909754191235257,
+                "inner_log_loss": 0.20484614972555934
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1327408475225252,
+                "inner_log_loss": 0.20780399331722113
+              }
+            }
+          }
+        ],
+        "per_fold": {
+          "CORUNDUM_A2O3": {
+            "B3": {
+              "AP": 0.8333333333333333,
+              "ROC_AUC": 0.95,
+              "Brier": 0.07127740522689735,
+              "log_loss": 0.235908421599175,
+              "TP": 4,
+              "FP": 2,
+              "TN": 18,
+              "FN": 0,
+              "accuracy": 0.9166666666666666,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.9,
+              "balanced_accuracy": 0.95,
+              "MCC": 0.7745966692414834
+            },
+            "clip": {
+              "AP": 0.95,
+              "ROC_AUC": 0.9874999999999999,
+              "Brier": 0.05779421109970259,
+              "log_loss": 0.19850858337830615,
+              "TP": 4,
+              "FP": 6,
+              "TN": 14,
+              "FN": 0,
+              "accuracy": 0.75,
+              "failure_recall": 1.0,
+              "failure_precision": 0.4,
+              "specificity": 0.7,
+              "balanced_accuracy": 0.85,
+              "MCC": 0.5291502622129182
+            },
+            "guard": {
+              "AP": 0.95,
+              "ROC_AUC": 0.9874999999999999,
+              "Brier": 0.05779421109970259,
+              "log_loss": 0.19850858337830615,
+              "TP": 4,
+              "FP": 6,
+              "TN": 14,
+              "FN": 0,
+              "accuracy": 0.75,
+              "failure_recall": 1.0,
+              "failure_precision": 0.4,
+              "specificity": 0.7,
+              "balanced_accuracy": 0.85,
+              "MCC": 0.5291502622129182
+            },
+            "hybrid": {
+              "AP": 0.8333333333333333,
+              "ROC_AUC": 0.95,
+              "Brier": 0.07127740522689735,
+              "log_loss": 0.235908421599175,
+              "TP": 2,
+              "FP": 0,
+              "TN": 20,
+              "FN": 2,
+              "accuracy": 0.9166666666666666,
+              "failure_recall": 0.5,
+              "failure_precision": 1.0,
+              "specificity": 1.0,
+              "balanced_accuracy": 0.75,
+              "MCC": 0.674199862463242
+            }
+          },
+          "CSCL_AB": {
+            "B3": {
+              "AP": 0.6408055555555556,
+              "ROC_AUC": 0.8694444444444445,
+              "Brier": 0.09928807812887343,
+              "log_loss": 0.3353506707185931,
+              "TP": 24,
+              "FP": 36,
+              "TN": 84,
+              "FN": 6,
+              "accuracy": 0.72,
+              "failure_recall": 0.8,
+              "failure_precision": 0.4,
+              "specificity": 0.7,
+              "balanced_accuracy": 0.75,
+              "MCC": 0.408248290463863
+            },
+            "clip": {
+              "AP": 0.8217512592930145,
+              "ROC_AUC": 0.9099999999999999,
+              "Brier": 0.09224316113815006,
+              "log_loss": 0.30742558479695853,
+              "TP": 27,
+              "FP": 30,
+              "TN": 90,
+              "FN": 3,
+              "accuracy": 0.78,
+              "failure_recall": 0.9,
+              "failure_precision": 0.47368421052631576,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.825,
+              "MCC": 0.5356556682297139
+            },
+            "guard": {
+              "AP": 0.8217512592930145,
+              "ROC_AUC": 0.9099999999999999,
+              "Brier": 0.09224316113815006,
+              "log_loss": 0.30742558479695853,
+              "TP": 27,
+              "FP": 30,
+              "TN": 90,
+              "FN": 3,
+              "accuracy": 0.78,
+              "failure_recall": 0.9,
+              "failure_precision": 0.47368421052631576,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.825,
+              "MCC": 0.5356556682297139
+            },
+            "hybrid": {
+              "AP": 0.6408055555555556,
+              "ROC_AUC": 0.8694444444444445,
+              "Brier": 0.09928807812887343,
+              "log_loss": 0.3353506707185931,
+              "TP": 21,
+              "FP": 19,
+              "TN": 101,
+              "FN": 9,
+              "accuracy": 0.8133333333333334,
+              "failure_recall": 0.7,
+              "failure_precision": 0.525,
+              "specificity": 0.8416666666666667,
+              "balanced_accuracy": 0.7708333333333333,
+              "MCC": 0.4899559349388659
+            }
+          },
+          "CUBIC_PEROVSKITE_ABO3": {
+            "B3": {
+              "AP": 0.8586705472262779,
+              "ROC_AUC": 0.8808333333333334,
+              "Brier": 0.234039871275326,
+              "log_loss": 0.752671852604866,
+              "TP": 27,
+              "FP": 6,
+              "TN": 44,
+              "FN": 9,
+              "accuracy": 0.8255813953488372,
+              "failure_recall": 0.75,
+              "failure_precision": 0.8181818181818182,
+              "specificity": 0.88,
+              "balanced_accuracy": 0.815,
+              "MCC": 0.639119248168191
+            },
+            "clip": {
+              "AP": 0.9170619290918034,
+              "ROC_AUC": 0.9327777777777778,
+              "Brier": 0.15488376111536042,
+              "log_loss": 0.45752054690171845,
+              "TP": 32,
+              "FP": 11,
+              "TN": 39,
+              "FN": 4,
+              "accuracy": 0.8255813953488372,
+              "failure_recall": 0.8888888888888888,
+              "failure_precision": 0.7441860465116279,
+              "specificity": 0.78,
+              "balanced_accuracy": 0.8344444444444444,
+              "MCC": 0.6599663291074443
+            },
+            "guard": {
+              "AP": 0.9110105464955871,
+              "ROC_AUC": 0.9238888888888889,
+              "Brier": 0.13355516831096398,
+              "log_loss": 0.40973488435409033,
+              "TP": 33,
+              "FP": 14,
+              "TN": 36,
+              "FN": 3,
+              "accuracy": 0.8023255813953488,
+              "failure_recall": 0.9166666666666666,
+              "failure_precision": 0.7021276595744681,
+              "specificity": 0.72,
+              "balanced_accuracy": 0.8183333333333334,
+              "MCC": 0.6309095954424736
+            },
+            "hybrid": {
+              "AP": 0.8586705472262779,
+              "ROC_AUC": 0.8808333333333334,
+              "Brier": 0.234039871275326,
+              "log_loss": 0.752671852604866,
+              "TP": 27,
+              "FP": 6,
+              "TN": 44,
+              "FN": 9,
+              "accuracy": 0.8255813953488372,
+              "failure_recall": 0.75,
+              "failure_precision": 0.8181818181818182,
+              "specificity": 0.88,
+              "balanced_accuracy": 0.815,
+              "MCC": 0.639119248168191
+            }
+          },
+          "ELEMENT_BCC": {
+            "B3": {
+              "AP": 0.5497326203208556,
+              "ROC_AUC": 0.9634146341463414,
+              "Brier": 0.05707190829588313,
+              "log_loss": 0.2080964656637507,
+              "TP": 7,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6853932584269663,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.3629150273454803
+            },
+            "clip": {
+              "AP": 0.33953823953823953,
+              "ROC_AUC": 0.8902439024390244,
+              "Brier": 0.06923881746317323,
+              "log_loss": 0.22095282483550643,
+              "TP": 4,
+              "FP": 6,
+              "TN": 76,
+              "FN": 3,
+              "accuracy": 0.898876404494382,
+              "failure_recall": 0.5714285714285714,
+              "failure_precision": 0.4,
+              "specificity": 0.926829268292683,
+              "balanced_accuracy": 0.7491289198606272,
+              "MCC": 0.42471396504190756
+            },
+            "guard": {
+              "AP": 0.33953823953823953,
+              "ROC_AUC": 0.8902439024390244,
+              "Brier": 0.06923881746317323,
+              "log_loss": 0.22095282483550643,
+              "TP": 4,
+              "FP": 6,
+              "TN": 76,
+              "FN": 3,
+              "accuracy": 0.898876404494382,
+              "failure_recall": 0.5714285714285714,
+              "failure_precision": 0.4,
+              "specificity": 0.926829268292683,
+              "balanced_accuracy": 0.7491289198606272,
+              "MCC": 0.42471396504190756
+            },
+            "hybrid": {
+              "AP": 0.5497326203208556,
+              "ROC_AUC": 0.9634146341463414,
+              "Brier": 0.05707190829588313,
+              "log_loss": 0.2080964656637507,
+              "TP": 7,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6853932584269663,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.3629150273454803
+            }
+          },
+          "ELEMENT_DIAMOND": {
+            "B3": {
+              "AP": 0.575,
+              "ROC_AUC": 0.9654545454545455,
+              "Brier": 0.05134958935136131,
+              "log_loss": 0.19651945392539225,
+              "TP": 5,
+              "FP": 19,
+              "TN": 36,
+              "FN": 0,
+              "accuracy": 0.6833333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.20833333333333334,
+              "specificity": 0.6545454545454545,
+              "balanced_accuracy": 0.8272727272727273,
+              "MCC": 0.3692744729379982
+            },
+            "clip": {
+              "AP": 0.5192857142857142,
+              "ROC_AUC": 0.9527272727272728,
+              "Brier": 0.0400153964913316,
+              "log_loss": 0.12186863665088919,
+              "TP": 5,
+              "FP": 3,
+              "TN": 52,
+              "FN": 0,
+              "accuracy": 0.95,
+              "failure_recall": 1.0,
+              "failure_precision": 0.625,
+              "specificity": 0.9454545454545454,
+              "balanced_accuracy": 0.9727272727272727,
+              "MCC": 0.7687061147858074
+            },
+            "guard": {
+              "AP": 0.5192857142857142,
+              "ROC_AUC": 0.9527272727272728,
+              "Brier": 0.0400153964913316,
+              "log_loss": 0.12186863665088919,
+              "TP": 5,
+              "FP": 3,
+              "TN": 52,
+              "FN": 0,
+              "accuracy": 0.95,
+              "failure_recall": 1.0,
+              "failure_precision": 0.625,
+              "specificity": 0.9454545454545454,
+              "balanced_accuracy": 0.9727272727272727,
+              "MCC": 0.7687061147858074
+            },
+            "hybrid": {
+              "AP": 0.575,
+              "ROC_AUC": 0.9654545454545455,
+              "Brier": 0.05134958935136131,
+              "log_loss": 0.19651945392539225,
+              "TP": 5,
+              "FP": 15,
+              "TN": 40,
+              "FN": 0,
+              "accuracy": 0.75,
+              "failure_recall": 1.0,
+              "failure_precision": 0.25,
+              "specificity": 0.7272727272727273,
+              "balanced_accuracy": 0.8636363636363636,
+              "MCC": 0.42640143271122083
+            }
+          },
+          "ELEMENT_FCC": {
+            "B3": {
+              "AP": 0.5034722222222223,
+              "ROC_AUC": 0.948170731707317,
+              "Brier": 0.05627881747845925,
+              "log_loss": 0.2055134402213491,
+              "TP": 8,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6888888888888889,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2222222222222222,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.38254602783800296
+            },
+            "clip": {
+              "AP": 0.7906746031746031,
+              "ROC_AUC": 0.9801829268292682,
+              "Brier": 0.03679935968181699,
+              "log_loss": 0.11474420381244496,
+              "TP": 8,
+              "FP": 6,
+              "TN": 76,
+              "FN": 0,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5714285714285714,
+              "specificity": 0.926829268292683,
+              "balanced_accuracy": 0.9634146341463414,
+              "MCC": 0.7277477067903931
+            },
+            "guard": {
+              "AP": 0.7906746031746031,
+              "ROC_AUC": 0.9801829268292682,
+              "Brier": 0.03679935968181699,
+              "log_loss": 0.11474420381244496,
+              "TP": 8,
+              "FP": 6,
+              "TN": 76,
+              "FN": 0,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5714285714285714,
+              "specificity": 0.926829268292683,
+              "balanced_accuracy": 0.9634146341463414,
+              "MCC": 0.7277477067903931
+            },
+            "hybrid": {
+              "AP": 0.5034722222222223,
+              "ROC_AUC": 0.948170731707317,
+              "Brier": 0.05627881747845925,
+              "log_loss": 0.2055134402213491,
+              "TP": 8,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6888888888888889,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2222222222222222,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.38254602783800296
+            }
+          },
+          "FLUORITE_ANTIFLUORITE_OXIDE": {
+            "B3": {
+              "AP": 0.8838383838383839,
+              "ROC_AUC": 0.9572192513368984,
+              "Brier": 0.08838794024196929,
+              "log_loss": 0.2857472863571064,
+              "TP": 11,
+              "FP": 7,
+              "TN": 27,
+              "FN": 0,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6111111111111112,
+              "specificity": 0.7941176470588235,
+              "balanced_accuracy": 0.8970588235294117,
+              "MCC": 0.6966305460192359
+            },
+            "clip": {
+              "AP": 0.9483011937557393,
+              "ROC_AUC": 0.981283422459893,
+              "Brier": 0.07298927453257914,
+              "log_loss": 0.22700862993555318,
+              "TP": 10,
+              "FP": 2,
+              "TN": 32,
+              "FN": 1,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 0.9090909090909091,
+              "failure_precision": 0.8333333333333334,
+              "specificity": 0.9411764705882353,
+              "balanced_accuracy": 0.9251336898395721,
+              "MCC": 0.8263113647775425
+            },
+            "guard": {
+              "AP": 0.9483011937557393,
+              "ROC_AUC": 0.981283422459893,
+              "Brier": 0.07298927453257914,
+              "log_loss": 0.22700862993555318,
+              "TP": 10,
+              "FP": 2,
+              "TN": 32,
+              "FN": 1,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 0.9090909090909091,
+              "failure_precision": 0.8333333333333334,
+              "specificity": 0.9411764705882353,
+              "balanced_accuracy": 0.9251336898395721,
+              "MCC": 0.8263113647775425
+            },
+            "hybrid": {
+              "AP": 0.8838383838383839,
+              "ROC_AUC": 0.9572192513368984,
+              "Brier": 0.08838794024196929,
+              "log_loss": 0.2857472863571064,
+              "TP": 8,
+              "FP": 4,
+              "TN": 30,
+              "FN": 3,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 0.7272727272727273,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.8823529411764706,
+              "balanced_accuracy": 0.8048128342245989,
+              "MCC": 0.5924496577650306
+            }
+          },
+          "ROCKSALT_AB": {
+            "B3": {
+              "AP": 0.7316666666666667,
+              "ROC_AUC": 0.9539975893933306,
+              "Brier": 0.05168477682580352,
+              "log_loss": 0.1994846087581095,
+              "TP": 19,
+              "FP": 51,
+              "TN": 80,
+              "FN": 0,
+              "accuracy": 0.66,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2714285714285714,
+              "specificity": 0.6106870229007634,
+              "balanced_accuracy": 0.8053435114503817,
+              "MCC": 0.4071337694369278
+            },
+            "clip": {
+              "AP": 0.6795461671597423,
+              "ROC_AUC": 0.9570108477300121,
+              "Brier": 0.054536010425493775,
+              "log_loss": 0.18640483207206904,
+              "TP": 18,
+              "FP": 19,
+              "TN": 112,
+              "FN": 1,
+              "accuracy": 0.8666666666666667,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.4864864864864865,
+              "specificity": 0.8549618320610687,
+              "balanced_accuracy": 0.9011651265568501,
+              "MCC": 0.6190497218418143
+            },
+            "guard": {
+              "AP": 0.6795461671597423,
+              "ROC_AUC": 0.9570108477300121,
+              "Brier": 0.054536010425493775,
+              "log_loss": 0.18640483207206904,
+              "TP": 18,
+              "FP": 19,
+              "TN": 112,
+              "FN": 1,
+              "accuracy": 0.8666666666666667,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.4864864864864865,
+              "specificity": 0.8549618320610687,
+              "balanced_accuracy": 0.9011651265568501,
+              "MCC": 0.6190497218418143
+            },
+            "hybrid": {
+              "AP": 0.7316666666666667,
+              "ROC_AUC": 0.9539975893933306,
+              "Brier": 0.05168477682580352,
+              "log_loss": 0.1994846087581095,
+              "TP": 18,
+              "FP": 32,
+              "TN": 99,
+              "FN": 1,
+              "accuracy": 0.78,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.36,
+              "specificity": 0.7557251908396947,
+              "balanced_accuracy": 0.851546805946163,
+              "MCC": 0.4960672980174305
+            }
+          },
+          "RUTILE_OXIDE": {
+            "B3": {
+              "AP": 0.9166666666666665,
+              "ROC_AUC": 0.9791666666666666,
+              "Brier": 0.07487096178020586,
+              "log_loss": 0.23450487743903228,
+              "TP": 3,
+              "FP": 1,
+              "TN": 15,
+              "FN": 0,
+              "accuracy": 0.9473684210526315,
+              "failure_recall": 1.0,
+              "failure_precision": 0.75,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.96875,
+              "MCC": 0.8385254915624211
+            },
+            "clip": {
+              "AP": 0.9166666666666665,
+              "ROC_AUC": 0.9791666666666666,
+              "Brier": 0.04747054905534167,
+              "log_loss": 0.16646360378897054,
+              "TP": 3,
+              "FP": 1,
+              "TN": 15,
+              "FN": 0,
+              "accuracy": 0.9473684210526315,
+              "failure_recall": 1.0,
+              "failure_precision": 0.75,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.96875,
+              "MCC": 0.8385254915624211
+            },
+            "guard": {
+              "AP": 0.9166666666666665,
+              "ROC_AUC": 0.9791666666666666,
+              "Brier": 0.04747054905534167,
+              "log_loss": 0.16646360378897054,
+              "TP": 3,
+              "FP": 1,
+              "TN": 15,
+              "FN": 0,
+              "accuracy": 0.9473684210526315,
+              "failure_recall": 1.0,
+              "failure_precision": 0.75,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.96875,
+              "MCC": 0.8385254915624211
+            },
+            "hybrid": {
+              "AP": 0.9166666666666665,
+              "ROC_AUC": 0.9791666666666666,
+              "Brier": 0.07487096178020586,
+              "log_loss": 0.23450487743903228,
+              "TP": 2,
+              "FP": 1,
+              "TN": 15,
+              "FN": 1,
+              "accuracy": 0.8947368421052632,
+              "failure_recall": 0.6666666666666666,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.8020833333333333,
+              "MCC": 0.6041666666666666
+            }
+          },
+          "WURTZITE_AB": {
+            "B3": {
+              "AP": 0.6694041867954912,
+              "ROC_AUC": 0.9553990610328638,
+              "Brier": 0.037674839374352544,
+              "log_loss": 0.1557607853633837,
+              "TP": 6,
+              "FP": 17,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.7792207792207793,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2608695652173913,
+              "specificity": 0.7605633802816901,
+              "balanced_accuracy": 0.880281690140845,
+              "MCC": 0.4454299477295548
+            },
+            "clip": {
+              "AP": 0.8722222222222222,
+              "ROC_AUC": 0.9765258215962441,
+              "Brier": 0.030210803223868914,
+              "log_loss": 0.11145679255645044,
+              "TP": 5,
+              "FP": 4,
+              "TN": 67,
+              "FN": 1,
+              "accuracy": 0.935064935064935,
+              "failure_recall": 0.8333333333333334,
+              "failure_precision": 0.5555555555555556,
+              "specificity": 0.9436619718309859,
+              "balanced_accuracy": 0.8884976525821596,
+              "MCC": 0.6482574001722523
+            },
+            "guard": {
+              "AP": 0.8722222222222222,
+              "ROC_AUC": 0.9765258215962441,
+              "Brier": 0.030210803223868914,
+              "log_loss": 0.11145679255645044,
+              "TP": 5,
+              "FP": 4,
+              "TN": 67,
+              "FN": 1,
+              "accuracy": 0.935064935064935,
+              "failure_recall": 0.8333333333333334,
+              "failure_precision": 0.5555555555555556,
+              "specificity": 0.9436619718309859,
+              "balanced_accuracy": 0.8884976525821596,
+              "MCC": 0.6482574001722523
+            },
+            "hybrid": {
+              "AP": 0.6694041867954912,
+              "ROC_AUC": 0.9553990610328638,
+              "Brier": 0.037674839374352544,
+              "log_loss": 0.1557607853633837,
+              "TP": 5,
+              "FP": 12,
+              "TN": 59,
+              "FN": 1,
+              "accuracy": 0.8311688311688312,
+              "failure_recall": 0.8333333333333334,
+              "failure_precision": 0.29411764705882354,
+              "specificity": 0.8309859154929577,
+              "balanced_accuracy": 0.8321596244131455,
+              "MCC": 0.42932042448529706
+            }
+          },
+          "ZINCBLENDE_AB": {
+            "B3": {
+              "AP": 0.607421875,
+              "ROC_AUC": 0.9110576923076923,
+              "Brier": 0.06986333522417074,
+              "log_loss": 0.24169959414083722,
+              "TP": 16,
+              "FP": 48,
+              "TN": 56,
+              "FN": 0,
+              "accuracy": 0.6,
+              "failure_recall": 1.0,
+              "failure_precision": 0.25,
+              "specificity": 0.5384615384615384,
+              "balanced_accuracy": 0.7692307692307692,
+              "MCC": 0.36689969285267143
+            },
+            "clip": {
+              "AP": 0.7387321304850821,
+              "ROC_AUC": 0.9387019230769231,
+              "Brier": 0.06651035060946481,
+              "log_loss": 0.21409936750175115,
+              "TP": 14,
+              "FP": 12,
+              "TN": 92,
+              "FN": 2,
+              "accuracy": 0.8833333333333333,
+              "failure_recall": 0.875,
+              "failure_precision": 0.5384615384615384,
+              "specificity": 0.8846153846153846,
+              "balanced_accuracy": 0.8798076923076923,
+              "MCC": 0.6267867573418822
+            },
+            "guard": {
+              "AP": 0.7387321304850821,
+              "ROC_AUC": 0.9387019230769231,
+              "Brier": 0.06651035060946481,
+              "log_loss": 0.21409936750175115,
+              "TP": 14,
+              "FP": 12,
+              "TN": 92,
+              "FN": 2,
+              "accuracy": 0.8833333333333333,
+              "failure_recall": 0.875,
+              "failure_precision": 0.5384615384615384,
+              "specificity": 0.8846153846153846,
+              "balanced_accuracy": 0.8798076923076923,
+              "MCC": 0.6267867573418822
+            },
+            "hybrid": {
+              "AP": 0.607421875,
+              "ROC_AUC": 0.9110576923076923,
+              "Brier": 0.06986333522417074,
+              "log_loss": 0.24169959414083722,
+              "TP": 15,
+              "FP": 33,
+              "TN": 71,
+              "FN": 1,
+              "accuracy": 0.7166666666666667,
+              "failure_recall": 0.9375,
+              "failure_precision": 0.3125,
+              "specificity": 0.6826923076923077,
+              "balanced_accuracy": 0.8100961538461539,
+              "MCC": 0.4303444133511717
+            }
+          }
+        },
+        "original": {
+          "AP": 0.5957660660256784,
+          "ROC_AUC": 0.7239215686274509,
+          "Brier": 0.09332468972226766,
+          "log_loss": 1.6012230818773237,
+          "TP": 91,
+          "FP": 76,
+          "TN": 689,
+          "FN": 54,
+          "accuracy": 0.8571428571428571,
+          "failure_recall": 0.6275862068965518,
+          "failure_precision": 0.5449101796407185,
+          "specificity": 0.9006535947712418,
+          "balanced_accuracy": 0.7641199008338968,
+          "MCC": 0.49945135701042465
+        }
+      }
+    },
+    "operational": {
+      "model": "M5",
+      "material_features": [
+        "primitive_natoms",
+        "volume_per_atom_A3",
+        "density_g_cm3",
+        "lattice_length_min_A",
+        "lattice_length_max_A",
+        "lattice_anisotropy",
+        "lattice_angle_min_deg",
+        "lattice_angle_max_deg",
+        "reciprocal_min_invA",
+        "reciprocal_max_invA",
+        "reciprocal_anisotropy",
+        "nearest_neighbor_min_A",
+        "nearest_neighbor_mean_A",
+        "nearest_neighbor_std_A"
+      ],
+      "group": {
+        "pooled": {
+          "B3": {
+            "AP": 0.6473634685416135,
+            "ROC_AUC": 0.883035584604212,
+            "Brier": 0.0918773335692168,
+            "log_loss": 0.30572859404151254,
+            "TP": 160,
+            "FP": 231,
+            "TN": 534,
+            "FN": 20,
+            "accuracy": 0.7343915343915344,
+            "failure_recall": 0.8888888888888888,
+            "failure_precision": 0.4092071611253197,
+            "specificity": 0.6980392156862745,
+            "balanced_accuracy": 0.7934640522875817,
+            "MCC": 0.46795987351534407
+          },
+          "clip": {
+            "AP": 0.8074528349068734,
+            "ROC_AUC": 0.9379230210602759,
+            "Brier": 0.07156865024160097,
+            "log_loss": 0.23708039109347848,
+            "TP": 162,
+            "FP": 155,
+            "TN": 610,
+            "FN": 18,
+            "accuracy": 0.816931216931217,
+            "failure_recall": 0.9,
+            "failure_precision": 0.5110410094637224,
+            "specificity": 0.7973856209150327,
+            "balanced_accuracy": 0.8486928104575164,
+            "MCC": 0.5800033550443988
+          },
+          "guard": {
+            "AP": 0.8074528349068734,
+            "ROC_AUC": 0.9379230210602759,
+            "Brier": 0.07156865024160097,
+            "log_loss": 0.23708039109347848,
+            "TP": 162,
+            "FP": 155,
+            "TN": 610,
+            "FN": 18,
+            "accuracy": 0.816931216931217,
+            "failure_recall": 0.9,
+            "failure_precision": 0.5110410094637224,
+            "specificity": 0.7973856209150327,
+            "balanced_accuracy": 0.8486928104575164,
+            "MCC": 0.5800033550443988
+          },
+          "hybrid": {
+            "AP": 0.813906039881661,
+            "ROC_AUC": 0.9439651416122004,
+            "Brier": 0.06968849306965812,
+            "log_loss": 0.22813466428177137,
+            "TP": 162,
+            "FP": 146,
+            "TN": 619,
+            "FN": 18,
+            "accuracy": 0.8264550264550264,
+            "failure_recall": 0.9,
+            "failure_precision": 0.525974025974026,
+            "specificity": 0.8091503267973856,
+            "balanced_accuracy": 0.8545751633986929,
+            "MCC": 0.5941008901371467
+          }
+        },
+        "fallback_points": 45,
+        "fallback_materials": 3,
+        "novel_points": 0,
+        "far_points": 45,
+        "fold_details": [
+          {
+            "fold": "1",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.14634146341463414
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.09315100804830477,
+                "inner_log_loss": 0.23604673491160794
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.09315100804830477,
+                "inner_log_loss": 0.23604673491160794
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.10836333570462932,
+                "inner_log_loss": 0.2384216207547034
+              }
+            }
+          },
+          {
+            "fold": "2",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-71072",
+              "mc3d-77283"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.11904761904761904
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.10426579313825271,
+                "inner_log_loss": 0.237532617820894
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.10426579313825271,
+                "inner_log_loss": 0.237532617820894
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.10426579313825271,
+                "inner_log_loss": 0.24858266096272974
+              }
+            }
+          },
+          {
+            "fold": "3",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-78442"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.11904761904761904
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.13177768192119985,
+                "inner_log_loss": 0.266839616919526
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.13177768192119985,
+                "inner_log_loss": 0.266839616919526
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.12582127923856787,
+                "inner_log_loss": 0.2611170877197286
+              }
+            }
+          },
+          {
+            "fold": "4",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.13953488372093023
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.14395568948552637,
+                "inner_log_loss": 0.2288216239762423
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.14395568948552637,
+                "inner_log_loss": 0.2288216239762423
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.15607805822481793,
+                "inner_log_loss": 0.22280262748692728
+              }
+            }
+          },
+          {
+            "fold": "5",
+            "dropped": [],
+            "fallback_materials": [],
+            "models": {
+              "B3": {
+                "threshold": 0.11627906976744186
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.1217583564806634,
+                "inner_log_loss": 0.22730668576746094
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.1217583564806634,
+                "inner_log_loss": 0.22730668576746094
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.14200097398681027,
+                "inner_log_loss": 0.2283564467886547
+              }
+            }
+          }
+        ],
+        "per_fold": {
+          "1": {
+            "B3": {
+              "AP": 0.602310924369748,
+              "ROC_AUC": 0.8776032151991232,
+              "Brier": 0.09178994082840237,
+              "log_loss": 0.3078585478264298,
+              "TP": 28,
+              "FP": 50,
+              "TN": 111,
+              "FN": 6,
+              "accuracy": 0.7128205128205128,
+              "failure_recall": 0.8235294117647058,
+              "failure_precision": 0.358974358974359,
+              "specificity": 0.6894409937888198,
+              "balanced_accuracy": 0.7564852027767628,
+              "MCC": 0.39728711011386125
+            },
+            "clip": {
+              "AP": 0.7679838662734647,
+              "ROC_AUC": 0.9331384727804165,
+              "Brier": 0.08200156631347488,
+              "log_loss": 0.2603490061252679,
+              "TP": 33,
+              "FP": 42,
+              "TN": 119,
+              "FN": 1,
+              "accuracy": 0.7794871794871795,
+              "failure_recall": 0.9705882352941176,
+              "failure_precision": 0.44,
+              "specificity": 0.7391304347826086,
+              "balanced_accuracy": 0.8548593350383631,
+              "MCC": 0.5534996771300957
+            },
+            "guard": {
+              "AP": 0.7679838662734647,
+              "ROC_AUC": 0.9331384727804165,
+              "Brier": 0.08200156631347488,
+              "log_loss": 0.2603490061252679,
+              "TP": 33,
+              "FP": 42,
+              "TN": 119,
+              "FN": 1,
+              "accuracy": 0.7794871794871795,
+              "failure_recall": 0.9705882352941176,
+              "failure_precision": 0.44,
+              "specificity": 0.7391304347826086,
+              "balanced_accuracy": 0.8548593350383631,
+              "MCC": 0.5534996771300957
+            },
+            "hybrid": {
+              "AP": 0.7679838662734647,
+              "ROC_AUC": 0.9331384727804165,
+              "Brier": 0.08200156631347488,
+              "log_loss": 0.2603490061252679,
+              "TP": 32,
+              "FP": 41,
+              "TN": 120,
+              "FN": 2,
+              "accuracy": 0.7794871794871795,
+              "failure_recall": 0.9411764705882353,
+              "failure_precision": 0.4383561643835616,
+              "specificity": 0.7453416149068323,
+              "balanced_accuracy": 0.8432590427475337,
+              "MCC": 0.5382239681520904
+            }
+          },
+          "2": {
+            "B3": {
+              "AP": 0.761801446416831,
+              "ROC_AUC": 0.9337606837606838,
+              "Brier": 0.08091715976331361,
+              "log_loss": 0.2709791835708113,
+              "TP": 37,
+              "FP": 41,
+              "TN": 115,
+              "FN": 2,
+              "accuracy": 0.7794871794871795,
+              "failure_recall": 0.9487179487179487,
+              "failure_precision": 0.47435897435897434,
+              "specificity": 0.7371794871794872,
+              "balanced_accuracy": 0.842948717948718,
+              "MCC": 0.5600329112773506
+            },
+            "clip": {
+              "AP": 0.8504197124819217,
+              "ROC_AUC": 0.9347468770545693,
+              "Brier": 0.06758691937505003,
+              "log_loss": 0.2366319963588396,
+              "TP": 34,
+              "FP": 32,
+              "TN": 124,
+              "FN": 5,
+              "accuracy": 0.8102564102564103,
+              "failure_recall": 0.8717948717948718,
+              "failure_precision": 0.5151515151515151,
+              "specificity": 0.7948717948717948,
+              "balanced_accuracy": 0.8333333333333333,
+              "MCC": 0.5635552769273744
+            },
+            "guard": {
+              "AP": 0.8504197124819217,
+              "ROC_AUC": 0.9347468770545693,
+              "Brier": 0.06758691937505003,
+              "log_loss": 0.2366319963588396,
+              "TP": 34,
+              "FP": 32,
+              "TN": 124,
+              "FN": 5,
+              "accuracy": 0.8102564102564103,
+              "failure_recall": 0.8717948717948718,
+              "failure_precision": 0.5151515151515151,
+              "specificity": 0.7948717948717948,
+              "balanced_accuracy": 0.8333333333333333,
+              "MCC": 0.5635552769273744
+            },
+            "hybrid": {
+              "AP": 0.8724457946798955,
+              "ROC_AUC": 0.9496219592373438,
+              "Brier": 0.06096757134460831,
+              "log_loss": 0.21119076337295498,
+              "TP": 36,
+              "FP": 39,
+              "TN": 117,
+              "FN": 3,
+              "accuracy": 0.7846153846153846,
+              "failure_recall": 0.9230769230769231,
+              "failure_precision": 0.48,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.8365384615384616,
+              "MCC": 0.5533985905294664
+            }
+          },
+          "3": {
+            "B3": {
+              "AP": 0.7915844838921763,
+              "ROC_AUC": 0.9455128205128206,
+              "Brier": 0.07519723865877713,
+              "log_loss": 0.2570534795152064,
+              "TP": 38,
+              "FP": 53,
+              "TN": 103,
+              "FN": 1,
+              "accuracy": 0.7230769230769231,
+              "failure_recall": 0.9743589743589743,
+              "failure_precision": 0.4175824175824176,
+              "specificity": 0.6602564102564102,
+              "balanced_accuracy": 0.8173076923076923,
+              "MCC": 0.5088242874871156
+            },
+            "clip": {
+              "AP": 0.9479398543181878,
+              "ROC_AUC": 0.9819197896120972,
+              "Brier": 0.05158946884534547,
+              "log_loss": 0.18620308582196715,
+              "TP": 38,
+              "FP": 34,
+              "TN": 122,
+              "FN": 1,
+              "accuracy": 0.8205128205128205,
+              "failure_recall": 0.9743589743589743,
+              "failure_precision": 0.5277777777777778,
+              "specificity": 0.782051282051282,
+              "balanced_accuracy": 0.8782051282051282,
+              "MCC": 0.6269504345122826
+            },
+            "guard": {
+              "AP": 0.9479398543181878,
+              "ROC_AUC": 0.9819197896120972,
+              "Brier": 0.05158946884534547,
+              "log_loss": 0.18620308582196715,
+              "TP": 38,
+              "FP": 34,
+              "TN": 122,
+              "FN": 1,
+              "accuracy": 0.8205128205128205,
+              "failure_recall": 0.9743589743589743,
+              "failure_precision": 0.5277777777777778,
+              "specificity": 0.782051282051282,
+              "balanced_accuracy": 0.8782051282051282,
+              "MCC": 0.6269504345122826
+            },
+            "hybrid": {
+              "AP": 0.934920188575048,
+              "ROC_AUC": 0.9781393819855358,
+              "Brier": 0.049097285965602575,
+              "log_loss": 0.1682919504126557,
+              "TP": 37,
+              "FP": 23,
+              "TN": 133,
+              "FN": 2,
+              "accuracy": 0.8717948717948718,
+              "failure_recall": 0.9487179487179487,
+              "failure_precision": 0.6166666666666667,
+              "specificity": 0.8525641025641025,
+              "balanced_accuracy": 0.9006410256410255,
+              "MCC": 0.6944444444444444
+            }
+          },
+          "4": {
+            "B3": {
+              "AP": 0.5834551656920078,
+              "ROC_AUC": 0.8146775389177168,
+              "Brier": 0.12077845021953246,
+              "log_loss": 0.3997339539337155,
+              "TP": 29,
+              "FP": 43,
+              "TN": 99,
+              "FN": 9,
+              "accuracy": 0.7111111111111111,
+              "failure_recall": 0.7631578947368421,
+              "failure_precision": 0.4027777777777778,
+              "specificity": 0.6971830985915493,
+              "balanced_accuracy": 0.7301704966641958,
+              "MCC": 0.3834753875658667
+            },
+            "clip": {
+              "AP": 0.8608241346848735,
+              "ROC_AUC": 0.9455151964418087,
+              "Brier": 0.0748521684325926,
+              "log_loss": 0.24847316046115017,
+              "TP": 30,
+              "FP": 15,
+              "TN": 127,
+              "FN": 8,
+              "accuracy": 0.8722222222222222,
+              "failure_recall": 0.7894736842105263,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.8943661971830986,
+              "balanced_accuracy": 0.8419199406968125,
+              "MCC": 0.644491589890117
+            },
+            "guard": {
+              "AP": 0.8608241346848735,
+              "ROC_AUC": 0.9455151964418087,
+              "Brier": 0.0748521684325926,
+              "log_loss": 0.24847316046115017,
+              "TP": 30,
+              "FP": 15,
+              "TN": 127,
+              "FN": 8,
+              "accuracy": 0.8722222222222222,
+              "failure_recall": 0.7894736842105263,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.8943661971830986,
+              "balanced_accuracy": 0.8419199406968125,
+              "MCC": 0.644491589890117
+            },
+            "hybrid": {
+              "AP": 0.8608241346848735,
+              "ROC_AUC": 0.9455151964418087,
+              "Brier": 0.0748521684325926,
+              "log_loss": 0.24847316046115017,
+              "TP": 30,
+              "FP": 14,
+              "TN": 128,
+              "FN": 8,
+              "accuracy": 0.8777777777777778,
+              "failure_recall": 0.7894736842105263,
+              "failure_precision": 0.6818181818181818,
+              "specificity": 0.9014084507042254,
+              "balanced_accuracy": 0.8454410674573758,
+              "MCC": 0.6560608778878826
+            }
+          },
+          "5": {
+            "B3": {
+              "AP": 0.5899801587301587,
+              "ROC_AUC": 0.8986666666666666,
+              "Brier": 0.09301451683082157,
+              "log_loss": 0.2997923529624068,
+              "TP": 28,
+              "FP": 44,
+              "TN": 106,
+              "FN": 2,
+              "accuracy": 0.7444444444444445,
+              "failure_recall": 0.9333333333333333,
+              "failure_precision": 0.3888888888888889,
+              "specificity": 0.7066666666666667,
+              "balanced_accuracy": 0.8200000000000001,
+              "MCC": 0.48686449556014766
+            },
+            "clip": {
+              "AP": 0.7690626481312124,
+              "ROC_AUC": 0.9333333333333333,
+              "Brier": 0.08294046125745297,
+              "log_loss": 0.2560827971146976,
+              "TP": 27,
+              "FP": 32,
+              "TN": 118,
+              "FN": 3,
+              "accuracy": 0.8055555555555556,
+              "failure_recall": 0.9,
+              "failure_precision": 0.4576271186440678,
+              "specificity": 0.7866666666666666,
+              "balanced_accuracy": 0.8433333333333333,
+              "MCC": 0.5451719863925176
+            },
+            "guard": {
+              "AP": 0.7690626481312124,
+              "ROC_AUC": 0.9333333333333333,
+              "Brier": 0.08294046125745297,
+              "log_loss": 0.2560827971146976,
+              "TP": 27,
+              "FP": 32,
+              "TN": 118,
+              "FN": 3,
+              "accuracy": 0.8055555555555556,
+              "failure_recall": 0.9,
+              "failure_precision": 0.4576271186440678,
+              "specificity": 0.7866666666666666,
+              "balanced_accuracy": 0.8433333333333333,
+              "MCC": 0.5451719863925176
+            },
+            "hybrid": {
+              "AP": 0.7690626481312124,
+              "ROC_AUC": 0.9333333333333333,
+              "Brier": 0.08294046125745297,
+              "log_loss": 0.2560827971146976,
+              "TP": 27,
+              "FP": 29,
+              "TN": 121,
+              "FN": 3,
+              "accuracy": 0.8222222222222222,
+              "failure_recall": 0.9,
+              "failure_precision": 0.48214285714285715,
+              "specificity": 0.8066666666666666,
+              "balanced_accuracy": 0.8533333333333333,
+              "MCC": 0.5688738977319467
+            }
+          }
+        },
+        "original": {
+          "AP": 0.8153313943998751,
+          "ROC_AUC": 0.9381626724763978,
+          "Brier": 0.07010146309295141,
+          "log_loss": 0.23526181912773675,
+          "TP": 165,
+          "FP": 151,
+          "TN": 614,
+          "FN": 15,
+          "accuracy": 0.8243386243386244,
+          "failure_recall": 0.9166666666666666,
+          "failure_precision": 0.5221518987341772,
+          "specificity": 0.8026143790849674,
+          "balanced_accuracy": 0.859640522875817,
+          "MCC": 0.5986827186814536
+        },
+        "paired_bootstrap": {
+          "hybrid-B3": {
+            "AP": {
+              "difference": 0.16654257134004746,
+              "interval": [
+                0.09577163717467022,
+                0.2273126183849376
+              ]
+            },
+            "recall": {
+              "difference": 0.011111111111111112,
+              "interval": [
+                -0.054547938400397414,
+                0.07172995780590717
+              ]
+            },
+            "FPR": {
+              "difference": -0.1111111111111111,
+              "interval": [
+                -0.15688835076371768,
+                -0.06015991361579597
+              ]
+            },
+            "Brier": {
+              "difference": -0.022188840499558684,
+              "interval": [
+                -0.03421493744604265,
+                -0.011497427593613675
+              ]
+            }
+          },
+          "hybrid-original": {
+            "AP": {
+              "difference": -0.001425354518214128,
+              "interval": [
+                -0.02035016675977097,
+                0.016488797948170278
+              ]
+            },
+            "recall": {
+              "difference": -0.016666666666666666,
+              "interval": [
+                -0.049021111512089495,
+                0.013160073196235609
+              ]
+            },
+            "FPR": {
+              "difference": -0.006535947712418301,
+              "interval": [
+                -0.024804988139729346,
+                0.014304850194313306
+              ]
+            },
+            "Brier": {
+              "difference": -0.0004129700232932896,
+              "interval": [
+                -0.004624301654035378,
+                0.0031055058299754583
+              ]
+            }
+          },
+          "guard-original": {
+            "AP": {
+              "difference": -0.007878559493001758,
+              "interval": [
+                -0.025650037393865663,
+                0.010172696815799336
+              ]
+            },
+            "recall": {
+              "difference": -0.016666666666666666,
+              "interval": [
+                -0.04568527918781726,
+                0.007094749732129176
+              ]
+            },
+            "FPR": {
+              "difference": 0.00522875816993464,
+              "interval": [
+                -0.007792461114957864,
+                0.020356839113840026
+              ]
+            },
+            "Brier": {
+              "difference": 0.0014671871486495649,
+              "interval": [
+                -0.0017750787206365554,
+                0.004458874204010839
+              ]
+            }
+          }
+        }
+      },
+      "prototype": {
+        "pooled": {
+          "B3": {
+            "AP": 0.6181441491763807,
+            "ROC_AUC": 0.8661328976034858,
+            "Brier": 0.09559821985341599,
+            "log_loss": 0.3187212665543686,
+            "TP": 156,
+            "FP": 244,
+            "TN": 521,
+            "FN": 24,
+            "accuracy": 0.7164021164021164,
+            "failure_recall": 0.8666666666666667,
+            "failure_precision": 0.39,
+            "specificity": 0.681045751633987,
+            "balanced_accuracy": 0.7738562091503268,
+            "MCC": 0.4353026501110921
+          },
+          "clip": {
+            "AP": 0.8053696628962517,
+            "ROC_AUC": 0.9358533042846768,
+            "Brier": 0.07404816261255129,
+            "log_loss": 0.24161666750861432,
+            "TP": 162,
+            "FP": 159,
+            "TN": 606,
+            "FN": 18,
+            "accuracy": 0.8126984126984127,
+            "failure_recall": 0.9,
+            "failure_precision": 0.5046728971962616,
+            "specificity": 0.792156862745098,
+            "balanced_accuracy": 0.846078431372549,
+            "MCC": 0.5738873982650495
+          },
+          "guard": {
+            "AP": 0.7998767386898326,
+            "ROC_AUC": 0.9277051561365286,
+            "Brier": 0.07445826713474506,
+            "log_loss": 0.25472801034092546,
+            "TP": 159,
+            "FP": 155,
+            "TN": 610,
+            "FN": 21,
+            "accuracy": 0.8137566137566138,
+            "failure_recall": 0.8833333333333333,
+            "failure_precision": 0.5063694267515924,
+            "specificity": 0.7973856209150327,
+            "balanced_accuracy": 0.840359477124183,
+            "MCC": 0.5674862065550609
+          },
+          "hybrid": {
+            "AP": 0.6181441491763807,
+            "ROC_AUC": 0.8661328976034858,
+            "Brier": 0.09559821985341599,
+            "log_loss": 0.3187212665543686,
+            "TP": 154,
+            "FP": 226,
+            "TN": 539,
+            "FN": 26,
+            "accuracy": 0.7333333333333333,
+            "failure_recall": 0.8555555555555555,
+            "failure_precision": 0.4052631578947368,
+            "specificity": 0.7045751633986929,
+            "balanced_accuracy": 0.7800653594771242,
+            "MCC": 0.44858044663952756
+          }
+        },
+        "fallback_points": 945,
+        "fallback_materials": 63,
+        "novel_points": 945,
+        "far_points": 195,
+        "fold_details": [
+          {
+            "fold": "CORUNDUM_A2O3",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-21139",
+              "mc3d-51848"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.11764705882352941
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.1065477579551214,
+                "inner_log_loss": 0.24075745482890357
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.1065477579551214,
+                "inner_log_loss": 0.24075745482890357
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.11897194756466824,
+                "inner_log_loss": 0.23558090444286092
+              }
+            }
+          },
+          {
+            "fold": "CSCL_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-17105",
+              "mc3d-22148",
+              "mc3d-28174",
+              "mc3d-47317",
+              "mc3d-49917",
+              "mc3d-5015",
+              "mc3d-60612",
+              "mc3d-76205",
+              "mc3d-83915",
+              "mc3d-83933"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.1590909090909091
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.13543727482422505,
+                "inner_log_loss": 0.21523550762801205
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.13543727482422505,
+                "inner_log_loss": 0.21523550762801205
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.150427140202718,
+                "inner_log_loss": 0.219364720339047
+              }
+            }
+          },
+          {
+            "fold": "CUBIC_PEROVSKITE_ABO3",
+            "dropped": [
+              "nearest_neighbor_std_A"
+            ],
+            "fallback_materials": [
+              "mc3d-16144",
+              "mc3d-31423",
+              "mc3d-40098",
+              "mc3d-40177",
+              "mc3d-47347",
+              "mc3d-56188"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.125
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.1126996354909407,
+                "inner_log_loss": 0.21833731168953385
+              },
+              "guard": {
+                "C": 100.0,
+                "threshold": 0.1404792232383874,
+                "inner_log_loss": 0.21600603564547563
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1381412196578098,
+                "inner_log_loss": 0.213755458584509
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_BCC",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-12610",
+              "mc3d-65410",
+              "mc3d-71072",
+              "mc3d-74243",
+              "mc3d-79202",
+              "mc3d-79872"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10869565217391304
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.17583481639231274,
+                "inner_log_loss": 0.2453215036565615
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.17583481639231274,
+                "inner_log_loss": 0.2453215036565615
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.17583481639231274,
+                "inner_log_loss": 0.24596467291167085
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_DIAMOND",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-18080",
+              "mc3d-2177",
+              "mc3d-42058",
+              "mc3d-74346"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.125
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.13133637079837387,
+                "inner_log_loss": 0.2362038528852935
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.13133637079837387,
+                "inner_log_loss": 0.2362038528852935
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1532906470624357,
+                "inner_log_loss": 0.2365363457055452
+              }
+            }
+          },
+          {
+            "fold": "ELEMENT_FCC",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-24666",
+              "mc3d-40139",
+              "mc3d-42055",
+              "mc3d-52990",
+              "mc3d-70370",
+              "mc3d-80955"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10638297872340426
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.12500201947169082,
+                "inner_log_loss": 0.258352683210875
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.12500201947169082,
+                "inner_log_loss": 0.258352683210875
+              },
+              "hybrid": {
+                "C": 0.1,
+                "threshold": 0.17101962349638075,
+                "inner_log_loss": 0.25169854470063563
+              }
+            }
+          },
+          {
+            "fold": "FLUORITE_ANTIFLUORITE_OXIDE",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-14001",
+              "mc3d-37664",
+              "mc3d-49753"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.12
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.12448505082047433,
+                "inner_log_loss": 0.23542313879661034
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.12448505082047433,
+                "inner_log_loss": 0.23542313879661034
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1345622897696967,
+                "inner_log_loss": 0.2336407647319237
+              }
+            }
+          },
+          {
+            "fold": "ROCKSALT_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-11481",
+              "mc3d-14456",
+              "mc3d-24625",
+              "mc3d-40941",
+              "mc3d-44231",
+              "mc3d-55818",
+              "mc3d-63788",
+              "mc3d-66325",
+              "mc3d-68738",
+              "mc3d-81508"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.11627906976744186
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.08348631620699053,
+                "inner_log_loss": 0.25998195708125277
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.08348631620699053,
+                "inner_log_loss": 0.25998195708125277
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.12035947483083254,
+                "inner_log_loss": 0.25162767858273055
+              }
+            }
+          },
+          {
+            "fold": "RUTILE_OXIDE",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-3835",
+              "mc3d-55789"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.1
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.14433567314015952,
+                "inner_log_loss": 0.2386835527096172
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.14433567314015952,
+                "inner_log_loss": 0.2386835527096172
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.1568627450980392,
+                "inner_log_loss": 0.2279524538223922
+              }
+            }
+          },
+          {
+            "fold": "WURTZITE_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-20373",
+              "mc3d-61037",
+              "mc3d-73468",
+              "mc3d-77283",
+              "mc3d-78442",
+              "mc3d-83946"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10638297872340426
+              },
+              "clip": {
+                "C": 0.1,
+                "threshold": 0.12171293448427657,
+                "inner_log_loss": 0.2606449925549998
+              },
+              "guard": {
+                "C": 0.1,
+                "threshold": 0.12171293448427657,
+                "inner_log_loss": 0.2606449925549998
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.12250798718278412,
+                "inner_log_loss": 0.2412701285037668
+              }
+            }
+          },
+          {
+            "fold": "ZINCBLENDE_AB",
+            "dropped": [],
+            "fallback_materials": [
+              "mc3d-13434",
+              "mc3d-36303",
+              "mc3d-44098",
+              "mc3d-45379",
+              "mc3d-68274",
+              "mc3d-68440",
+              "mc3d-71807",
+              "mc3d-73725"
+            ],
+            "models": {
+              "B3": {
+                "threshold": 0.10869565217391304
+              },
+              "clip": {
+                "C": 1.0,
+                "threshold": 0.12829954314113584,
+                "inner_log_loss": 0.2322288267228719
+              },
+              "guard": {
+                "C": 1.0,
+                "threshold": 0.12829954314113584,
+                "inner_log_loss": 0.2322288267228719
+              },
+              "hybrid": {
+                "C": 1.0,
+                "threshold": 0.15274342243584835,
+                "inner_log_loss": 0.22823489762443272
+              }
+            }
+          }
+        ],
+        "per_fold": {
+          "CORUNDUM_A2O3": {
+            "B3": {
+              "AP": 0.9666666666666666,
+              "ROC_AUC": 0.98,
+              "Brier": 0.12396069538926684,
+              "log_loss": 0.3630303317867148,
+              "TP": 10,
+              "FP": 2,
+              "TN": 18,
+              "FN": 0,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.8333333333333334,
+              "specificity": 0.9,
+              "balanced_accuracy": 0.95,
+              "MCC": 0.8660254037844386
+            },
+            "clip": {
+              "AP": 0.9909090909090909,
+              "ROC_AUC": 0.995,
+              "Brier": 0.05720116262565568,
+              "log_loss": 0.19785752934725945,
+              "TP": 10,
+              "FP": 5,
+              "TN": 15,
+              "FN": 0,
+              "accuracy": 0.8333333333333334,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.875,
+              "MCC": 0.7071067811865475
+            },
+            "guard": {
+              "AP": 0.9909090909090909,
+              "ROC_AUC": 0.995,
+              "Brier": 0.05720116262565568,
+              "log_loss": 0.19785752934725945,
+              "TP": 10,
+              "FP": 5,
+              "TN": 15,
+              "FN": 0,
+              "accuracy": 0.8333333333333334,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6666666666666666,
+              "specificity": 0.75,
+              "balanced_accuracy": 0.875,
+              "MCC": 0.7071067811865475
+            },
+            "hybrid": {
+              "AP": 0.9666666666666666,
+              "ROC_AUC": 0.98,
+              "Brier": 0.12396069538926684,
+              "log_loss": 0.3630303317867148,
+              "TP": 10,
+              "FP": 2,
+              "TN": 18,
+              "FN": 0,
+              "accuracy": 0.9333333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.8333333333333334,
+              "specificity": 0.9,
+              "balanced_accuracy": 0.95,
+              "MCC": 0.8660254037844386
+            }
+          },
+          "CSCL_AB": {
+            "B3": {
+              "AP": 0.6368055555555556,
+              "ROC_AUC": 0.8680555555555556,
+              "Brier": 0.10040771349862258,
+              "log_loss": 0.3330053796132657,
+              "TP": 24,
+              "FP": 36,
+              "TN": 84,
+              "FN": 6,
+              "accuracy": 0.72,
+              "failure_recall": 0.8,
+              "failure_precision": 0.4,
+              "specificity": 0.7,
+              "balanced_accuracy": 0.75,
+              "MCC": 0.408248290463863
+            },
+            "clip": {
+              "AP": 0.7919248949344684,
+              "ROC_AUC": 0.9111111111111112,
+              "Brier": 0.08956204210359985,
+              "log_loss": 0.3010079301251776,
+              "TP": 26,
+              "FP": 31,
+              "TN": 89,
+              "FN": 4,
+              "accuracy": 0.7666666666666667,
+              "failure_recall": 0.8666666666666667,
+              "failure_precision": 0.45614035087719296,
+              "specificity": 0.7416666666666667,
+              "balanced_accuracy": 0.8041666666666667,
+              "MCC": 0.5013187664201169
+            },
+            "guard": {
+              "AP": 0.7919248949344684,
+              "ROC_AUC": 0.9111111111111112,
+              "Brier": 0.08956204210359985,
+              "log_loss": 0.3010079301251776,
+              "TP": 26,
+              "FP": 31,
+              "TN": 89,
+              "FN": 4,
+              "accuracy": 0.7666666666666667,
+              "failure_recall": 0.8666666666666667,
+              "failure_precision": 0.45614035087719296,
+              "specificity": 0.7416666666666667,
+              "balanced_accuracy": 0.8041666666666667,
+              "MCC": 0.5013187664201169
+            },
+            "hybrid": {
+              "AP": 0.6368055555555556,
+              "ROC_AUC": 0.8680555555555556,
+              "Brier": 0.10040771349862258,
+              "log_loss": 0.3330053796132657,
+              "TP": 24,
+              "FP": 36,
+              "TN": 84,
+              "FN": 6,
+              "accuracy": 0.72,
+              "failure_recall": 0.8,
+              "failure_precision": 0.4,
+              "specificity": 0.7,
+              "balanced_accuracy": 0.75,
+              "MCC": 0.408248290463863
+            }
+          },
+          "CUBIC_PEROVSKITE_ABO3": {
+            "B3": {
+              "AP": 0.8747040343915344,
+              "ROC_AUC": 0.884,
+              "Brier": 0.23664336557183438,
+              "log_loss": 0.7451347561525896,
+              "TP": 26,
+              "FP": 4,
+              "TN": 46,
+              "FN": 14,
+              "accuracy": 0.8,
+              "failure_recall": 0.65,
+              "failure_precision": 0.8666666666666667,
+              "specificity": 0.92,
+              "balanced_accuracy": 0.785,
+              "MCC": 0.6008327554319921
+            },
+            "clip": {
+              "AP": 0.9089511597733292,
+              "ROC_AUC": 0.9039999999999999,
+              "Brier": 0.12352066076863982,
+              "log_loss": 0.3822500272232198,
+              "TP": 38,
+              "FP": 22,
+              "TN": 28,
+              "FN": 2,
+              "accuracy": 0.7333333333333333,
+              "failure_recall": 0.95,
+              "failure_precision": 0.6333333333333333,
+              "specificity": 0.56,
+              "balanced_accuracy": 0.755,
+              "MCC": 0.5375872022286244
+            },
+            "guard": {
+              "AP": 0.9086819510527132,
+              "ROC_AUC": 0.902,
+              "Brier": 0.1278267582516743,
+              "log_loss": 0.5199191269624869,
+              "TP": 35,
+              "FP": 18,
+              "TN": 32,
+              "FN": 5,
+              "accuracy": 0.7444444444444445,
+              "failure_recall": 0.875,
+              "failure_precision": 0.660377358490566,
+              "specificity": 0.64,
+              "balanced_accuracy": 0.7575000000000001,
+              "MCC": 0.5200958998377577
+            },
+            "hybrid": {
+              "AP": 0.8747040343915344,
+              "ROC_AUC": 0.884,
+              "Brier": 0.23664336557183438,
+              "log_loss": 0.7451347561525896,
+              "TP": 26,
+              "FP": 4,
+              "TN": 46,
+              "FN": 14,
+              "accuracy": 0.8,
+              "failure_recall": 0.65,
+              "failure_precision": 0.8666666666666667,
+              "specificity": 0.92,
+              "balanced_accuracy": 0.785,
+              "MCC": 0.6008327554319921
+            }
+          },
+          "ELEMENT_BCC": {
+            "B3": {
+              "AP": 0.6076388888888888,
+              "ROC_AUC": 0.9664634146341463,
+              "Brier": 0.06596901610752025,
+              "log_loss": 0.23503145840467105,
+              "TP": 8,
+              "FP": 34,
+              "TN": 48,
+              "FN": 0,
+              "accuracy": 0.6222222222222222,
+              "failure_recall": 1.0,
+              "failure_precision": 0.19047619047619047,
+              "specificity": 0.5853658536585366,
+              "balanced_accuracy": 0.7926829268292683,
+              "MCC": 0.3339135484518729
+            },
+            "clip": {
+              "AP": 0.5246440650852415,
+              "ROC_AUC": 0.878048780487805,
+              "Brier": 0.0755872643077744,
+              "log_loss": 0.23897027454663275,
+              "TP": 6,
+              "FP": 11,
+              "TN": 71,
+              "FN": 2,
+              "accuracy": 0.8555555555555555,
+              "failure_recall": 0.75,
+              "failure_precision": 0.35294117647058826,
+              "specificity": 0.8658536585365854,
+              "balanced_accuracy": 0.8079268292682926,
+              "MCC": 0.4477582068527759
+            },
+            "guard": {
+              "AP": 0.5246440650852415,
+              "ROC_AUC": 0.878048780487805,
+              "Brier": 0.0755872643077744,
+              "log_loss": 0.23897027454663275,
+              "TP": 6,
+              "FP": 11,
+              "TN": 71,
+              "FN": 2,
+              "accuracy": 0.8555555555555555,
+              "failure_recall": 0.75,
+              "failure_precision": 0.35294117647058826,
+              "specificity": 0.8658536585365854,
+              "balanced_accuracy": 0.8079268292682926,
+              "MCC": 0.4477582068527759
+            },
+            "hybrid": {
+              "AP": 0.6076388888888888,
+              "ROC_AUC": 0.9664634146341463,
+              "Brier": 0.06596901610752025,
+              "log_loss": 0.23503145840467105,
+              "TP": 8,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6888888888888889,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2222222222222222,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.38254602783800296
+            }
+          },
+          "ELEMENT_DIAMOND": {
+            "B3": {
+              "AP": 0.575,
+              "ROC_AUC": 0.9654545454545455,
+              "Brier": 0.06196016470362923,
+              "log_loss": 0.22761677700418084,
+              "TP": 5,
+              "FP": 19,
+              "TN": 36,
+              "FN": 0,
+              "accuracy": 0.6833333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.20833333333333334,
+              "specificity": 0.6545454545454545,
+              "balanced_accuracy": 0.8272727272727273,
+              "MCC": 0.3692744729379982
+            },
+            "clip": {
+              "AP": 0.6392857142857142,
+              "ROC_AUC": 0.96,
+              "Brier": 0.05575293523510613,
+              "log_loss": 0.1928444295041414,
+              "TP": 5,
+              "FP": 12,
+              "TN": 43,
+              "FN": 0,
+              "accuracy": 0.8,
+              "failure_recall": 1.0,
+              "failure_precision": 0.29411764705882354,
+              "specificity": 0.7818181818181819,
+              "balanced_accuracy": 0.8909090909090909,
+              "MCC": 0.47952739657309584
+            },
+            "guard": {
+              "AP": 0.6392857142857142,
+              "ROC_AUC": 0.96,
+              "Brier": 0.05575293523510613,
+              "log_loss": 0.1928444295041414,
+              "TP": 5,
+              "FP": 12,
+              "TN": 43,
+              "FN": 0,
+              "accuracy": 0.8,
+              "failure_recall": 1.0,
+              "failure_precision": 0.29411764705882354,
+              "specificity": 0.7818181818181819,
+              "balanced_accuracy": 0.8909090909090909,
+              "MCC": 0.47952739657309584
+            },
+            "hybrid": {
+              "AP": 0.575,
+              "ROC_AUC": 0.9654545454545455,
+              "Brier": 0.06196016470362923,
+              "log_loss": 0.22761677700418084,
+              "TP": 5,
+              "FP": 19,
+              "TN": 36,
+              "FN": 0,
+              "accuracy": 0.6833333333333333,
+              "failure_recall": 1.0,
+              "failure_precision": 0.20833333333333334,
+              "specificity": 0.6545454545454545,
+              "balanced_accuracy": 0.8272727272727273,
+              "MCC": 0.3692744729379982
+            }
+          },
+          "ELEMENT_FCC": {
+            "B3": {
+              "AP": 0.7222222222222223,
+              "ROC_AUC": 0.975609756097561,
+              "Brier": 0.06408758658112293,
+              "log_loss": 0.228763137743888,
+              "TP": 8,
+              "FP": 34,
+              "TN": 48,
+              "FN": 0,
+              "accuracy": 0.6222222222222222,
+              "failure_recall": 1.0,
+              "failure_precision": 0.19047619047619047,
+              "specificity": 0.5853658536585366,
+              "balanced_accuracy": 0.7926829268292683,
+              "MCC": 0.3339135484518729
+            },
+            "clip": {
+              "AP": 0.8321810134310135,
+              "ROC_AUC": 0.9817073170731707,
+              "Brier": 0.034688266463711065,
+              "log_loss": 0.11464965470153766,
+              "TP": 8,
+              "FP": 7,
+              "TN": 75,
+              "FN": 0,
+              "accuracy": 0.9222222222222223,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5333333333333333,
+              "specificity": 0.9146341463414634,
+              "balanced_accuracy": 0.9573170731707317,
+              "MCC": 0.6984302957695783
+            },
+            "guard": {
+              "AP": 0.8321810134310135,
+              "ROC_AUC": 0.9817073170731707,
+              "Brier": 0.034688266463711065,
+              "log_loss": 0.11464965470153766,
+              "TP": 8,
+              "FP": 7,
+              "TN": 75,
+              "FN": 0,
+              "accuracy": 0.9222222222222223,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5333333333333333,
+              "specificity": 0.9146341463414634,
+              "balanced_accuracy": 0.9573170731707317,
+              "MCC": 0.6984302957695783
+            },
+            "hybrid": {
+              "AP": 0.7222222222222223,
+              "ROC_AUC": 0.975609756097561,
+              "Brier": 0.06408758658112293,
+              "log_loss": 0.228763137743888,
+              "TP": 8,
+              "FP": 28,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.6888888888888889,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2222222222222222,
+              "specificity": 0.6585365853658537,
+              "balanced_accuracy": 0.8292682926829269,
+              "MCC": 0.38254602783800296
+            }
+          },
+          "FLUORITE_ANTIFLUORITE_OXIDE": {
+            "B3": {
+              "AP": 0.9141414141414141,
+              "ROC_AUC": 0.9732620320855616,
+              "Brier": 0.07624002774887272,
+              "log_loss": 0.2527927458004512,
+              "TP": 11,
+              "FP": 7,
+              "TN": 27,
+              "FN": 0,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6111111111111112,
+              "specificity": 0.7941176470588235,
+              "balanced_accuracy": 0.8970588235294117,
+              "MCC": 0.6966305460192359
+            },
+            "clip": {
+              "AP": 0.9430115339206249,
+              "ROC_AUC": 0.9786096256684492,
+              "Brier": 0.09156659537777768,
+              "log_loss": 0.28461875911685564,
+              "TP": 8,
+              "FP": 2,
+              "TN": 32,
+              "FN": 3,
+              "accuracy": 0.8888888888888888,
+              "failure_recall": 0.7272727272727273,
+              "failure_precision": 0.8,
+              "specificity": 0.9411764705882353,
+              "balanced_accuracy": 0.8342245989304813,
+              "MCC": 0.6909874910284776
+            },
+            "guard": {
+              "AP": 0.9430115339206249,
+              "ROC_AUC": 0.9786096256684492,
+              "Brier": 0.09156659537777768,
+              "log_loss": 0.28461875911685564,
+              "TP": 8,
+              "FP": 2,
+              "TN": 32,
+              "FN": 3,
+              "accuracy": 0.8888888888888888,
+              "failure_recall": 0.7272727272727273,
+              "failure_precision": 0.8,
+              "specificity": 0.9411764705882353,
+              "balanced_accuracy": 0.8342245989304813,
+              "MCC": 0.6909874910284776
+            },
+            "hybrid": {
+              "AP": 0.9141414141414141,
+              "ROC_AUC": 0.9732620320855616,
+              "Brier": 0.07624002774887272,
+              "log_loss": 0.2527927458004512,
+              "TP": 11,
+              "FP": 7,
+              "TN": 27,
+              "FN": 0,
+              "accuracy": 0.8444444444444444,
+              "failure_recall": 1.0,
+              "failure_precision": 0.6111111111111112,
+              "specificity": 0.7941176470588235,
+              "balanced_accuracy": 0.8970588235294117,
+              "MCC": 0.6966305460192359
+            }
+          },
+          "ROCKSALT_AB": {
+            "B3": {
+              "AP": 0.7316666666666667,
+              "ROC_AUC": 0.9539975893933306,
+              "Brier": 0.05908550525834478,
+              "log_loss": 0.2200925585360068,
+              "TP": 19,
+              "FP": 51,
+              "TN": 80,
+              "FN": 0,
+              "accuracy": 0.66,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2714285714285714,
+              "specificity": 0.6106870229007634,
+              "balanced_accuracy": 0.8053435114503817,
+              "MCC": 0.4071337694369278
+            },
+            "clip": {
+              "AP": 0.8793679016858447,
+              "ROC_AUC": 0.9726797910807553,
+              "Brier": 0.041258641577685586,
+              "log_loss": 0.1411480810831264,
+              "TP": 18,
+              "FP": 22,
+              "TN": 109,
+              "FN": 1,
+              "accuracy": 0.8466666666666667,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.45,
+              "specificity": 0.8320610687022901,
+              "balanced_accuracy": 0.8897147448774608,
+              "MCC": 0.5862231211369773
+            },
+            "guard": {
+              "AP": 0.8793679016858447,
+              "ROC_AUC": 0.9726797910807553,
+              "Brier": 0.041258641577685586,
+              "log_loss": 0.1411480810831264,
+              "TP": 18,
+              "FP": 22,
+              "TN": 109,
+              "FN": 1,
+              "accuracy": 0.8466666666666667,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.45,
+              "specificity": 0.8320610687022901,
+              "balanced_accuracy": 0.8897147448774608,
+              "MCC": 0.5862231211369773
+            },
+            "hybrid": {
+              "AP": 0.7316666666666667,
+              "ROC_AUC": 0.9539975893933306,
+              "Brier": 0.05908550525834478,
+              "log_loss": 0.2200925585360068,
+              "TP": 19,
+              "FP": 51,
+              "TN": 80,
+              "FN": 0,
+              "accuracy": 0.66,
+              "failure_recall": 1.0,
+              "failure_precision": 0.2714285714285714,
+              "specificity": 0.6106870229007634,
+              "balanced_accuracy": 0.8053435114503817,
+              "MCC": 0.4071337694369278
+            }
+          },
+          "RUTILE_OXIDE": {
+            "B3": {
+              "AP": 0.9218253968253967,
+              "ROC_AUC": 0.9330357142857143,
+              "Brier": 0.23320735701688083,
+              "log_loss": 0.6830014776032104,
+              "TP": 11,
+              "FP": 1,
+              "TN": 15,
+              "FN": 3,
+              "accuracy": 0.8666666666666667,
+              "failure_recall": 0.7857142857142857,
+              "failure_precision": 0.9166666666666666,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.8616071428571428,
+              "MCC": 0.7364853795464743
+            },
+            "clip": {
+              "AP": 0.9130369372629434,
+              "ROC_AUC": 0.90625,
+              "Brier": 0.18014170556652262,
+              "log_loss": 0.5375359675065948,
+              "TP": 11,
+              "FP": 2,
+              "TN": 14,
+              "FN": 3,
+              "accuracy": 0.8333333333333334,
+              "failure_recall": 0.7857142857142857,
+              "failure_precision": 0.8461538461538461,
+              "specificity": 0.875,
+              "balanced_accuracy": 0.8303571428571428,
+              "MCC": 0.6651836553993731
+            },
+            "guard": {
+              "AP": 0.9130369372629434,
+              "ROC_AUC": 0.90625,
+              "Brier": 0.18014170556652262,
+              "log_loss": 0.5375359675065948,
+              "TP": 11,
+              "FP": 2,
+              "TN": 14,
+              "FN": 3,
+              "accuracy": 0.8333333333333334,
+              "failure_recall": 0.7857142857142857,
+              "failure_precision": 0.8461538461538461,
+              "specificity": 0.875,
+              "balanced_accuracy": 0.8303571428571428,
+              "MCC": 0.6651836553993731
+            },
+            "hybrid": {
+              "AP": 0.9218253968253967,
+              "ROC_AUC": 0.9330357142857143,
+              "Brier": 0.23320735701688083,
+              "log_loss": 0.6830014776032104,
+              "TP": 9,
+              "FP": 1,
+              "TN": 15,
+              "FN": 5,
+              "accuracy": 0.8,
+              "failure_recall": 0.6428571428571429,
+              "failure_precision": 0.9,
+              "specificity": 0.9375,
+              "balanced_accuracy": 0.7901785714285714,
+              "MCC": 0.6141922686399942
+            }
+          },
+          "WURTZITE_AB": {
+            "B3": {
+              "AP": 0.8654970760233919,
+              "ROC_AUC": 0.9670126019273536,
+              "Brier": 0.07192495706169903,
+              "log_loss": 0.24432084351227548,
+              "TP": 19,
+              "FP": 23,
+              "TN": 48,
+              "FN": 0,
+              "accuracy": 0.7444444444444445,
+              "failure_recall": 1.0,
+              "failure_precision": 0.4523809523809524,
+              "specificity": 0.676056338028169,
+              "balanced_accuracy": 0.8380281690140845,
+              "MCC": 0.5530235167335673
+            },
+            "clip": {
+              "AP": 0.8771236547047558,
+              "ROC_AUC": 0.943661971830986,
+              "Brier": 0.07069712542756777,
+              "log_loss": 0.24526974712242178,
+              "TP": 18,
+              "FP": 26,
+              "TN": 45,
+              "FN": 1,
+              "accuracy": 0.7,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.4090909090909091,
+              "specificity": 0.6338028169014085,
+              "balanced_accuracy": 0.79058561897702,
+              "MCC": 0.4744657129079828
+            },
+            "guard": {
+              "AP": 0.8771236547047558,
+              "ROC_AUC": 0.943661971830986,
+              "Brier": 0.07069712542756777,
+              "log_loss": 0.24526974712242178,
+              "TP": 18,
+              "FP": 26,
+              "TN": 45,
+              "FN": 1,
+              "accuracy": 0.7,
+              "failure_recall": 0.9473684210526315,
+              "failure_precision": 0.4090909090909091,
+              "specificity": 0.6338028169014085,
+              "balanced_accuracy": 0.79058561897702,
+              "MCC": 0.4744657129079828
+            },
+            "hybrid": {
+              "AP": 0.8654970760233919,
+              "ROC_AUC": 0.9670126019273536,
+              "Brier": 0.07192495706169903,
+              "log_loss": 0.24432084351227548,
+              "TP": 19,
+              "FP": 17,
+              "TN": 54,
+              "FN": 0,
+              "accuracy": 0.8111111111111111,
+              "failure_recall": 1.0,
+              "failure_precision": 0.5277777777777778,
+              "specificity": 0.7605633802816901,
+              "balanced_accuracy": 0.880281690140845,
+              "MCC": 0.6335680316305624
+            }
+          },
+          "ZINCBLENDE_AB": {
+            "B3": {
+              "AP": 0.607421875,
+              "ROC_AUC": 0.9110576923076923,
+              "Brier": 0.07563865804863035,
+              "log_loss": 0.25850628404425363,
+              "TP": 15,
+              "FP": 33,
+              "TN": 71,
+              "FN": 1,
+              "accuracy": 0.7166666666666667,
+              "failure_recall": 0.9375,
+              "failure_precision": 0.3125,
+              "specificity": 0.6826923076923077,
+              "balanced_accuracy": 0.8100961538461539,
+              "MCC": 0.4303444133511717
+            },
+            "clip": {
+              "AP": 0.7337827244885434,
+              "ROC_AUC": 0.9254807692307692,
+              "Brier": 0.06968378031420054,
+              "log_loss": 0.2271788412902436,
+              "TP": 14,
+              "FP": 19,
+              "TN": 85,
+              "FN": 2,
+              "accuracy": 0.825,
+              "failure_recall": 0.875,
+              "failure_precision": 0.42424242424242425,
+              "specificity": 0.8173076923076923,
+              "balanced_accuracy": 0.8461538461538461,
+              "MCC": 0.5270589856390824
+            },
+            "guard": {
+              "AP": 0.7337827244885434,
+              "ROC_AUC": 0.9254807692307692,
+              "Brier": 0.06968378031420054,
+              "log_loss": 0.2271788412902436,
+              "TP": 14,
+              "FP": 19,
+              "TN": 85,
+              "FN": 2,
+              "accuracy": 0.825,
+              "failure_recall": 0.875,
+              "failure_precision": 0.42424242424242425,
+              "specificity": 0.8173076923076923,
+              "balanced_accuracy": 0.8461538461538461,
+              "MCC": 0.5270589856390824
+            },
+            "hybrid": {
+              "AP": 0.607421875,
+              "ROC_AUC": 0.9110576923076923,
+              "Brier": 0.07563865804863035,
+              "log_loss": 0.25850628404425363,
+              "TP": 15,
+              "FP": 33,
+              "TN": 71,
+              "FN": 1,
+              "accuracy": 0.7166666666666667,
+              "failure_recall": 0.9375,
+              "failure_precision": 0.3125,
+              "specificity": 0.6826923076923077,
+              "balanced_accuracy": 0.8100961538461539,
+              "MCC": 0.4303444133511717
+            }
+          }
+        },
+        "original": {
+          "AP": 0.5078966896136655,
+          "ROC_AUC": 0.856310820624546,
+          "Brier": 0.1230541015902762,
+          "log_loss": 2.20591206927432,
+          "TP": 152,
+          "FP": 158,
+          "TN": 607,
+          "FN": 28,
+          "accuracy": 0.8031746031746032,
+          "failure_recall": 0.8444444444444444,
+          "failure_precision": 0.49032258064516127,
+          "specificity": 0.7934640522875817,
+          "balanced_accuracy": 0.818954248366013,
+          "MCC": 0.5335285293761941
+        }
+      }
+    }
+  },
+  "holdout_used": false,
+  "new_elk_executions": 0,
+  "status": "PASS",
+  "output_sha256": {
+    "operational_prototype_oof.csv": "d960097f32b9f6302011da8c048dddc63fc580650fa0be6e8fd861393350b0dd",
+    "scientific_prototype_oof.csv": "dac091e39aa83885ccadd29ff5812c2bb7c726703db76c2ec4f348b66c7facaf",
+    "operational_group_oof.csv": "95b3bed6e9c9c2e375d7d4b7be9a63ed45cce513ae2915d3792c4dd577c1911b",
+    "scientific_group_oof.csv": "84adbfc57b9955cd9495837f7aebee622bdae98ca7d45effa6f675b59de4a95b"
+  }
+}
