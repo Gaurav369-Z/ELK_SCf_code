@@ -1,0 +1,146 @@
+{
+  "active_variables": {
+    "eta_G": [
+      1.0,
+      1.2,
+      1.4
+    ],
+    "kdist_invA": [
+      0.24,
+      0.12,
+      0.06
+    ],
+    "rgkmax": [
+      6.0,
+      8.0,
+      10.0
+    ]
+  },
+  "dataset_policy": {
+    "all_ml_labels_generated_by_elk_workflow": true,
+    "external_databases_supply_structures_only": true,
+    "material_level_splits_required": true,
+    "point_random_split_forbidden": true,
+    "smoke_seed_points_flagged_separately": true
+  },
+  "design": {
+    "coded_coordinates": {
+      "eta_G": {
+        "-1": 1.0,
+        "0": 1.2,
+        "1": 1.4
+      },
+      "kdist_invA": {
+        "-1": 0.24,
+        "0": 0.12,
+        "1": 0.06
+      },
+      "rgkmax": {
+        "-1": 6.0,
+        "0": 8.0,
+        "1": 10.0
+      }
+    },
+    "points": [
+      [
+        0.24,
+        6.0,
+        1.0
+      ],
+      [
+        0.24,
+        6.0,
+        1.4
+      ],
+      [
+        0.24,
+        10.0,
+        1.0
+      ],
+      [
+        0.24,
+        10.0,
+        1.4
+      ],
+      [
+        0.06,
+        6.0,
+        1.0
+      ],
+      [
+        0.06,
+        6.0,
+        1.4
+      ],
+      [
+        0.06,
+        10.0,
+        1.0
+      ],
+      [
+        0.06,
+        10.0,
+        1.4
+      ],
+      [
+        0.24,
+        8.0,
+        1.2
+      ],
+      [
+        0.06,
+        8.0,
+        1.2
+      ],
+      [
+        0.12,
+        6.0,
+        1.2
+      ],
+      [
+        0.12,
+        10.0,
+        1.2
+      ],
+      [
+        0.12,
+        8.0,
+        1.0
+      ],
+      [
+        0.12,
+        8.0,
+        1.4
+      ],
+      [
+        0.12,
+        8.0,
+        1.2
+      ]
+    ],
+    "points_per_material": 15,
+    "type": "face_centered_central_composite"
+  },
+  "execution_policy": {
+    "blas_threads": 1,
+    "do_not_rerun_authoritative_points": true,
+    "failed_run_energy_valid": false,
+    "forensic_threads": 8,
+    "material_campaign_rule": "Attempt all 15 canonical design points independently using fresh task-0 runs. A scientific failure at one point does not imply failure at other parameter combinations.",
+    "normal_threads": 32,
+    "pathology_policy": "Retain the pathological point as a negative scientific label. Do not escalate beyond the frozen parameter domain. Do not stop independent canonical design points for the same material unless an infrastructure/provenance failure invalidates the campaign.",
+    "retain_all_scientific_failures": true,
+    "stop_on_classified_numerical_pathology": false
+  },
+  "objective": "Generate internally computed ELK labels for SCF-success/stability modelling.",
+  "protocol": "ELK_PRODUCTION_PARAMETER_CAMPAIGN_V1",
+  "scaling_policy": {
+    "continue_to_next_batch_only_if_learning_curve_justifies_it": true,
+    "material_batches": [
+      20,
+      40,
+      80,
+      160
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": 581,
+  "geometry_pairs_tested": 198,
+  "near_match_pairs": 5,
+  "redundancy_clusters": 5,
+  "eligible_representatives": 576,
+  "selected": 84,
+  "development": 63,
+  "holdout": 21,
+  "elements_parent": 46,
+  "elements_selected": 46,
+  "elements_development": 44,
+  "chemical_systems_selected": 81,
+  "chemical_systems_development": 60,
+  "mean_parent_nearest_selected": 1.1301508785859582,
+  "p95_parent_nearest_selected": 1.7260375795226752,
+  "max_parent_nearest_selected": 1.9977604916075462,
+  "mean_parent_nearest_development": 1.2353594329861857,
+  "selected_known_historical": 8,
+  "holdout_known_historical": 0,
+  "missing_elements": []
+}
