@@ -1,0 +1,787 @@
+{
+  "stage": "DG4_2",
+  "source_hashes": {
+    "development_all_945.csv": "78f26e4844fb6b22e71da6d6278009d90f1e2714e20f6463de933cfd50bd10c2",
+    "development_labeled_910.csv": "184630c76a54f4803b789d2bfa49c008ed2ac2a1f8211a709900895a5cffb07b",
+    "development_materials_63.csv": "de8a3eb52f09dbec7033eb069e3132fe9c8c15f65b92e83be3f787a9bd7c845b",
+    "post_execution_metadata.json": "c781a1ad85a8dbf55430fae7490f016e8dabdaa956a90f16d9ddb520665ec3e5"
+  },
+  "status": "PASS",
+  "materials": 63,
+  "chemical_systems": 60,
+  "design_points": 945,
+  "resolved": 910,
+  "bootstrap": {
+    "seed": 20261207,
+    "replicates": 20000,
+    "group": "chemical_system",
+    "method": "percentile cluster bootstrap; paired-observation weighted estimates"
+  },
+  "eta_effect_R6": {
+    "operational": {
+      "n_pairs": 126,
+      "difference": 0.015873015873015872,
+      "bootstrap_95_percentile_interval": [
+        0.0,
+        0.04918032786885246
+      ]
+    },
+    "both_labels_resolved": {
+      "n_pairs": 126,
+      "difference": 0.015873015873015872,
+      "bootstrap_95_percentile_interval": [
+        0.0,
+        0.04918032786885246
+      ]
+    },
+    "unknown_binary_outcome_bounds": [
+      0.015873015873015872,
+      0.015873015873015872
+    ]
+  },
+  "eta_effect_R10": {
+    "operational": {
+      "n_pairs": 126,
+      "difference": 0.5634920634920635,
+      "bootstrap_95_percentile_interval": [
+        0.45161290322580644,
+        0.6721311475409836
+      ]
+    },
+    "both_labels_resolved": {
+      "n_pairs": 111,
+      "difference": 0.6036036036036037,
+      "bootstrap_95_percentile_interval": [
+        0.48623853211009177,
+        0.7168141592920354
+      ]
+    },
+    "unknown_binary_outcome_bounds": [
+      0.4603174603174603,
+      0.6507936507936508
+    ]
+  },
+  "eta_R_interaction_R10_minus_R6": {
+    "operational": {
+      "n_pairs": 126,
+      "difference": 0.5476190476190477,
+      "bootstrap_95_percentile_interval": [
+        0.4274193548387097,
+        0.6640625
+      ]
+    },
+    "both_labels_resolved": {
+      "n_pairs": 111,
+      "difference": 0.5945945945945946,
+      "bootstrap_95_percentile_interval": [
+        0.4732142857142857,
+        0.7094017094017094
+      ]
+    },
+    "unknown_binary_outcome_bounds": [
+      0.4444444444444444,
+      0.6349206349206349
+    ]
+  },
+  "coarser_kdist_effect": {
+    "operational": {
+      "n_pairs": 252,
+      "difference": 0.051587301587301584,
+      "bootstrap_95_percentile_interval": [
+        0.01953125,
+        0.0846774193548387
+      ]
+    },
+    "both_labels_resolved": {
+      "n_pairs": 231,
+      "difference": 0.030303030303030304,
+      "bootstrap_95_percentile_interval": [
+        0.0,
+        0.06060606060606061
+      ]
+    },
+    "unknown_binary_outcome_bounds": [
+      -0.027777777777777776,
+      0.06746031746031746
+    ]
+  },
+  "eta_R10_transitions": {
+    "failure -> success": 68,
+    "success -> success": 26,
+    "unresolved -> unresolved": 9,
+    "unresolved -> success": 4,
+    "failure -> failure": 16,
+    "failure -> unresolved": 2,
+    "success -> failure": 1
+  },
+  "by_rgkmax": {
+    "6.0": {
+      "attempts": 315,
+      "success": 313,
+      "failure": 2,
+      "unresolved": 0
+    },
+    "8.0": {
+      "attempts": 315,
+      "success": 286,
+      "failure": 24,
+      "unresolved": 5
+    },
+    "10.0": {
+      "attempts": 315,
+      "success": 166,
+      "failure": 119,
+      "unresolved": 30
+    }
+  },
+  "by_kdist": {
+    "0.06": {
+      "attempts": 315,
+      "success": 241,
+      "failure": 53,
+      "unresolved": 21
+    },
+    "0.12": {
+      "attempts": 315,
+      "success": 272,
+      "failure": 34,
+      "unresolved": 9
+    },
+    "0.24": {
+      "attempts": 315,
+      "success": 252,
+      "failure": 58,
+      "unresolved": 5
+    }
+  },
+  "by_eta": {
+    "1.0": {
+      "attempts": 315,
+      "success": 203,
+      "failure": 98,
+      "unresolved": 14
+    },
+    "1.2": {
+      "attempts": 315,
+      "success": 279,
+      "failure": 27,
+      "unresolved": 9
+    },
+    "1.4": {
+      "attempts": 315,
+      "success": 283,
+      "failure": 20,
+      "unresolved": 12
+    }
+  },
+  "by_prototype": {
+    "CORUNDUM_A2O3": {
+      "materials": 2,
+      "attempts": 30,
+      "success": 20,
+      "failure": 4,
+      "unresolved": 6
+    },
+    "CSCL_AB": {
+      "materials": 10,
+      "attempts": 150,
+      "success": 120,
+      "failure": 30,
+      "unresolved": 0
+    },
+    "CUBIC_PEROVSKITE_ABO3": {
+      "materials": 6,
+      "attempts": 90,
+      "success": 50,
+      "failure": 36,
+      "unresolved": 4
+    },
+    "ELEMENT_BCC": {
+      "materials": 6,
+      "attempts": 90,
+      "success": 82,
+      "failure": 7,
+      "unresolved": 1
+    },
+    "ELEMENT_DIAMOND": {
+      "materials": 4,
+      "attempts": 60,
+      "success": 55,
+      "failure": 5,
+      "unresolved": 0
+    },
+    "ELEMENT_FCC": {
+      "materials": 6,
+      "attempts": 90,
+      "success": 82,
+      "failure": 8,
+      "unresolved": 0
+    },
+    "FLUORITE_ANTIFLUORITE_OXIDE": {
+      "materials": 3,
+      "attempts": 45,
+      "success": 34,
+      "failure": 11,
+      "unresolved": 0
+    },
+    "ROCKSALT_AB": {
+      "materials": 10,
+      "attempts": 150,
+      "success": 131,
+      "failure": 19,
+      "unresolved": 0
+    },
+    "RUTILE_OXIDE": {
+      "materials": 2,
+      "attempts": 30,
+      "success": 16,
+      "failure": 3,
+      "unresolved": 11
+    },
+    "WURTZITE_AB": {
+      "materials": 6,
+      "attempts": 90,
+      "success": 71,
+      "failure": 6,
+      "unresolved": 13
+    },
+    "ZINCBLENDE_AB": {
+      "materials": 8,
+      "attempts": 120,
+      "success": 104,
+      "failure": 16,
+      "unresolved": 0
+    }
+  },
+  "by_material": [
+    {
+      "material_id": "mc3d-11481",
+      "formula": "ScP",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-12610",
+      "formula": "Be",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-13434",
+      "formula": "GaAs",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-14001",
+      "formula": "ZrO2",
+      "attempts": 15,
+      "success": 10,
+      "failure": 5,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-14456",
+      "formula": "NaI",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-16144",
+      "formula": "BaTcO3",
+      "attempts": 15,
+      "success": 4,
+      "failure": 9,
+      "unresolved": 2
+    },
+    {
+      "material_id": "mc3d-17105",
+      "formula": "KF",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-18080",
+      "formula": "Te",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-20373",
+      "formula": "AlP",
+      "attempts": 15,
+      "success": 13,
+      "failure": 1,
+      "unresolved": 1
+    },
+    {
+      "material_id": "mc3d-21139",
+      "formula": "Ti2O3",
+      "attempts": 15,
+      "success": 10,
+      "failure": 2,
+      "unresolved": 3
+    },
+    {
+      "material_id": "mc3d-2177",
+      "formula": "C",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-22148",
+      "formula": "CuPd",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-24625",
+      "formula": "TiC",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-24666",
+      "formula": "Y",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-28174",
+      "formula": "TcN",
+      "attempts": 15,
+      "success": 8,
+      "failure": 7,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-31423",
+      "formula": "RbNO3",
+      "attempts": 15,
+      "success": 9,
+      "failure": 5,
+      "unresolved": 1
+    },
+    {
+      "material_id": "mc3d-36303",
+      "formula": "BeS",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-37664",
+      "formula": "Rb2O",
+      "attempts": 15,
+      "success": 11,
+      "failure": 4,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-3835",
+      "formula": "MoO2",
+      "attempts": 15,
+      "success": 10,
+      "failure": 3,
+      "unresolved": 2
+    },
+    {
+      "material_id": "mc3d-40098",
+      "formula": "SrZrO3",
+      "attempts": 15,
+      "success": 11,
+      "failure": 3,
+      "unresolved": 1
+    },
+    {
+      "material_id": "mc3d-40139",
+      "formula": "V",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-40177",
+      "formula": "CaVO3",
+      "attempts": 15,
+      "success": 10,
+      "failure": 5,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-40941",
+      "formula": "ZrZn",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-42055",
+      "formula": "Li",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-42058",
+      "formula": "Si",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-44098",
+      "formula": "BeTe",
+      "attempts": 15,
+      "success": 11,
+      "failure": 4,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-44231",
+      "formula": "CsCl",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-45379",
+      "formula": "CaSe",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-47317",
+      "formula": "LiCd",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-47347",
+      "formula": "TiSnO3",
+      "attempts": 15,
+      "success": 8,
+      "failure": 7,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-49753",
+      "formula": "Li2O",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-49917",
+      "formula": "AgF",
+      "attempts": 15,
+      "success": 9,
+      "failure": 6,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-5015",
+      "formula": "CaMg",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-51848",
+      "formula": "In2O3",
+      "attempts": 15,
+      "success": 10,
+      "failure": 2,
+      "unresolved": 3
+    },
+    {
+      "material_id": "mc3d-52990",
+      "formula": "K",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-55789",
+      "formula": "CO2",
+      "attempts": 15,
+      "success": 6,
+      "failure": 0,
+      "unresolved": 9
+    },
+    {
+      "material_id": "mc3d-55818",
+      "formula": "SnTe",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-56188",
+      "formula": "CsIO3",
+      "attempts": 15,
+      "success": 8,
+      "failure": 7,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-60612",
+      "formula": "BaS",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-61037",
+      "formula": "LiI",
+      "attempts": 15,
+      "success": 10,
+      "failure": 3,
+      "unresolved": 2
+    },
+    {
+      "material_id": "mc3d-63788",
+      "formula": "TcB",
+      "attempts": 15,
+      "success": 11,
+      "failure": 4,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-65410",
+      "formula": "Sc",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-66325",
+      "formula": "BN",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-68274",
+      "formula": "RbSb",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-68440",
+      "formula": "AgCl",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-68738",
+      "formula": "YPo",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-70370",
+      "formula": "Ru",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-71072",
+      "formula": "Cs",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-71807",
+      "formula": "CaN",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-73468",
+      "formula": "InSb",
+      "attempts": 15,
+      "success": 13,
+      "failure": 1,
+      "unresolved": 1
+    },
+    {
+      "material_id": "mc3d-73725",
+      "formula": "SnC",
+      "attempts": 15,
+      "success": 11,
+      "failure": 4,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-74243",
+      "formula": "Si",
+      "attempts": 15,
+      "success": 13,
+      "failure": 1,
+      "unresolved": 1
+    },
+    {
+      "material_id": "mc3d-74346",
+      "formula": "Ge",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-76205",
+      "formula": "YAg",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-77283",
+      "formula": "AgI",
+      "attempts": 15,
+      "success": 11,
+      "failure": 1,
+      "unresolved": 3
+    },
+    {
+      "material_id": "mc3d-78442",
+      "formula": "SiC",
+      "attempts": 15,
+      "success": 11,
+      "failure": 0,
+      "unresolved": 4
+    },
+    {
+      "material_id": "mc3d-79202",
+      "formula": "Sr",
+      "attempts": 15,
+      "success": 13,
+      "failure": 2,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-79872",
+      "formula": "Te",
+      "attempts": 15,
+      "success": 15,
+      "failure": 0,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-80955",
+      "formula": "Br",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-81508",
+      "formula": "KS",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-83915",
+      "formula": "NCl",
+      "attempts": 15,
+      "success": 14,
+      "failure": 1,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-83933",
+      "formula": "CsI",
+      "attempts": 15,
+      "success": 12,
+      "failure": 3,
+      "unresolved": 0
+    },
+    {
+      "material_id": "mc3d-83946",
+      "formula": "BN",
+      "attempts": 15,
+      "success": 13,
+      "failure": 0,
+      "unresolved": 2
+    }
+  ],
+  "materials_with_confirmed_failure": 52,
+  "material_failure_counts_at_R10": {
+    "0": 11,
+    "1": 15,
+    "2": 17,
+    "3": 13,
+    "4": 4,
+    "5": 3
+  },
+  "highly_correlated_material_features": [
+    {
+      "feature_1": "nearest_neighbor_mean_A",
+      "feature_2": "nearest_neighbor_min_A",
+      "absolute_spearman": 0.9951996927803379
+    }
+  ],
+  "limitations": [
+    "Exploratory development data, not independent validation.",
+    "Bootstrap intervals quantify resampling variability across selected chemical systems, not universal population inference.",
+    "Unresolved records retain null SCF target; operational non-success is distinct.",
+    "Unknown-outcome bounds are sensitivity bounds, not confidence intervals.",
+    "No energy accuracy, causality of warning tags, or cost savings established."
+  ],
+  "new_elk_executions": 0,
+  "model_training_performed": false
+}
