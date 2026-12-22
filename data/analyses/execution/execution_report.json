@@ -1,0 +1,74 @@
+{
+  "metadata_records": 1260,
+  "binary_hashes": [
+    "436615635a9450fe355d423310b90b6c72bdfa8f33fdd78a34faa2a525c89245"
+  ],
+  "threads": [
+    32
+  ],
+  "raw_versions": [
+    "11.0.2"
+  ],
+  "missing_version_headers": 0,
+  "environment_variants": 1,
+  "environment_records": [
+    {
+      "numpy": "1.26.4",
+      "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+      "pymatgen": "unknown",
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+    }
+  ],
+  "protocol_variants": 1,
+  "species_elements": 46,
+  "species_with_multiple_hashes": [],
+  "overlaps": 0,
+  "max_timestamp_wall_difference_s": 0.0,
+  "material_blocks": 84,
+  "unique_material_orders": 1,
+  "order_frequency": [
+    84
+  ],
+  "adjacent_pairs": 336,
+  "pair_gap_median_s": 1.2040875,
+  "pair_gap_max_s": 24607.833222,
+  "timeouts": 42,
+  "timeout_materials": 17,
+  "timeout_loop_header_range": [
+    1,
+    182
+  ],
+  "timeout_cpu_reports_range": [
+    0,
+    181
+  ],
+  "timeout_cpu_reports_median": 15.5,
+  "timeout_wall_range_s": [
+    14400.156011,
+    14404.862769
+  ],
+  "timeout_hours": 168.01326920944442,
+  "timeout_by_R": {
+    "8.0": 4,
+    "10.0": 38
+  },
+  "timeout_by_kdist": {
+    "0.06": 30,
+    "0.12": 9,
+    "0.24": 3
+  },
+  "material_timeout_correlations_descriptive": {
+    "natoms": 0.6486405756575857,
+    "mean_kpoints": 0.11698400253057373,
+    "mean_g_vectors": 0.6541673933966988,
+    "median_first_cpu_increment": 0.6952356334381083
+  },
+  "sha256": {
+    "DG6_execution_timing.csv": "bbfe0e810e1ff6696214ec1678b1e5cb100ee4e846a32a85509d1b98b6e380e2",
+    "DG6_execution_metadata.json.gz": "36088550c0203c8cf8453b317459f4b726e38c5cd474241f8fd772423ebf0b58",
+    "DG5_Final_Validation_Data.tar.gz": "dffffe57b9bea2369410d6e3be131a486b06754b286eae9271f75a4b12a3093c",
+    "DG9_Raw_ELK_Evidence.tar.gz": "7bcbe679cd301764a730590dc6be304bfafa396641058f479ed9689fb2a4c1cc",
+    "DG10_4C/material_susceptibility.csv": "1e1fffb9939c5987bbb24ce066158e0ec37010515934446fd04b3353fa197add"
+  },
+  "recorded_host_count": 1
+}

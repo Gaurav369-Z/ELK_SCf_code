@@ -1,0 +1,3 @@
+timeout,primitive_natoms,mesh_full,irreducible_kpoints,g_vectors,cpu_reports,cpu_first_increment_s,seconds
+False,2.0,3375.0,190.5,3407.0,18.0,35.31999999999999,43.2446815
+True,6.0,12167.0,1101.5,27781.0,15.5,26143.81,14400.745203499999
