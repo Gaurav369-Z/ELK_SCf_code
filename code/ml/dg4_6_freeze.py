@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Freeze development-only models; generate outcome-blind Batch D predictions."""
 import argparse, json, platform, itertools
 from pathlib import Path
