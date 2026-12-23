@@ -12,9 +12,7 @@ def check_kmesh_gate(
     requested: Sequence[int],
     actual: Sequence[int],
 ) -> str:
-    """
-    Exact integer equality is required for the ELK k-mesh.
-    """
+  
     if len(requested) != 3 or len(actual) != 3:
         return "FAIL"
 
@@ -29,9 +27,7 @@ def check_scalar_gate(
     actual: float,
     tolerance: float = PARAMETER_TOLERANCE,
 ) -> str:
-    """
-    Absolute-tolerance gate for gkmax and gmaxvr.
-    """
+    
     requested = float(requested)
     actual = float(actual)
     tolerance = float(tolerance)
@@ -74,9 +70,7 @@ def evaluate_parameter_execution(
     requested_gmaxvr,
     actual_gmaxvr,
 ) -> dict:
-    """
-    Return the three individual gates and combined parameter gate.
-    """
+    
 
     kmesh_gate = check_kmesh_gate(
         requested_kmesh,
