@@ -13,16 +13,7 @@ def build_kmesh(
     reciprocal_lengths_invA: Sequence[float],
     kdist_invA: float,
 ) -> Tuple[int, int, int]:
-    """
-    Construct the Gamma-centered ELK k-mesh.
-
-    Rule validated in the F1/F2 workflow:
-
-        N_i = ceil(|b_i| / kdist)
-
-    reciprocal_lengths_invA must be reciprocal-vector magnitudes
-    using the 2*pi convention, in inverse Angstrom.
-    """
+    
     if len(reciprocal_lengths_invA) != 3:
         raise ValueError(
             "Expected exactly 3 reciprocal-vector magnitudes"
@@ -52,11 +43,7 @@ def calculate_gkmax(
     rgkmax: float,
     rmt_avg_bohr: float,
 ) -> float:
-    """
-    ELK isgkmax = -1 relation:
-
-        gkmax = RGKMAX / RMT_avg
-    """
+    
     rgkmax = float(rgkmax)
     rmt_avg_bohr = float(rmt_avg_bohr)
 
@@ -74,13 +61,7 @@ def calculate_gmaxvr(
     eta_G: float,
     epslat: float = EPSLAT_DEFAULT,
 ) -> float:
-    """
-    Validated F1/F2 gmaxvr construction:
-
-        floor     = 2*gkmax + epslat
-        requested = eta_G * 2*gkmax
-        gmaxvr    = max(requested, floor)
-    """
+  
     gkmax = float(gkmax_inv_bohr)
     eta = float(eta_G)
     epslat = float(epslat)
@@ -108,9 +89,7 @@ def build_parameter_point(
     rmt_avg_bohr: float,
     epslat: float = EPSLAT_DEFAULT,
 ) -> dict:
-    """
-    Build one authoritative numerical parameter point.
-    """
+   
     ngridk = build_kmesh(
         reciprocal_lengths_invA,
         kdist_invA,
