@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""Read-only identity checks, then register Batch D only if all checks pass.
-No ELK execution or model fitting. Run from f1_v0_1.
-"""
 import argparse, csv, hashlib, json, re, shlex
 from pathlib import Path
 from itertools import product
@@ -70,7 +66,6 @@ def main():
     require(not hashes.intersection(r["structure_hash"] for r in rows),"Holdout hash in registry")
     require(not chem.intersection(frozenset(r["elements"]) for r in rows),
             "Holdout chemical system in registry")
-    # Corroborate the 399 exceptional inventory paths using atomic species.
     checks=[]; issues=[]
     for r in review["reviewed_records"]:
         path=Path(r["path"])
@@ -108,7 +103,6 @@ def main():
     if issues:
         for issue in issues[:20]: print(issue)
         raise SystemExit("HISTORY_IDENTITY_CHECK = REVIEW_REQUIRED; NOT REGISTERED")
-    # Verify frozen point coverage and source identities.
     with (freeze_dir/"DG4_6_Batch_D_frozen_predictions.csv").open() as f:
         predictions=list(csv.DictReader(f))
     center=(.12,8.,1.2)
