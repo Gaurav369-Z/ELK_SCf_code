@@ -28,7 +28,6 @@ F0 deliberately does NOT:
   * perform SOC, DFT+U, relaxations, DOS, bands, or phonons,
   * submit jobs to SLURM/PBS or implement automatic recovery.
 
-Those tasks belong to later stages (F1/F2/F4 and CPC workflow development).
 """
 
 from __future__ import annotations
@@ -50,25 +49,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# Keep imports soft so `show-protocol` still works on a login/laptop where
-# pymatgen is not installed.  Physics commands fail explicitly when needed.
 _IMPORT_ERROR: Exception | None = None
 try:
     import numpy as np
     import pymatgen
     from pymatgen.core import Structure
     from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
-except Exception as exc:  # pragma: no cover - environment dependent
-    np = None  # type: ignore[assignment]
-    pymatgen = None  # type: ignore[assignment]
-    Structure = Any  # type: ignore[misc,assignment]
-    SpacegroupAnalyzer = None  # type: ignore[assignment]
+except Exception as exc: 
+    np = None  
+    pymatgen = None  
+    Structure = Any 
+    SpacegroupAnalyzer = None  
     _IMPORT_ERROR = exc
 
 
-# =============================================================================
-# Frozen scientific constants and protocol
-# =============================================================================
 ANGSTROM_TO_BOHR = 1.8897261254578281
 HARTREE_TO_EV = 27.211386245988
 SOFTWARE_VERSION = "ELK-F0-code-v0.2"
@@ -76,36 +70,26 @@ SOFTWARE_VERSION = "ELK-F0-code-v0.2"
 
 @dataclass(frozen=True)
 class F0Protocol:
-    """Numerical contract for the F0 pilot.
-
-    Any intentional scientific change requires a NEW protocol_id.  Do not
-    silently change a value after part of a dataset has already been generated.
-    """
+ 
 
     protocol_id: str = "ELK-F0-v0.1"
     expected_elk_version: str = "11.0.2"
 
-    # Ground-state SCF only.
     task: int = 0
 
-    # ELK native PBEsol identifier.
     xctype: tuple[int, int, int] = (22, 0, 0)
 
-    # Core F0 branch: no automatic magnetic-state inference and no SOC.
     spinpol: bool = False
     spinorb: bool = False
 
-    # Primitive standardization is done externally with pymatgen, so ELK should
-    # not independently change the crystal representation again.
+   
     primcell: bool = False
 
-    # K-space policy: explicit mesh from continuous requested k-distance.
     autokpt: bool = False
     vkloff: tuple[float, float, float] = (0.0, 0.0, 0.0)
     reducek: int = 1
 
-    # LAPW / density-potential representation.
-    isgkmax: int = -1  # ELK 11.0.2: average muffin-tin radius defines gkmax.
+    isgkmax: int = -1 
     gmaxvr: float = 12.0
     rmtscf: float = 1.0
     rmtdelta: float = 0.05
@@ -116,30 +100,24 @@ class F0Protocol:
     lradstp: int = 4
     nempty: float = 4.0
 
-    # Fixed Fermi-Dirac smearing.  autoswidth is deliberately disabled so a
-    # k-point scan does not simultaneously alter the electronic temperature.
     stype: int = 3
-    swidth: float = 0.001  # Hartree
+    swidth: float = 0.001  
     autoswidth: bool = False
 
-    # Inner SCF tolerances are tighter than the later 1 meV/atom outer target.
     epsengy: float = 1.0e-6
     epspot: float = 1.0e-7
     epslat: float = 1.0e-6
     maxscl: int = 200
 
-    # Metadata-only target for the future F2/F4 convergence analysis.
     energy_tol_mev_per_atom: float = 1.0
 
 
 PROTOCOL = F0Protocol()
 
 
-# =============================================================================
-# 1/12. Provenance helper
-# =============================================================================
+
 def sha256_file(path: Path) -> str | None:
-    """Return a SHA-256 fingerprint for a file, or None if it does not exist."""
+   
     if not path.is_file():
         return None
     digest = hashlib.sha256()
@@ -149,26 +127,13 @@ def sha256_file(path: Path) -> str | None:
     return digest.hexdigest()
 
 
-# =============================================================================
-# 2/12. Structure validation + primitive standardization
-# =============================================================================
+
 def validate_and_standardize_structure(
     structure_path: Path,
     symprec: float,
     angle_tolerance: float,
 ) -> tuple[Any, Any, dict[str, Any]]:
-    """Read, validate, and standardize one crystal to a primitive cell.
-
-    Returns
-    -------
-    original_structure, primitive_structure, symmetry_metadata
-
-    Scientific boundary
-    -------------------
-    A pymatgen Structure is periodic even for a slab containing artificial
-    vacuum.  Therefore this function cannot prove that the file is a genuine
-    3D bulk crystal.  Dataset curation must enforce that domain separately.
-    """
+   
     if _IMPORT_ERROR is not None:
         raise RuntimeError(
             "F0 physics commands require numpy and pymatgen. Install them with "
@@ -183,9 +148,7 @@ def validate_and_standardize_structure(
 
     original = Structure.from_file(str(structure_path))
 
-    # F0 intentionally excludes partial occupancy/disorder.  ELK may be able to
-    # represent many complicated cases, but they would not belong to a clean,
-    # uniform numerical-convergence dataset without additional modelling.
+    
     if len(original) == 0:
         raise ValueError("Structure contains no atomic sites.")
     if not original.is_ordered:
@@ -218,7 +181,6 @@ def validate_and_standardize_structure(
     if not primitive.is_ordered:
         raise ValueError("Primitive standardization produced a disordered structure.")
 
-    # Recompute symmetry for the exact structure that will be sent to ELK.
     final_analyzer = SpacegroupAnalyzer(
         primitive,
         symprec=symprec,
@@ -236,11 +198,7 @@ def validate_and_standardize_structure(
     return original, primitive, symmetry
 
 
-# =============================================================================
-# 3/12. Stable scientific structure identifier
-# =============================================================================
 def structure_hash(structure: Any) -> str:
-    """Hash the standardized primitive lattice + wrapped fractional coordinates."""
     sites = []
     for site in structure:
         frac = [round(float(x % 1.0), 12) for x in site.frac_coords]
@@ -258,30 +216,11 @@ def structure_hash(structure: Any) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-# =============================================================================
-# 4/12. Core reciprocal-space physics
-# =============================================================================
 def kmesh_from_kdistance(
     structure: Any,
     requested_kdist_inv_angstrom: float,
 ) -> tuple[tuple[int, int, int], float, tuple[float, float, float]]:
-    """Convert a requested continuous k-distance into a candidate ELK `ngridk`.
-
-    This is a geometric discretization only. It does NOT establish convergence.
-
-    pymatgen's reciprocal_lattice uses the solid-state 2*pi convention.  For
-    each reciprocal lattice vector b_i we use
-
-        N_i = ceil(|b_i| / d_requested)
-
-    and then record the ACTUAL directional spacing
-
-        d_i = |b_i| / N_i.
-
-    Because the mesh must contain integer N_i, the requested and effective
-    k-distances are generally not identical.  Later ML/data analysis should use
-    the effective value associated with the mesh that was truly calculated.
-    """
+  
     if _IMPORT_ERROR is not None:
         raise RuntimeError("numpy/pymatgen are required for k-mesh generation.") from _IMPORT_ERROR
     if not math.isfinite(requested_kdist_inv_angstrom) or requested_kdist_inv_angstrom <= 0:
@@ -299,9 +238,7 @@ def kmesh_from_kdistance(
     return mesh, effective, directional
 
 
-# =============================================================================
-# 5/12. ELK species-library validation
-# =============================================================================
+
 def validate_species_files(structure: Any, species_dir: Path) -> dict[str, str]:
     """Check and fingerprint exactly the elemental species files used by ELK."""
     species_dir = species_dir.resolve()
@@ -328,9 +265,7 @@ def validate_species_files(structure: Any, species_dir: Path) -> dict[str, str]:
     return hashes
 
 
-# =============================================================================
-# 6/12. Deterministic ELK input writer
-# =============================================================================
+
 def write_elk_input(
     structure: Any,
     destination: Path,
@@ -339,7 +274,6 @@ def write_elk_input(
     rgkmax: float,
     protocol: F0Protocol = PROTOCOL,
 ) -> None:
-    """Write the complete frozen F0 `elk.in` for one parameter point."""
     if _IMPORT_ERROR is not None:
         raise RuntimeError("numpy/pymatgen are required for ELK input generation.") from _IMPORT_ERROR
     if not math.isfinite(rgkmax) or rgkmax <= 0:
@@ -379,14 +313,12 @@ def write_elk_input(
         "avec",
     ]
 
-    # pymatgen lattice vectors are Angstrom; ELK avec is in Bohr.
     for vector in structure.lattice.matrix:
         v_bohr = np.asarray(vector, dtype=float) * ANGSTROM_TO_BOHR
         lines.append("  " + "  ".join(f"{x:20.12f}" for x in v_bohr))
 
     lines += ["", "sppath", f"'{species_path}'", "", "atoms"]
 
-    # Keep first-appearance species ordering deterministic without an extra helper.
     elements: list[str] = []
     grouped: dict[str, list[Any]] = {}
     for site in structure:
@@ -403,10 +335,7 @@ def write_elk_input(
         for frac in grouped[element]:
             lines.append("  " + "  ".join(f"{float(x):16.12f}" for x in frac))
 
-    # Explicit k-point policy. `ngridk` here is ONLY a candidate mesh generated
-    # from the user-requested continuous k-distance. F0 does not test whether
-    # this mesh is dense enough for convergence. `autokpt` is intentionally
-    # disabled because the research target is a physically defined k-distance.
+   
     lines += [
         "",
         "autokpt",
@@ -480,16 +409,9 @@ def write_elk_input(
     destination.write_text("\n".join(lines))
 
 
-# =============================================================================
-# 7/12. Conservative ELK output parser
-# =============================================================================
-def parse_run(run_dir: Path, return_code: int | None = None) -> dict[str, Any]:
-    """Parse operational/SCF health for one F0 calculation.
 
-    IMPORTANT: this function NEVER declares k-point/RGKMAX convergence.  It only
-    decides whether this single parameter point produced sufficiently healthy
-    output to be considered later in F2/F4 convergence analysis.
-    """
+def parse_run(run_dir: Path, return_code: int | None = None) -> dict[str, Any]:
+   
     run_dir = run_dir.resolve()
     info_path = run_dir / "INFO.OUT"
     energy_path = run_dir / "TOTENERGY.OUT"
@@ -499,8 +421,7 @@ def parse_run(run_dir: Path, return_code: int | None = None) -> dict[str, Any]:
     stdout = (run_dir / "stdout.log").read_text(errors="replace") if (run_dir / "stdout.log").is_file() else ""
     stderr = (run_dir / "stderr.log").read_text(errors="replace") if (run_dir / "stderr.log").is_file() else ""
 
-    # Parse the last scalar from ELK scalar-output files.  Keep this logic local
-    # because it is meaningful only as part of the ELK run parser.
+    
     total_energy = None
     if energy_path.is_file():
         for raw in energy_path.read_text(errors="replace").splitlines():
@@ -554,16 +475,14 @@ def parse_run(run_dir: Path, return_code: int | None = None) -> dict[str, Any]:
     ]
     gkmax = gk_values[-1] if gk_values else None
 
-    # ELK 11.0.2 enforces a gmaxvr lower bound tied to gkmax.  We record the
-    # implied bound to expose coupling rather than pretending gmaxvr is always 12.
+    
     effective_gmaxvr_lower_bound = (
         max(PROTOCOL.gmaxvr, 2.0 * gkmax + PROTOCOL.epslat)
         if gkmax is not None
         else None
     )
 
-    # Best-effort version extraction; binary hash remains the stronger provenance
-    # identifier because INFO.OUT formatting may evolve.
+   
     version_match = re.search(r"\bElk\s+(\d+(?:\.\d+)+)", info, flags=re.IGNORECASE)
     detected_version = version_match.group(1) if version_match else None
 
@@ -616,9 +535,7 @@ def parse_run(run_dir: Path, return_code: int | None = None) -> dict[str, Any]:
     }
 
 
-# =============================================================================
-# 8/12. Immutable preparation of one F0 parameter point
-# =============================================================================
+
 def prepare_run(
     structure_path: Path,
     species_dir: Path,
@@ -654,7 +571,6 @@ def prepare_run(
     )
     shash = structure_hash(primitive)
 
-    # Create a readable label, but never use the formula alone as scientific ID.
     material_label = re.sub(
         r"[^A-Za-z0-9._+-]+",
         "_",
@@ -670,8 +586,6 @@ def prepare_run(
     )
     point_dir.mkdir(parents=True, exist_ok=True)
 
-    # Every preparation attempt is immutable.  Repeating a point creates a new
-    # attempt rather than overwriting potentially valuable failed/successful data.
     run_dir = None
     for index in range(10000):
         candidate = point_dir / f"attempt_{index:03d}"
@@ -766,20 +680,14 @@ def prepare_run(
     return run_dir
 
 
-# =============================================================================
-# 9/12. ELK execution inside an existing compute environment
-# =============================================================================
+
 def execute_run(
     run_dir: Path,
     command: list[str] | None,
     omp_threads: int | None,
     timeout_seconds: int | None,
 ) -> int:
-    """Execute one already-prepared F0 attempt.
-
-    This is NOT a scheduler.  On an HPC system, invoke it inside an allocated
-    SLURM/PBS job or provide the appropriate launcher through `--command`.
-    """
+    
     run_dir = run_dir.resolve()
     metadata_path = run_dir / "metadata.json"
     if not metadata_path.is_file():
@@ -806,8 +714,7 @@ def execute_run(
             raise ValueError("--omp-threads must be >= 1.")
         env["OMP_NUM_THREADS"] = str(omp_threads)
 
-    # Fresh F0 ground-truth points must not accidentally inherit manual STOP or
-    # restart markers. Production recovery/restart logic belongs to the CPC layer.
+    
     for marker in ("STOP", "RESTART"):
         if (run_dir / marker).exists():
             raise RuntimeError(
@@ -855,15 +762,9 @@ def execute_run(
     return return_code
 
 
-# =============================================================================
-# 10/12. Compact dataset/audit summary
-# =============================================================================
-def write_summary_csv(root: Path, destination: Path) -> int:
-    """Write one CSV row per F0 attempt below a campaign root.
 
-    The summary preserves `convergence_status=NOT_TESTED` because F0 does not
-    compare parameter points or assign convergence labels.
-    """
+def write_summary_csv(root: Path, destination: Path) -> int:
+   
     rows: list[dict[str, Any]] = []
     for metadata_path in root.resolve().rglob("metadata.json"):
         try:
@@ -923,11 +824,8 @@ def write_summary_csv(root: Path, destination: Path) -> int:
     return len(rows)
 
 
-# =============================================================================
-# 11/12. CLI definition
-# =============================================================================
+
 def build_parser() -> argparse.ArgumentParser:
-    """Define the small command-line interface without polluting main()."""
     parser = argparse.ArgumentParser(
         description=(
             "ELK-F0 preparation/execution utility. One CANDIDATE parameter point per "
@@ -975,11 +873,8 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-# =============================================================================
-# 12/12. Program dispatcher
-# =============================================================================
+
 def main() -> int:
-    """Dispatch CLI commands; keep scientific logic in independently testable functions."""
     parser = build_parser()
     args = parser.parse_args()
 
