@@ -84,9 +84,7 @@ def build_execution_plan(
     campaign: dict[str, Any],
     dataset_rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """
-    Compare one canonical 15-point campaign against the authoritative dataset.
-    """
+  
 
     ordered = ordered_campaign_points(
         campaign
