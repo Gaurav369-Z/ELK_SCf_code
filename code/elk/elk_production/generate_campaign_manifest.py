@@ -42,7 +42,6 @@ def generate_material_campaign(
             "Unexpected campaign protocol."
         )
 
-    # Exact standardized primitive used by frozen F0
 
     _, primitive, symmetry = (
         f0.validate_and_standardize_structure(
@@ -67,7 +66,6 @@ def generate_material_campaign(
         )
     )
 
-    # Generate all frozen campaign points
 
     records = []
 
@@ -190,7 +188,6 @@ def generate_material_campaign(
             record
         )
 
-    # Hard manifest checks
 
     if len(records) != 15:
         raise RuntimeError(
