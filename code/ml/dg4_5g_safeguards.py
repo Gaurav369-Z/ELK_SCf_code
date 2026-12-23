@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import argparse,json,platform
 from pathlib import Path
 import numpy as np,pandas as pd,sklearn
