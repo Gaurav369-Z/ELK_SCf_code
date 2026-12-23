@@ -41,24 +41,7 @@ def run_structure_preflight(
     expected_primitive_natoms: int | None = None,
     expected_source_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """
-    Validate and standardize one candidate production structure.
-
-    Mandatory intrinsic gate:
-      - frozen F0 validation succeeds
-      - original + primitive remain ordered
-      - reduced formula preserved
-      - primitive volume finite and positive
-      - raw/primitive site multiplicity agrees with volume multiplicity
-
-    Optional external consistency checks:
-      - expected formula
-      - expected space group
-      - expected primitive atom count
-      - expected source SHA256
-
-    Optional checks do not exist unless corresponding metadata is supplied.
-    """
+    
 
     structure_path = Path(
         structure_path
