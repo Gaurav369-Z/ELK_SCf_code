@@ -25,7 +25,7 @@ Ashish Kandpal, Gaurav Zanjal, Faris K P, Anu and Dharmendra Singh.
 After extracting the repository archive, change to this directory:
 
 ```bash
-python3 verify.py --raw-dir ../ELK_SCF_Raw_SCF_Evidence
+python3 verify.py --raw-dir ELK_SCF_Raw_SCF_Evidence
 python3 code/ml/replay_predictions.py --output ../replayed_predictions.csv
 ```
 
