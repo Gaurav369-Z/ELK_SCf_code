@@ -2,7 +2,7 @@
 
 Code and data for **Coupled numerical cutoffs and material-informed prediction of self-consistent field convergence in all-electron FP-LAPW calculations**.
 
-Ashish Kandpal, Gaurav Zanjal, Faris K P, Anu and Dharmendra Singh.
+Ashish Kandpal, Gaurav Zanjal, Muhammed Faris kp, Anu and Dharmendra Singh.
 
 ## Repository contents
 
