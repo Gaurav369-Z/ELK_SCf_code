@@ -31,7 +31,6 @@ def decide_after_point(
             ),
         }
 
-    # Parameter delivery must be valid first.
 
     if row["parameter_execution_gate"] != "PASS":
         return {
@@ -63,7 +62,6 @@ def decide_after_point(
         row.get("failure_subclass", [])
     )
 
-    # Successful SCF point
 
     if execution_class == "SCF_SUCCESS":
         return {
@@ -76,7 +74,6 @@ def decide_after_point(
             ),
         }
 
-    # Reproducible high-basis pathology
 
     detected_high_R_pathology = sorted(
         pathologies.intersection(
@@ -96,7 +93,6 @@ def decide_after_point(
                 detected_high_R_pathology,
         }
 
-    # SCF maximum without explicit pathology tags
 
     if execution_class == "FAILED_SCF_MAX":
         return {
@@ -109,7 +105,6 @@ def decide_after_point(
             ),
         }
 
-    # Process failure without scientific diagnosis
 
     if execution_class == "FAILED_PROCESS":
         return {
@@ -122,7 +117,6 @@ def decide_after_point(
             ),
         }
 
-    # Other ambiguous/non-success outcome
 
     return {
         "decision": "ACCEPT_AND_STOP_BRANCH",
