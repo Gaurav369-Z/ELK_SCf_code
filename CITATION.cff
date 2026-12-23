@@ -18,5 +18,3 @@ abstract: >
   Code and computational data for coupled numerical cutoffs
   and material-informed prediction of self-consistent field
   convergence in all-electron FP-LAPW calculations.
-
-license: "TBD"
