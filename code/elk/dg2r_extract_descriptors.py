@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import csv
 import json
 import hashlib
@@ -47,9 +45,7 @@ ELK = Path(
 OUTPUT.mkdir(parents=True, exist_ok=True)
 STRUCTURES.mkdir(parents=True, exist_ok=True)
 
-# Verify frozen F0 and ELK provenance.
-# This loads the structure processing module.
-# It does not execute ELK.
+
 
 f0 = load_frozen_f0(F0_CODE, ELK)
 
@@ -140,7 +136,6 @@ for index, row in enumerate(candidates, 1):
         if not cif.is_file():
             raise FileNotFoundError(cif)
 
-        # 1. Frozen structure validation
 
         preflight = run_structure_preflight(
             f0=f0,
@@ -172,7 +167,6 @@ for index, row in enumerate(candidates, 1):
         if natoms <= 0:
             raise ValueError("Empty primitive cell.")
 
-        # 2. Composition and atomic descriptors
 
         elements = [
             site.specie
@@ -212,7 +206,6 @@ for index, row in enumerate(candidates, 1):
             sorted(composition)
         )
 
-        # 3. Direct and reciprocal lattice
 
         lengths = sorted(
             float(x)
@@ -235,11 +228,7 @@ for index, row in enumerate(candidates, 1):
 
         volume = float(primitive.volume)
 
-        # 4. Periodic nearest-neighbor distances
-
-        # Includes periodic images, including for
-        # primitive cells containing only one atom.
-
+      
         cutoff = max(
             float(x)
             for x in primitive.lattice.abc
@@ -274,7 +263,6 @@ for index, row in enumerate(candidates, 1):
                 "Nearest-neighbor extraction incomplete."
             )
 
-        # 5. Store standardized geometry
 
         geometry_file = (
             STRUCTURES / f"{mid}.json"
@@ -289,7 +277,6 @@ for index, row in enumerate(candidates, 1):
             ) + "\n"
         )
 
-        # 6. Assemble descriptor record
 
         record = {
 
@@ -433,7 +420,6 @@ for index, row in enumerate(candidates, 1):
         )
 
 
-# Save results
 
 json_path = OUTPUT / "material_descriptors.json"
 
@@ -481,7 +467,6 @@ error_path.write_text(
 )
 
 
-# Preliminary descriptor audit
 
 hash_counts = Counter(
     r["structure_hash"]
