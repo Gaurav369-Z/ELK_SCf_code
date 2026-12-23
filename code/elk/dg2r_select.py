@@ -11,8 +11,11 @@ with tarfile.open(P/'DG_2R_standardized_structures.tar.gz') as t:
  geo={Path(m.name).stem:json.load(t.extractfile(m)) for m in t.getmembers() if m.isfile()}
 assert set(geo)=={r['mc3d_id'] for r in rows}
 Q=dict(zip(['ROCKSALT_AB','CSCL_AB','ZINCBLENDE_AB','WURTZITE_AB','CUBIC_PEROVSKITE_ABO3','ELEMENT_BCC','ELEMENT_FCC','RUTILE_OXIDE','CORUNDUM_A2O3','ELEMENT_DIAMOND','FLUORITE_ANTIFLUORITE_OXIDE'],[12,12,10,8,8,8,8,4,4,5,5]))
+# Known historical materials: 24 F2 RMT pilot IDs, production Na, and F0/F1 control flags.
 history=set('51848 68271 40098 47347 61206 51502 45322 11543 72503 75785 37664 49753 14001 72419 32044 51898 21788 30509 22365 6754 61931 75435 13434 23866 57514'.split())
 history={'mc3d-'+x for x in history}|{r['mc3d_id'] for r in rows if r['previous_f0_f1_control']=='True'}
+# Conservative near-equivalence: same composition and size, signed permutation of primitive basis,
+# lengths within 2%, angles within 2 degrees, periodic species-matched site displacements <=0.08 A.
 trans=[]
 for perm in itertools.permutations(range(3)):
  for signs in itertools.product([-1,1],repeat=3):
@@ -49,19 +52,24 @@ clusters=collections.defaultdict(list)
 for i in range(N): clusters[root(i)].append(i)
 rep={}; eligible=[]
 for inds in clusters.values():
+ # Prefer known history for development, then canonical ID; no cross-prototype quota loss silently.
  k=min(inds,key=lambda i:(rows[i]['mc3d_id'] not in history,rows[i]['mc3d_id']))
  eligible.append(k)
  for i in inds: rep[i]=k
+# Equal-weight descriptor blocks, standardized per feature with clipping, RMS within block.
 blocks=[['atomic_number_mean','atomic_number_max','atomic_number_std','electronegativity_mean','electronegativity_std','atomic_radius_mean','atomic_radius_std','composition_entropy'],['primitive_natoms','volume_per_atom_A3','density_g_cm3'],['reciprocal_min_invA','reciprocal_max_invA','reciprocal_anisotropy','lattice_angle_min_deg','lattice_angle_max_deg'],['nearest_neighbor_min_A','nearest_neighbor_mean_A','nearest_neighbor_std_A']]
 X=[]
 for b in blocks:
  a=np.array([[float(r[k]) for k in b] for r in rows]); sd=a.std(0); sd[sd<1e-10]=1; X.append(np.clip((a-a.mean(0))/sd,-4,4)/np.sqrt(len(b)))
+# chemistry element fraction block uses Hellinger geometry; contributes comparable bounded weight.
 comp=[json.loads(r['composition_fractions']) for r in rows]; els=sorted(set().union(*comp)); X.append(np.array([[np.sqrt(c.get(e,0)) for e in els] for c in comp]))
 X=np.concatenate(X,axis=1); D=cdist(X,X)
 strata=sorted({(r['prototype_family'],r['pilot_tier']) for r in rows})
 key=lambda i:(rows[i]['prototype_family'],rows[i]['pilot_tier'])
 chem=lambda i:rows[i]['chemical_system']
 historical_chem={chem(i) for i,r in enumerate(rows) if r['mc3d_id'] in history}
+# Reserve one prospective candidate per stratum, deterministic random hash order, distinct chemical systems.
+# Backtrack for feasible train pool, ensuring no chemistry overlap between holdout and development.
 opts={s:sorted([i for i in eligible if key(i)==s and chem(i) not in historical_chem and all(rows[j]['mc3d_id'] not in history for j in clusters[root(i)])],key=lambda i:hashlib.sha256(('DG2R_holdout_v1'+rows[i]['mc3d_id']).encode()).hexdigest()) for s in strata}
 order=sorted(strata,key=lambda s:len(opts[s])); H=[]
 def search(k):
@@ -76,6 +84,7 @@ def search(k):
  return False
 assert search(0),[(s,len(opts[s])) for s in order]
 hc={chem(i) for i in H}; pool=[i for i in eligible if chem(i) not in hc]; S=[]; rationale={}; scores={}
+# Three rounds: 21 per round, with quota-aware family allocation and tier representation initially.
 remaining={f:q-sum(rows[i]['prototype_family']==f for i in H) for f,q in Q.items()}
 def choose(cands,why):
  assert cands

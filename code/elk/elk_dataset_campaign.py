@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from __future__ import annotations
 
 import argparse
@@ -239,6 +241,7 @@ def main():
 
     print("Exclusive campaign lock = PASS")
 
+    # Reject duplicate material identifiers before execution.
 
     discovered_ids = [
         material_id_from_cif(cif)
@@ -343,6 +346,7 @@ def main():
 
         save_state(state)
 
+        # Check source identity before accepting recorded points.
 
         source_sha = hashlib.sha256(
             cif.read_bytes()
@@ -378,6 +382,8 @@ def main():
 
         elif previous_rows:
 
+            # Verify legacy material geometry before registering
+            # its source identity.
 
             from elk_production.rmt_probe import load_frozen_f0
 
@@ -457,6 +463,8 @@ def main():
                 eta,
             )
 
+            # Refresh dataset before every point because
+            # previous subprocess may have appended a row.
             dataset_rows = load_dataset()
 
             recorded = {
@@ -556,12 +564,16 @@ def main():
 
                 save_state(state)
 
-                
+                # Do not waste 14 additional attempts when
+                # structure/species/provenance infrastructure
+                # itself is invalid.
                 material_abort = True
 
                 break
 
-          
+            # Wrapper success only means that the point was
+            # processed and committed. It does NOT necessarily
+            # mean that a binary scientific label exists.
 
             latest_rows = load_dataset()
 

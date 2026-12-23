@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """DG4.3: fixed nested grouped numerical-only baselines, no DFT/holdout use.
 Usage: python3 dg4_3_baselines.py SOURCE --output-dir ml_development_v1/dg4_3
 SOURCE is the DG4.1 archive or its extracted directory.
@@ -84,6 +85,8 @@ def prob_metrics(y,p):
         'Brier':float(brier_score_loss(y,p)), 'log_loss':float(log_loss(y,p,labels=[0,1]))}
 
 def threshold(y,p):
+    # Highest precision among cutoffs achieving >=90% inner OOF recall;
+    # ties: higher recall, then higher threshold. p>=t means predicted failure.
     candidates=[]
     for t in np.unique(p):
         h=p>=t; tp=np.sum(h&(y==1)); fp=np.sum(h&(y==0)); rec=tp/np.sum(y==1)
@@ -156,6 +159,7 @@ def evaluate(d,folds,target):
     return out,{'n':len(out),'failures':int(out.y.sum()),'pooled':results,'folds':details}
 
 def bootstrap(out,replicates=4000):
+    # Fixed OOF predictions; conditional uncertainty, no refitting in bootstrap.
     y=out.y.to_numpy(); groups,idx=np.unique(out.chemical_system,return_inverse=True)
     p={k:out[k+'_p'].to_numpy() for k in ['B3','B4','B5']}
     rng=np.random.default_rng(SEED+100)

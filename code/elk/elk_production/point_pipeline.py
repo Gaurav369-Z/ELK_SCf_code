@@ -23,10 +23,13 @@ def postprocess_parameter_point(
     predicted_gkmax_inv_bohr: float,
     requested_gmaxvr_inv_bohr: float,
 ) -> dict[str, Any]:
-  
+    """
+    Authoritatively post-process one completed ELK point.
+    """
 
     run_dir = Path(run_dir)
 
+    # Raw validated ELK parsing
 
     parsed = parse_run(
         run_dir,
@@ -52,6 +55,7 @@ def postprocess_parameter_point(
         actual_gmaxvr,
     )
 
+    # Scientific execution class
 
     classified = classify_execution(
         parsed,
@@ -59,11 +63,13 @@ def postprocess_parameter_point(
         return_code,
     )
 
+    # Numerical pathology subclasses
 
     pathologies = classify_pathologies(
         run_dir
     )
 
+    # Decision-engine input
 
     decision_row = {
         "parameter_execution_gate":

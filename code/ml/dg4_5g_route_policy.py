@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Post-hoc development comparison: branch-specific thresholds, not a holdout test."""
 import argparse,json
 from pathlib import Path

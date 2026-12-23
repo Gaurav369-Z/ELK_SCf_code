@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 """
 Single-point ELK production workflow.
 
@@ -133,6 +135,7 @@ def main():
         ELK,
     )
 
+    # P0 — structure preflight
 
     preflight = run_structure_preflight(
         f0=
@@ -169,6 +172,7 @@ def main():
         "P0 structure preflight = PASS"
     )
 
+    # Dataset locations
 
     material_root = (
         DATASET_ROOT
@@ -192,6 +196,7 @@ def main():
         / "dataset.json"
     )
 
+    # verify material identity before cache reuse.
 
     import hashlib
 
@@ -274,6 +279,7 @@ def main():
 
     print("Material identity gate = PASS")
 
+    # P1 — RMT probe
 
     probe = get_or_run_rmt_probe(
         structure_path=
@@ -321,6 +327,7 @@ def main():
         rmt_avg,
     )
 
+    # P2 — parameter design
 
     standardized = (
         Structure.from_file(
@@ -330,6 +337,7 @@ def main():
         )
     )
 
+    # Use the same standardized geometry through frozen F0
     _, primitive, _ = (
         f0.validate_and_standardize_structure(
             structure_path,
@@ -395,6 +403,7 @@ def main():
         point["gmaxvr_inv_bohr"],
     )
 
+    # Duplicate protection BEFORE execution
 
     rows = load_registry(
         json_path
@@ -410,6 +419,7 @@ def main():
             f"SKIP: authoritative point already exists: {point_id}"
         )
 
+    # P3 — prepare + execute
 
     point_root = (
         material_root
@@ -470,6 +480,7 @@ def main():
         executed["return_code"],
     )
 
+    # P4-P6 — gates/classification/decision
 
     processed = postprocess_parameter_point(
         run_dir=
@@ -530,6 +541,7 @@ def main():
         ],
     )
 
+    # P7 — dataset row
 
     primitive_elements = sorted(
         {

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Nested grouped model ablation using the frozen numerical-baseline splits. No holdout data used."""
 import argparse,json,platform
 from pathlib import Path

@@ -24,6 +24,7 @@ for _,h in j.groupby('material_id'): assert set(zip(h.kdist,h.R,h.eta))==expecte
 assert j.groupby('material_id').rmt_avg_bohr.nunique().eq(1).all()
 assert j.groupby('material_id').batch.nunique().eq(1).all()
 assert j.groupby('material_id').structure_hash.nunique().eq(1).all()
+# Check the exact archived 24 descriptors against source, for all selected materials.
 d['batch']='D'; d=d.drop_duplicates('material_id');features=[c for c in dev.columns if c not in ['material_id','formula','batch','chemical_system','prototype_family']];assert len(features)==24
 f=pd.concat([dev,d[dev.columns]],ignore_index=True); assert len(f)==84 and f.material_id.is_unique
 s=desc.rename(columns={'mc3d_id':'material_id'});f=f.merge(s[['material_id','structure_hash','volume_A3','chemical_system','prototype_family']+features],on='material_id',suffixes=('','_source'),validate='one_to_one')
@@ -33,6 +34,7 @@ for c in features+['chemical_system','prototype_family']:f.drop(columns=c+'_sour
 meta=j.groupby('material_id',as_index=False).agg(rmt_avg_bohr=('rmt_avg_bohr','first'),hash_registry=('structure_hash','first'),batch_registry=('batch','first'),chem_registry=('chemical_system','first'));f=f.merge(meta,on='material_id',validate='one_to_one');assert (f.structure_hash==f.hash_registry).all() and (f.batch==f.batch_registry).all() and (f.chemical_system==f.chem_registry).all();f.drop(columns=['hash_registry','batch_registry','chem_registry'],inplace=True)
 assert not set(f[f.batch!='D'].chemical_system)&set(f[f.batch=='D'].chemical_system)
 assert f.chemical_system.nunique()==81
+# fixed denominators: confirmed failures lower bound, not calling unresolved successes.
 rows=[]
 for mid,g in j.groupby('material_id'):
  z={'material_id':mid}
@@ -49,9 +51,11 @@ for mid,g in j.groupby('material_id'):
  z['interaction']=z['R10_eta_gain']-z['R6_eta_gain'];z['interaction_min']=z['R10_eta_gain_min']-z['R6_eta_gain_max'];z['interaction_max']=z['R10_eta_gain_max']-z['R6_eta_gain_min'];valid=trans[6][1]&trans[10][1];z['interaction_resolved_pairs']=int(valid.sum());z['interaction_resolved']=(trans[10][0]-trans[6][0])[valid].mean();z['R10_recovery_burden']=z['R10_recovery_count']/2;z['R10_recovery_conditional']=z['R10_recovery_count']/z['R10_initial_F'] if z['R10_initial_F'] else np.nan
  rows.append(z)
 m=f.merge(pd.DataFrame(rows),on='material_id',validate='one_to_one');m['cohort']=np.where(m.batch=='D','independent','development');m['reciprocal_volume_proxy']=m.volume_A3/m.rmt_avg_bohr**3
+# Remove near-zero numerical artifacts and near-equal lattice ratios prior to ranking; keep original raw descriptors in table.
 cols=['primitive_natoms','volume_A3','volume_per_atom_A3','density_g_cm3','reciprocal_max_invA','lattice_anisotropy','nearest_neighbor_mean_A','nearest_neighbor_std_A','atomic_number_mean','electronegativity_std','composition_entropy','rmt_avg_bohr']
 endpoints=['all_failure_burden','R10_failure_burden','R10_recovery_burden','interaction']
 assert np.isfinite(m[cols+endpoints]).all().all()
+# Check pairing against independent previous extraction.
 assert len(p)==336 and (p.rgkmax==10).sum()==168
 point_labels=x.set_index('point_id').label.map({'SCF_SUCCESS':'S','SCF_FAILURE':'F','UNRESOLVED':'U'})
 assert (p.low_id.map(point_labels)+'→'+p.high_id.map(point_labels)==p.transition).all()
@@ -60,6 +64,8 @@ assert m.R10_recovery_count.sum()==(p.query('rgkmax==10').transition=='F→S').s
 assert m.all_F.sum()==199 and m.all_U.sum()==47 and m.all_S.sum()==1014
 m.to_csv(O/'material_susceptibility.csv',index=False)
 rounded=m.copy();rounded[cols]=rounded[cols].round(8);rounded.loc[rounded.nearest_neighbor_std_A.abs()<1e-6,'nearest_neighbor_std_A']=0
+# Group average of material responses and features, then rank, equal weight per chemical system.
+# Permutation test: group-level label shuffle. Bootstrap: chemical-system resampling. BH across the full 48 development comparisons.
 seed=20261220;rng=np.random.default_rng(seed);B=4000;P=9999
 
 def ranknorm(arr,axis=-1):
@@ -78,21 +84,28 @@ def stats(data,cohort):
    out.append(dict(cohort=cohort,response=y,descriptor=c,n_groups=n,rho=r,ci_low=lo,ci_high=hi,permutation_p=pv,bootstrap_valid=np.isfinite(boot).sum()))
  out=pd.DataFrame(out);order=np.argsort(out.permutation_p.to_numpy());q=np.empty(len(out));q[order]=np.minimum(1,np.minimum.accumulate((out.permutation_p.to_numpy()[order]*len(out)/np.arange(1,len(out)+1))[::-1])[::-1]);out['BH_q']=q;return out
 results=pd.concat([stats(rounded[rounded.cohort==s],s) for s in ['development','independent']],ignore_index=True);results.to_csv(O/'descriptor_associations.csv',index=False)
+# Prototype rank-centering as descriptive sensitivity, no p-value (group/prototype crossing and small cells).
 sens=[]
 for cohort,h in rounded.groupby('cohort'):
  for y in endpoints:
   for c in cols:
    a=h[[c,y,'chemical_system','prototype_family']].copy();a['rx']=rankdata(a[c]);a['ry']=rankdata(a[y]);a['rx']=a.rx-a.groupby('prototype_family').rx.transform('mean');a['ry']=a.ry-a.groupby('prototype_family').ry.transform('mean');g=a.groupby('chemical_system')[['rx','ry']].mean();r=g.rx.corr(g.ry) if g.rx.std()>1e-12 and g.ry.std()>1e-12 else np.nan
+   # alternate scientific resolved fraction and operational failure burden; for interaction fully resolved material means (may differ denominator).
    alts={'all_failure_burden':['all_resolved_failure','all_non_success'],'R10_failure_burden':['R10_resolved_failure','R10_non_success'],'R10_recovery_burden':['R10_recovery_conditional'],'interaction':['interaction_resolved']}[y]
    z=dict(cohort=cohort,response=y,descriptor=c,prototype_rank_centered_r=r)
    for alt in alts:
     t=h[[c,alt,'chemical_system']].dropna().groupby('chemical_system')[[c,alt]].mean();z[alt+'_rho']=corr(t[c].to_numpy(),t[alt].to_numpy());z[alt+'_n']=len(t)
    sens.append(z)
 sens=pd.DataFrame(sens);sens.to_csv(O/'association_sensitivity.csv',index=False)
+# Descriptive prototype and repeated chemistry outcomes.
 proto=m.groupby(['cohort','prototype_family']).agg(materials=('material_id','size'),S=('all_S','sum'),F=('all_F','sum'),U=('all_U','sum'),R10_F=('R10_F','sum'),R10_U=('R10_U','sum'),recoveries=('R10_recovery_count','sum'),initial_F=('R10_initial_F','sum'),interaction_mean=('interaction','mean')).reset_index();proto['failure_burden']=proto.F/(15*proto.materials);proto.to_csv(O/'prototype_summary.csv',index=False)
 repeat=m[m.chemical_system.duplicated(False)][['chemical_system','material_id','formula','prototype_family','all_F','all_U','R10_F','R10_U','R10_recovery_count','interaction']].sort_values('chemical_system');repeat.to_csv(O/'shared_chemistry_examples.csv',index=False)
+# Correlation of descriptors and physically motivated G-vector proxy, separate from primary testing family.
 rounded[cols].corr(method='spearman').to_csv(O/'descriptor_collinearity.csv')
+# Geometric reciprocal-space count estimate at R10, eta 1.4: N approximately V Gmax^3/(6 pi^2),
+# V converted from angstrom^3 to bohr^3, Gmax in bohr^-1. This is a representation-size check, not an accuracy test.
 gv=p.query('rgkmax==10').groupby('material_id',as_index=False).agg(observed_G=('high_g_vectors','mean'),low_G=('low_g_vectors','mean'));gv=gv.merge(m[['material_id','cohort','chemical_system','volume_A3','rmt_avg_bohr']],on='material_id',validate='one_to_one');gv['predicted_G']=(gv.volume_A3/0.529177210903**3)*(28/gv.rmt_avg_bohr)**3/(6*np.pi**2);gv['observed_over_predicted']=gv.observed_G/gv.predicted_G;gv.to_csv(O/'reciprocal_representation_check.csv',index=False)
+# All candidate associations plotted, no selective deletion.
 lab=['Atoms/cell','Cell volume','Volume/atom','Density','Max. reciprocal length','Lattice anisotropy','Mean nearest neighbor','NN distance spread','Mean atomic number','Electronegativity spread','Composition entropy','Mean muffin-tin radius']
 elab=['Confirmed failures / 15','R10 failures / 5','R10 recoveries / 2','Cutoff interaction']
 fig,axs=plt.subplots(1,2,figsize=(10.6,6.1),layout='constrained',sharey=True)

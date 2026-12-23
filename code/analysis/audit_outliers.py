@@ -1,9 +1,11 @@
+#!/usr/bin/env python3
+"""Audit energy outliers in archived ELK results."""
 import argparse, csv, hashlib, json, math, re, statistics, tarfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
 HA_EV = 27.211386245988
-THRESHOLD_EV = 10.0 
+THRESHOLD_EV = 10.0  # retrospective audit trigger, not a convergence criterion
 FILES = {'elk.in','INFO.OUT','TOTENERGY.OUT','DTOTENERGY.OUT','RMSDVS.OUT','metadata.json','stdout.log','stderr.log'}
 NUM = r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][-+]?\d+)?'
 COMPONENTS = ('electron kinetic','Coulomb','exchange','correlation','electron entropic')
@@ -148,6 +150,7 @@ def main():
         sensitivity.append(dict(subset=name,pairs=len(v),materials=len({x['material_id'] for x in ss}),median_meV_atom=statistics.median(v),p90_meV_atom=quantile(v,.9),p95_meV_atom=quantile(v,.95),max_meV_atom=max(v),max_eV_atom=max(v)/1000,within_1meV=sum(x<=1 for x in v),within_5meV=sum(x<=5 for x in v),within_10meV=sum(x<=10 for x in v),over_10eV=sum(x>10000 for x in v)))
     lookup={(r['material_id'],float(r['kdist']),float(r['R']),float(r['eta'])):r for r in canonical.values()}
     material_batch={r['material_id']:r['batch'] for r in canonical.values()}
+    # Existing matched interaction: eta change at R10 minus eta change at R6, averaged over material and k=.06,.24.
     interaction=[]
     for label,batches in [('all','ABCD'),('development','ABC'),('independent','D')]:
         for excluded in (False,True):
