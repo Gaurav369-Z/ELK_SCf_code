@@ -486,8 +486,6 @@ def write_registry(
             f.flush()
             os.fsync(f.fileno())
 
-        # JSON is the authoritative registry.
-        # CSV is its derived representation.
 
         os.replace(json_tmp, json_path)
         os.replace(csv_tmp, csv_path)
