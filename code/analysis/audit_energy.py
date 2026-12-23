@@ -56,7 +56,6 @@ for keys,g in c.groupby(['factor','low','high','fixed_kdist','fixed_R','fixed_et
  for mode in ['all_success','clean_only']:
   z=g if mode=='all_success' else g[g.both_clean];summ.append(dict(factor=keys[0],low=keys[1],high=keys[2],fixed_kdist=keys[3],fixed_R=keys[4],fixed_eta=keys[5],mode=mode,possible=len(g),**stats(z)))
 pd.DataFrame(summ).to_csv(OUT/'contrast_summary.csv',index=False)
-# recovered runs: compare high eta energy only to successful finer k mesh at fixed R and eta, never to failed partner
 pairs=pd.read_csv(ROOT/'DG10_2_analysis/matched_pairs.csv');recover=pairs[(pairs.rgkmax==10)&(pairs.transition=='F→S')].copy(); assert len(recover)==87
 lookup=df.set_index(['material_id','kdist','R','eta']);out=[]
 for _,p in recover.iterrows():
@@ -64,9 +63,7 @@ for _,p in recover.iterrows():
  val=bool(a.success and b.success); clean=bool(a.clean and b.clean)
  out.append(dict(material_id=p.material_id,formula=p.formula,cohort=p.cohort,recovered_id=p.high_id,recovered_kdist=p.kdist,comparison_id=b.point_id,comparison_kdist=other_k,comparison_status=b.label,both_success=val,both_clean=clean,abs_meV_atom=abs(a.energy_Ha-b.energy_Ha)*HA_MEV/a.natoms if val else None))
 rec=pd.DataFrame(out);rec.to_csv(OUT/'recovered_kmesh_sensitivity.csv',index=False)
-# highest-resolution corner coverage
 fine=df[(df.kdist==.06)&(df.R==10)&(df.eta==1.4)]
-# reference overlap records with historical metadata: NOT certified, no raw markers supplied here
 hist=json.load(open(ROOT/'DG2R_historical_reuse_discovery.json')); hr=[]
 for mid,vs in hist['historical_candidates'].items():
  for v in vs:
