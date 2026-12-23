@@ -1,4 +1,3 @@
-"""Analyze fixed-window and available-pair SCF trajectories. No ELK execution or model fitting."""
 import argparse, pathlib, json
 import numpy as np
 import pandas as pd
@@ -18,10 +17,8 @@ metrics=['potential_rms_ratio','energy_change_ha_ratio']; resolved={'F→S','F�
 win=z[z.loop.between(2,10)]; eligible=set(win.groupby('pair_id').size().loc[lambda x:x==9].index); p['complete_2_10']=p.pair_id.isin(eligible)
 assert p[(p.rgkmax==10)&p.transition.isin(resolved)].complete_2_10.all()
 assert p[p.rgkmax==6].complete_2_10.all()
-# Per-pair mean log ratio over entire fixed window; not a ratio of arithmetic means.
 w=win[win.pair_id.isin(eligible)].groupby('pair_id')[metrics].mean().reset_index().merge(p[meta],on='pair_id',validate='one_to_one')
 w.to_csv(O/'fixed_window_pairs.csv',index=False); z[z.loop<=20].to_csv(O/'paired_diagnostics_loops_2_20.csv',index=False)
-# Summaries: separate all outcomes and resolved only, and transition-specific cohorts.
 def groups(frame):
  for R in (6,10):
   for c in ['all','development','independent']:
@@ -39,8 +36,6 @@ for R,c,tr,g in groups(p):
   a=z[z.loop.eq(loop)&z.pair_id.isin(g.pair_id)]
   for d in metrics:rows.append(dict(rgkmax=R,cohort=c,transition=tr,loop=loop,metric=d,total_pairs=len(g),**descriptive(a[d])))
 s=pd.DataFrame(rows); s.to_csv(O/'iteration_summary.csv',index=False)
-# Exploratory percentile cluster bootstrap of fixed-window pair-level median, sampling whole chemical systems.
-# Pooled groups can share chemicals across prototypes but development and independent are disjoint.
 rng=np.random.default_rng(20261220); B=4000
 out=[]
 for R,c,tr,g in groups(w):
@@ -52,9 +47,7 @@ for R,c,tr,g in groups(w):
    draws=rng.integers(0,K,size=(B,K)); med=np.array([np.median(np.concatenate([clusters[i] for i in row])) for row in draws]); rec['ci_low'],rec['ci_high']=np.quantile(med,[.025,.975])
   out.append(rec)
 f=pd.DataFrame(out); f.to_csv(O/'fixed_window_summary.csv',index=False)
-# R6 vs R10 paired by material + kdist; outcome-blind grouping with complete observed window on both levels.
 q=w[w.rgkmax.eq(6)].merge(w[w.rgkmax.eq(10)],on=['material_id','chemical_system','cohort','kdist'],suffixes=('_R6','_R10'),validate='one_to_one'); q.to_csv(O/'matched_R6_R10_window.csv',index=False)
-# Matched cross-cutoff difference of pair-level window summaries; negative indicates larger reduction at R10.
 rng2=np.random.default_rng(20261220); contrasts=[]
 for c in ['all','development','independent']:
  g=q.copy() if c=='all' else q[q.cohort.eq(c)].copy()
@@ -63,7 +56,6 @@ for c in ['all','development','independent']:
   med=np.array([np.median(np.concatenate([clusters[i] for i in row])) for row in rng2.integers(0,K,size=(B,K))]); lo,hi=np.quantile(med,[.025,.975])
   contrasts.append(dict(cohort=c,metric=d,chemical_systems=K,**descriptive(g['diff']),ci_low=lo,ci_high=hi))
 pd.DataFrame(contrasts).to_csv(O/'matched_cross_cutoff_contrasts.csv',index=False)
-# Attrition-aware fixed cohort through loop 15/20 for F->S, as a descriptive sensitivity comparison only.
 ret=[]
 for c in ['all','development','independent']:
  g=p[(p.rgkmax==10)&p.transition.eq('F→S')&(True if c=='all' else p.cohort.eq(c))]
@@ -74,8 +66,6 @@ for c in ['all','development','independent']:
    v=zz[zz.loop.eq(loop)&zz.pair_id.isin(ids)]
    for d in metrics:ret.append(dict(cohort=c,complete_through=end,loop=loop,metric=d,**descriptive(v[d])))
 pd.DataFrame(ret).to_csv(O/'fixed_survivor_sensitivity.csv',index=False)
-# Descriptive rank separation, not trained/evaluated predictor: only initially confirmed failed, high-eta resolved.
-# AUC = P(recovery score > persistent-failure score), with midrank ties; lower ratios scored as more recovery-like.
 rank=[]
 for R,c,tr,g in groups(p):
  if R!=10 or tr!='all':continue
@@ -86,7 +76,6 @@ for R,c,tr,g in groups(p):
    auc=mannwhitneyu(x,y,alternative='two-sided').statistic/(len(x)*len(y)) if len(x)*len(y) else np.nan
    rank.append(dict(cohort=c,loop=loop,metric=d,recovered_n=len(x),persistent_n=len(y),descriptive_rank_auc=auc))
 pd.DataFrame(rank).to_csv(O/'exploratory_rank_separation.csv',index=False)
-# Figure: resolved groups at R10, median and IQR, full available-pair coverage.
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'svg.fonttype':'none','pdf.fonttype':42})
 colors={'F→S':'#2166ac','S→S':'#21835b','F→F':'#c17c12','S→F':'#a23b49'}
 fig,axes=plt.subplots(2,2,figsize=(10,6.8),layout='constrained')
