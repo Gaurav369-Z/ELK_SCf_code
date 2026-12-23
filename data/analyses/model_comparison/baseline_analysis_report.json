@@ -1,0 +1,39 @@
+{
+  "stage": "DG10.4E",
+  "status": "retrospective supplementary comparison",
+  "frozen_checks": {
+    "DG4_6_Batch_D_features.csv": true,
+    "DG4_6_Batch_D_frozen_predictions.csv": true,
+    "DG4_6_freeze_manifest.json": true,
+    "DG4_6_frozen_models.json": true,
+    "DG4_6_prospective_protocol.json": true,
+    "DG4_6_run.log": true,
+    "README.txt": true,
+    "dg4_3_baselines.py": true,
+    "dg4_5g_safeguards.py": true,
+    "dg4_6_freeze.py": true,
+    "dg4_6_history_gate.py": true
+  },
+  "reproduced_original_hashes": {
+    "DG4_3": true,
+    "splits": true
+  },
+  "source_archive_sha256": {
+    "DG5_Final_Validation_Data.tar.gz": "dffffe57b9bea2369410d6e3be131a486b06754b286eae9271f75a4b12a3093c",
+    "DG4_1_ML_development_dataset.tar.gz": "9d21fcd4aac288e233b6f1bac7241a56436b514e4b70ec77e469af9cc0a80bcb",
+    "DG4_4_physics_informed_ML_package (1).zip": "7c753910a72854de801a6f535557185ccd1d89844148654aec2f89d31fa6b3a3"
+  },
+  "original_frozen_prediction_sha256": "05c96822da8533fb0e8edc9eee5ea30bff63798ba7b0f1e35495ed6390815e59",
+  "original_frozen_model_sha256": "10ae5718434ccbd146418ed1843e20cb9f38ae6e0a61c6e9ab2bf85eba96b748",
+  "training": "B4 and B5 fitted to development only, using original outer groups for full-ABC cross-fit C/threshold selection; Batch D already observed historically",
+  "bootstrap": "10000 fixed-prediction chemical-system clusters, seed 20261207; pointwise intervals",
+  "versions": {
+    "python": "3.13.5",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "within_setting_tie_tolerance": 1e-14,
+  "new_elk_runs": 0,
+  "original_predictor_refit": false
+}

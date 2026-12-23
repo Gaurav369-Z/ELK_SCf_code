@@ -1,3 +1,5 @@
+"""Validate, deduplicate and store one record per material and numerical configuration."""
+
 from __future__ import annotations
 
 import csv
