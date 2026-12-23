@@ -15,10 +15,7 @@ FLOAT_RE = re.compile(
 
 
 def _last_scalar(path: Path):
-    """
-    Parse last valid scalar from an ELK scalar-output file.
-    Exact behavior follows validated F0 parsing.
-    """
+   
     value = None
 
     if not path.is_file():
@@ -40,12 +37,7 @@ def _last_scalar(path: Path):
 
 
 def parse_info_gmaxvr(info: Path):
-    """
-    Parse actual ELK gmaxvr from INFO.OUT.
-
-    Validated F2 wording:
-        Maximum |G| for potential and density : VALUE
-    """
+ 
     if not info.is_file():
         return None
 
@@ -73,12 +65,7 @@ def parse_run(
     run_dir: Path,
     return_code: int | None = None,
 ) -> dict[str, Any]:
-    """
-    Parse operational/SCF health of one ELK calculation.
-
-    IMPORTANT:
-    This function does NOT declare k-point or RGKMAX convergence.
-    """
+   
 
     run_dir = Path(run_dir).resolve()
 
@@ -115,7 +102,6 @@ def parse_run(
         denergy_path
     )
 
-    # Warnings
 
     warning_lines = []
 
@@ -139,7 +125,6 @@ def parse_run(
                 ):
                     warning_lines.append(clean)
 
-    # SCF state
 
     reached_max_scf = bool(
         re.search(
@@ -181,7 +166,6 @@ def parse_run(
         )
     ]
 
-    # Actual gkmax
 
     gk_values = [
         float(
@@ -204,13 +188,11 @@ def parse_run(
         else None
     )
 
-    # Actual gmaxvr
 
     actual_gmaxvr = parse_info_gmaxvr(
         info_path
     )
 
-    # ELK version
 
     version_match = re.search(
         r"\bElk\s+(\d+(?:\.\d+)+)",
@@ -224,7 +206,6 @@ def parse_run(
         else None
     )
 
-    # F0-compatible operational status
 
     if (
         return_code is not None
@@ -321,7 +302,6 @@ def parse_run(
     }
 
 
-# Production execution helpers
 
 import json
 import shutil
@@ -333,12 +313,7 @@ def patch_scalar(
     keyword: str,
     value: float,
 ):
-    """
-    Patch exactly one scalar ELK input keyword.
-
-    Logic inherited verbatim from the validated F2 executor.
-    """
-
+   
     path = Path(path)
 
     lines = path.read_text().splitlines()
@@ -400,20 +375,7 @@ def prepare_parameter_point(
     output_root: Path,
     point: dict[str, Any],
 ) -> dict[str, Any]:
-    """
-    Prepare exactly one production ELK parameter point.
-
-    No ELK execution occurs here.
-
-    Required point fields:
-        point_id
-        kdist_invA
-        ngridk
-        rgkmax
-        eta_G
-        gkmax_inv_bohr
-        gmaxvr_inv_bohr
-    """
+   
 
     structure_path = Path(
         structure_path
@@ -447,7 +409,6 @@ def prepare_parameter_point(
             "Do not overwrite authoritative work."
         )
 
-    # Exact frozen F0 preparation
 
     run_dir = f0.prepare_run(
         structure_path=
@@ -519,7 +480,6 @@ def prepare_parameter_point(
             f"{generated_mesh} != {expected_mesh}"
         )
 
-    # Preserve exact F0 input and patch ONLY gmaxvr
 
     elk_input = (
         run_dir /
@@ -632,11 +592,7 @@ def execute_prepared_point(
     omp_threads: int = 32,
     timeout_seconds: int = 14400,
 ) -> dict[str, Any]:
-    """
-    Execute one already prepared production point.
-
-    This does not generate or alter the scientific parameter point.
-    """
+  
 
     run_dir = Path(
         run_dir
