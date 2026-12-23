@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""Replay frozen B3/ML and retrospective B4/B5 predictions from saved parameters.
-
-Standard library only. No outcome labels used in prediction or comparison; no fitting or ELK calls.
-The historical implementation is dg4_6_freeze.py::predict and compare_baselines.py.
-This independent portable evaluator leaves the archived records unchanged.
-"""
 import argparse
 import csv
 import json
