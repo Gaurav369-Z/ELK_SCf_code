@@ -8,7 +8,6 @@ with tarfile.open(P/'DG5_Final_Validation_Data.tar.gz') as t:
     registry=json.load(t.extractfile('elk_dataset/dataset.json')); hold={x['mc3d_id'] for x in json.load(t.extractfile('production_collection_v2/selection_package/DG2R_batch_D.json'))}
 audit=json.load(open(P/'DG9_raw_audit_report.json')); auditrows={x['point_id']:x for x in audit['point_results']}; rows={x['point_id']:x for x in registry if x['point_id'] in auditrows}; assert len(rows)==1260
 assert all(r['binary_target']==auditrows[k]['label'] for k,r in rows.items())
-# Only inspect canonical matched factorial-corner R=10 pairs; R=6 comparison also retained.
 keys={k for k,r in rows.items() if r['rgkmax'] in (6,10) and r['kdist_invA'] in (.06,.24) and r['eta_G'] in (1,1.4)}
 raw={k:{} for k in keys}
 with tarfile.open(P/'DG9_Raw_ELK_Evidence.tar.gz','r|gz') as t:
@@ -17,12 +16,9 @@ with tarfile.open(P/'DG9_Raw_ELK_Evidence.tar.gz','r|gz') as t:
         if k in keys and f in ('INFO.OUT','DTOTENERGY.OUT','RMSDVS.OUT','elk.in'):
             raw[k][f]=t.extractfile(m).read().decode('utf-8',errors='replace')
 assert all(len(r)==4 for r in raw.values())
-# Verify scalar files against the explicit convergence diagnostic values in INFO.OUT.
-# Scalar files contain one value per line, with no iteration index; first completed loop with both residuals is often loop 2.
 num=r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?)'
 def values(s):return np.array([float(x.replace('D','E').replace('d','e')) for x in s.split()],float)
 def from_info(s):
-    # Find printed loop index and both convergence measures within each loop block.
     blocks=re.split(r'Loop number\s*:\s*(\d+)',s)
     out=[]
     for i in range(1,len(blocks),2):
@@ -35,7 +31,6 @@ for k in sorted(keys):
     if not good:issues.append([k,len(a),len(b),len(info)])
     traces[k]={int(z[0]):(z[1],z[2]) for z in info}
 print('scalar vs INFO mismatches',len(issues),issues[:8]); print('first loop indices',collections.Counter(min(v) if v else None for v in traces.values()))
-# matched inputs after removing ONLY gmaxvr value
 pairs=[]; series=[]
 tags=['CHARGE_NORMALIZATION_FAILURE','LINEARISATION_ENERGY_FAILURE','INSUFFICIENT_EMPTY_STATES_WARNING','RDIRAC_FAILURE','SCF_DIVERGENCE_INDICATOR']
 def without_gmaxvr(s):return re.sub(r'(?m)^(gmaxvr\s*\n)[^\n]+',r'\1<cutoff>',s)
@@ -51,7 +46,6 @@ for k in sorted(keys):
         info=raw[pid]['INFO.OUT']; m=re.search(r'Number of G-vectors\s*:\s*(\d+)',info); rec[q+'_g_vectors']=int(m[1]) if m else None
     for tag in tags:
         rec['low_'+tag]=int(tag in auditrows[k]['diagnostic_tags']);rec['high_'+tag]=int(tag in auditrows[h]['diagnostic_tags'])
-    # use exact loop indices; no padding and no interpolation
     for j in [2,3,5,10,20,50]:
         for n,i in [('potential',0),('energy_change',1)]:
             u=a.get(j,(np.nan,np.nan))[i]; v=b.get(j,(np.nan,np.nan))[i]
