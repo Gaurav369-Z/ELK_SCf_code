@@ -50,7 +50,6 @@ def execution_priority(
         "CORNER": 2,
     }[cls]
 
-    # Deterministic ordering within each class.
     return (
         rank,
         float(point["kdist_invA"]),
