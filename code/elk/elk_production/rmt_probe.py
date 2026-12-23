@@ -56,9 +56,7 @@ def load_frozen_f0(
     f0_code: Path,
     elk_binary: Path,
 ):
-    """
-    Load the validated F0 module only after SHA256 verification.
-    """
+   
 
     f0_code = Path(f0_code)
     elk_binary = Path(elk_binary)
@@ -98,15 +96,7 @@ def evaluate_probe_result(
     return_code: int,
     parsed_result: dict[str, Any],
 ) -> dict[str, Any]:
-    """
-    Evaluate one completed RMT probe.
-
-    Production semantics follow the authoritative F2 V2 registry:
-
-    - RMT extraction validity is independent of final process success.
-    - A process crash after ELK has reported a valid gkmax does not
-      invalidate the extracted RMT average.
-    """
+  
 
     status = parsed_result.get(
         "status"
@@ -138,7 +128,6 @@ def evaluate_probe_result(
     else:
         rmt_avg = None
 
-    # Exact analytical relation used by the V2 authoritative registry.
     if (
         rmt_avg is not None
         and rmt_avg > 0.0
@@ -239,9 +228,7 @@ def run_rmt_probe(
     omp_threads: int = OMP_THREADS,
     timeout_seconds: int = TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """
-    Execute one fresh authoritative ELK RMT probe.
-    """
+  
 
     structure_path = Path(
         structure_path
@@ -378,13 +365,7 @@ def load_cached_rmt_probe(
     *,
     probe_root: Path,
 ) -> dict[str, Any] | None:
-    """
-    Recover one authoritative existing RMT probe.
-
-    Returns None when no cached probe exists.
-
-    Raises on ambiguity or invalid cached evidence.
-    """
+  
 
     import json
 
@@ -487,11 +468,7 @@ def get_or_run_rmt_probe(
     omp_threads: int = OMP_THREADS,
     timeout_seconds: int = TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
-    """
-    Reuse an authoritative cached RMT probe if available;
-    otherwise execute one fresh probe.
-    """
-
+   
     cached = load_cached_rmt_probe(
         probe_root=
             output_root
