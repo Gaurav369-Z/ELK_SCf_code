@@ -11,7 +11,8 @@ authors:
   - family-names: "K P"
     given-names: "Faris"
   - given-names: "Anu"
-  - given-names: "Dharmendra Singh"
+  - family-names: "Singh"
+    given-names: "Dharmendra"
 
 abstract: >
   Code and computational data for coupled numerical cutoffs
