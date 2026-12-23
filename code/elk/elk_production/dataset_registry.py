@@ -63,9 +63,7 @@ def make_point_id(
     rgkmax: float,
     eta_G: float,
 ) -> str:
-    """
-    Deterministic unique ID for one material/parameter point.
-    """
+ 
     return (
         f"{material_id}"
         f"__k{float(kdist_invA):.6f}"
