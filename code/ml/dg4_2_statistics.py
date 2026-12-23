@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """DG4.2: paired numerical effects; no ELK execution, no model fitting.
 Usage: python3 dg4_2_statistics.py ml_development_v1
    or: python3 dg4_2_statistics.py DG4_1_ML_development_dataset.tar.gz
@@ -63,8 +62,6 @@ assert (j.is_clean_success == (j.target_scf_success.eq(1)&j.raw_status.eq("SUCCE
 assert (j.loc[j.target_scf_success.eq(0),"execution_class"]=="FAILED_SCF_MAX").all()
 assert (j.loc[j.target_scf_success.eq(1),"execution_class"]=="SCF_SUCCESS").all()
 
-# Resample chemical systems, retaining all rows and the original within-group pairs.
-# Point estimates weight paired observations equally; bootstrap replicates retain multiplicities.
 groups=sorted(a.chemical_system.unique())
 seed=20261207
 n_boot=20000
