@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-"""Read-only local history inventory. No automatic certification or launch."""
 import argparse,csv,hashlib,json,os,re
 from pathlib import Path
 from collections import defaultdict
@@ -14,14 +12,11 @@ def main():
     man=work/'production_collection_v2/selection_package';d=read(man/'DG2R_batch_D.json');assert sha(man/'DG2R_batch_D.json')==freeze['batch_manifest_sha256']['D'];assert len(d)==21
     rows=read(reg);ids={x['mc3d_id'] for x in d};hashes={x['structure_hash'] for x in d};chems={x['chemical_system'] for x in d};forms={x['standardized_formula'] for x in d}
     assert not ids & {r['material_id'] for r in rows};assert not hashes & {r['structure_hash'] for r in rows}
-    # Screen aliases and all known structures from the same chemical system.
     desc=work/'production_collection_v2/material_descriptors.csv';assert desc.is_file(),desc
     with desc.open() as f: pool=list(csv.DictReader(f))
     assert len(pool)==581 and len({r['mc3d_id'] for r in pool})==581
     aliases={r['mc3d_id'] for r in pool if r['chemical_system'] in chems or r['structure_hash'] in hashes}|ids
-    # Known near-equivalent pair from the earlier redundancy screen.
     if 'mc3d-10759' in ids: aliases.add('mc3d-17590')
-    # Do not mistake selection manifests or CIF inputs for historical executions.
     candidates=[];unidentified=[];unreadable=[];metadata_count=0;info_count=0;seen_meta=set();other_ids=set();walk_errors=[]
     def examine(path,raw,kind):
         s=str(path)+'\n'+raw;found={x.lower() for x in ID.findall(s)};hits=sorted(found&aliases); hh=sorted(h for h in hashes if h in s); # formula hits require explicit token boundaries
